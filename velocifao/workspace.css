@@ -22,3 +22,33 @@
 .fao-tool-editor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:920px){.fao-tool-editor{grid-template-columns:1fr}}
 @media(max-width:720px){.fao-mode #options{width:180px}.fao-tool-body{grid-template-columns:1fr}.fao-tool-list{max-height:24dvh}}
+
+.cam-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+.cam-toolbar label{margin:0}
+.cam-toolbar select{width:auto;max-width:100%}
+.transmission-body.cam-body{grid-template-columns:minmax(0,1fr) minmax(240px,325px);direction:ltr}
+.cam-sidebar{display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;overflow:hidden}
+[dir=rtl] .cam-sidebar{direction:rtl}
+.cam-settings{min-height:0;overflow:auto;min-width:0}
+.cam-settings details{border:1px solid var(--border);padding:7px;margin-block-end:6px;border-radius:5px}
+.cam-settings summary{cursor:pointer;font-weight:600}
+.cam-settings label{gap:8px}
+.cam-settings label input:not([type=checkbox]),.cam-settings label select{width:46%;min-width:70px}
+.cam-settings button,.cam-workspace .plugin-report button{margin:3px}
+.cam-operation-toolbar{display:flex;flex-wrap:wrap;gap:4px}
+.cam-operation-list{flex:0 0 auto;max-height:42%;overflow:auto;min-height:0;margin-block-start:auto;padding-block-start:8px;border-block-start:1px solid var(--border)}
+.cam-operation-row{display:flex;align-items:center;gap:3px;margin-block-end:4px}
+.cam-operation-row input[type=color]{width:24px;min-width:24px;height:24px;padding:1px}
+.cam-operation-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+.cam-operation-name[aria-expanded=true]{border-color:var(--accent)}
+.cam-icon-button{padding:4px;display:inline-grid;place-items:center;flex:none}
+.cam-icon-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cam-operation-toolbar .cam-icon-button svg{width:22px;height:22px}
+.cam-machine-popup{width:min(460px,calc(100vw - 30px));max-height:calc(100dvh - 30px);padding:14px;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:8px}
+.cam-machine-popup::backdrop{background:#0008}
+.cam-machine-popup button{margin:3px}
+.cam-machine-popup select{max-width:55%}
+.cam-workspace canvas{touch-action:none;cursor:grab}
+.cam-workspace canvas.cam-trace-hover{cursor:crosshair}
+.cam-workspace canvas:active{cursor:grabbing}
+@media(max-width:720px){.transmission-body.cam-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}}

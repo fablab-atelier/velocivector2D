@@ -24,8 +24,6 @@ I18n.register('it', {
   "Tableau de cotes CSV invalide.": "CSV delle quote non valido.",
   "help.dimensionTable.title": "Quote del disegno",
   "help.dimensionTable.effect": "Progetto → Modifica quote del disegno. Fai clic su una quota per inserire il suo identificatore nella formula. Esporta CSV / Importa CSV. Nel disegno, le quote calcolate hanno il prefisso «fx :». L’identificatore appare se la quota fa riferimento a un’altra quota. Le quote di riferimento sono evidenziate in verde durante la modifica.",
-  "help.cam.title": "Officina CAM",
-  "help.cam.effect": "Scegli ambiente e controllore nella barra dell’officina. Per la fresatura seleziona i tracciati visibili nell’anteprima. Usa Ctrl o Maiusc per la selezione multipla. L’icona dell’operazione apre le impostazioni. L’occhio mostra o nasconde il percorso.",
   "help.workshopBuilder.title": "Creatore di officine",
   "help.workshopBuilder.effect": "Crea officine parametriche da disegni VCV. Scegli le quote e i ruoli dei livelli. Officina salvata. Riavvia Velocivector. In un’officina generata, usa «Elimina officina». Se è presente un VCV sorgente, apri la cartella per copiarlo prima di confermare.",
   "Dimensions de la sélection": "Dimensioni della selezione",

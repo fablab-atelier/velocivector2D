@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'), assert=require('node:assert/strict');
-const CAM=require('./plugins/cam/engine'), G=require('./geometry'), Edit=require('./editing'), Formats=require('./formats');
+const CAM=require('./velocifao/cam-engine'), G=require('./geometry'), Edit=require('./editing'), Formats=require('./formats');
 const geometry={trace:G.trace,parts:G.strokeParts,constructionAt:G.constructionAt,offset:Edit.offsetTrace};
 const rectangle=(layer,x,y,w,h)=>({layer,type:'poly',closed:true,p:[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]});
 const drawing={...Formats.empty(),layers:[{name:'0',color:'#000000',visible:true},{name:'Drill',color:'#f50000',visible:true}],

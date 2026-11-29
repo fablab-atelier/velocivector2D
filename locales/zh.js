@@ -24,8 +24,6 @@ I18n.register('zh', {
   "Tableau de cotes CSV invalide.": "尺寸 CSV 无效。",
   "help.dimensionTable.title": "图纸尺寸",
   "help.dimensionTable.effect": "项目 → 编辑图纸尺寸. 点击图纸中的尺寸，将其标识符插入公式。 导出 CSV / 导入 CSV. 图纸中的计算尺寸带有「fx :」前缀。引用另一尺寸时才显示该尺寸的标识符。 编辑时，引用的尺寸会以绿色高亮显示。",
-  "help.cam.title": "CAM 工作坊",
-  "help.cam.effect": "在工作坊工具栏中选择加工环境和控制器。铣削时在预览中选择可见图形。按住 Ctrl 或 Shift 可多选。点击工序图标打开设置，点击眼睛图标显示或隐藏刀路。",
   "help.workshopBuilder.title": "工作坊生成器",
   "help.workshopBuilder.effect": "从 VCV 图纸创建参数化工作坊。 选择要包含的尺寸与图层用途。 已保存工作坊。重启 Velocivector 加载。 在生成的工作坊中选择“删除工作坊”。如果存在源 VCV，可在确认前打开目录并复制该文件。",
   "Dimensions de la sélection": "选区尺寸",

@@ -24,8 +24,6 @@ I18n.register('pt', {
   "Tableau de cotes CSV invalide.": "CSV de cotas inválido.",
   "help.dimensionTable.title": "Cotas do desenho",
   "help.dimensionTable.effect": "Projeto → Editar cotas do desenho. Clique numa cota para inserir o seu identificador na fórmula. Exportar CSV / Importar CSV. No desenho, as cotas calculadas têm o prefixo «fx :». O identificador aparece quando a cota referencia outra. Durante a edição, as cotas referenciadas são realçadas a verde.",
-  "help.cam.title": "Oficina CAM",
-  "help.cam.effect": "Escolha o ambiente e o controlador na barra da oficina. Para fresagem, selecione os traçados visíveis na pré-visualização. Use Ctrl ou Shift para selecionar vários. O ícone da operação abre os ajustes. O olho controla a visibilidade do percurso.",
   "help.workshopBuilder.title": "Criador de oficinas",
   "help.workshopBuilder.effect": "Cria oficinas paramétricas a partir de desenhos VCV. Escolha cotas e funções das camadas. Oficina guardada. Reinicie o Velocivector. Numa oficina gerada, use «Eliminar oficina». Se houver um VCV de origem, abra a pasta para o copiar antes de confirmar.",
   "Dimensions de la sélection": "Dimensões da seleção",

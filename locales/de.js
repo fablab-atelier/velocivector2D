@@ -24,8 +24,6 @@ I18n.register('de', {
   "Tableau de cotes CSV invalide.": "Ungültige Maß-CSV.",
   "help.dimensionTable.title": "Zeichnungsmaße",
   "help.dimensionTable.effect": "Projekt → Zeichnungsmaße bearbeiten. Klicken Sie auf ein Maß, um seine Kennung in die Formel einzufügen. CSV exportieren / CSV importieren. Berechnete Maße tragen in der Zeichnung das Präfix „fx :“. Die Kennung erscheint bei einem Bezug auf ein anderes Maß. Bezugsmaße werden beim Bearbeiten grün hervorgehoben.",
-  "help.cam.title": "CAM-Werkstatt",
-  "help.cam.effect": "Umgebung und Steuerung in der Werkzeugleiste wählen. Beim Fräsen sichtbare Geometrie in der Vorschau auswählen. Strg oder Umschalt ermöglicht die Mehrfachauswahl. Das Symbol öffnet die Einstellungen. Das Auge schaltet den Werkzeugweg ein oder aus.",
   "help.workshopBuilder.title": "Werkstatt-Generator",
   "help.workshopBuilder.effect": "Erstellt parametrische Werkstätten aus VCV-Zeichnungen. Wählen Sie Maße und Rollen der Ebenen. Werkstatt gespeichert. Velocivector neu starten. Wählen Sie in einer erzeugten Werkstatt „Werkstatt löschen“. Öffnen Sie bei vorhandener VCV-Quelldatei den Ordner, um die Datei vor der Bestätigung zu kopieren.",
   "Dimensions de la sélection": "Auswahlabmessungen",

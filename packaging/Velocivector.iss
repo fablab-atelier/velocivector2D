@@ -46,11 +46,42 @@ fr.PluginShortcut=Changer le dossier des plugins personnels
 en.Launch=Open {#ProductDisplayName}
 fr.Launch=Ouvrir {#ProductDisplayName}
 
+en.InstallFao=Install VelociFAO 0.0.1 pre-alpha (in development)
+fr.InstallFao=Installer VelociFAO 0.0.1 pré-alpha (en cours de développement)
+en.OptionalTools=Optional applications:
+fr.OptionalTools=Applications facultatives :
+
+[Tasks]
+Name: "velocifao"; Description: "{cm:InstallFao}"; GroupDescription: "{cm:OptionalTools}"; Flags: unchecked
+
+[InstallDelete]
+Type: files; Name: "{app}\app\plugins\cam\engine.js"
+Type: files; Name: "{app}\app\plugins\cam\messages.js"
+Type: files; Name: "{app}\app\plugins\cam\plugin.js"
+Type: dirifempty; Name: "{app}\app\plugins\cam"
+Type: files; Name: "{app}\app\velocifao\index.html"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\launch.js"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\logo.svg"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\workspace.css"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\workspace.js"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\project.js"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\files.js"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\messages.js"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\operations.js"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\cam-engine.js"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\cam-messages.js"; Tasks: not velocifao
+Type: files; Name: "{app}\app\velocifao\README.md"; Tasks: not velocifao
+Type: dirifempty; Name: "{app}\app\velocifao"; Tasks: not velocifao
+Type: files; Name: "{group}\VelociFAO 0.0.1 pre-alpha.lnk"; Tasks: not velocifao
+
 [Files]
 Source: ".build\Velocivector.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: ".build\app\*"; DestDir: "{app}\app"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+Source: ".build\velocifao\*"; DestDir: "{app}\app\velocifao"; Flags: ignoreversion; Tasks: velocifao
+
 [Icons]
+Name: "{group}\VelociFAO 0.0.1 pre-alpha"; Filename: "{app}\Velocivector.exe"; Parameters: "--fao"; Tasks: velocifao
 Name: "{group}\Velocivector 2D CAD"; Filename: "{app}\Velocivector.exe"; Comment: "{#ProductDisplayName}"
 Name: "{group}\{cm:PluginShortcut}"; Filename: "{app}\Velocivector.exe"; Parameters: "--plugins-folder"
 

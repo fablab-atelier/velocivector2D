@@ -24,8 +24,6 @@ I18n.register('id', {
   "Tableau de cotes CSV invalide.": "CSV dimensi tidak valid.",
   "help.dimensionTable.title": "Dimensi gambar",
   "help.dimensionTable.effect": "Proyek → Edit dimensi gambar. Klik dimensi pada gambar untuk memasukkan pengenalnya ke rumus. Ekspor CSV / Impor CSV. Pada gambar, dimensi yang dihitung diawali «fx :». Pengenal tampil jika dimensi merujuk ke dimensi lain. Dimensi rujukan disorot hijau saat penyuntingan.",
-  "help.cam.title": "Bengkel CAM",
-  "help.cam.effect": "Pilih lingkungan dan pengendali di bilah bengkel. Untuk frais, pilih geometri yang terlihat pada pratinjau. Gunakan Ctrl atau Shift untuk memilih beberapa objek. Ikon operasi membuka pengaturan. Ikon mata menampilkan atau menyembunyikan lintasan.",
   "help.workshopBuilder.title": "Pembuat bengkel",
   "help.workshopBuilder.effect": "Membuat bengkel parametrik dari gambar VCV. Pilih dimensi dan peran lapisan. Bengkel disimpan. Mulai ulang Velocivector. Di bengkel yang dibuat, gunakan Hapus bengkel. Jika ada VCV sumber, buka foldernya untuk menyalin berkas sebelum mengonfirmasi.",
   "Dimensions de la sélection": "Dimensi pilihan",

@@ -23,7 +23,7 @@ if (Test-Path -LiteralPath $stage) {
 $app = Join-Path $stage 'app'
 $pluginDir = Join-Path $app 'plugins'
 New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
-$stock = @('airfoils', 'cam', 'drone', 'pulleys', 'transmissions', 'workshop-builder')
+$stock = @('airfoils', 'drone', 'pulleys', 'transmissions', 'workshop-builder')
 $assets = @('index.html', 'style.css', 'velocivector.ico', 'velocivector-logo.svg', 'LICENSE', 'locales')
 $html = Get-Content -LiteralPath (Join-Path $root 'index.html') -Raw
 $assets += [regex]::Matches($html, '<script src="([a-z0-9-]+\.js)"') |
@@ -35,6 +35,13 @@ foreach ($asset in @('host.js', 'transmission-core.js', 'README.md', 'API-AGENT.
     Copy-Item -LiteralPath (Join-Path (Join-Path $root 'plugins') $asset) -Destination $pluginDir -Recurse
 }
 [IO.File]::WriteAllLines((Join-Path $app 'stock-plugins.txt'), [string[]]$stock)
+
+$faoDir = Join-Path $stage 'velocifao'
+New-Item -ItemType Directory -Path $faoDir | Out-Null
+foreach ($asset in @('index.html', 'launch.js', 'logo.svg', 'workspace.css', 'workspace.js',
+    'project.js', 'files.js', 'messages.js', 'operations.js', 'cam-engine.js', 'cam-messages.js', 'README.md')) {
+    Copy-Item -LiteralPath (Join-Path (Join-Path $root 'velocifao') $asset) -Destination $faoDir
+}
 
 $launcher = Join-Path $stage 'Velocivector.exe'
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe'

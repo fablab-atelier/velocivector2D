@@ -4,6 +4,8 @@
 
 La version 0.1.1 conserve les courbes de Bézier éditées en splines compactes à l’export DXF 2000 et ajoute une variante en polylignes pour les lecteurs incompatibles. L’export indique la taille au-delà de 1,5 Mo et reste possible après confirmation.
 
+La FAO est disponible dans **VelociFAO 0.0.1 pré-alpha**, en cours de développement. Cochez l’option VelociFAO dans l’installateur pour ajouter son raccourci au menu Démarrer. Cet installateur retire les fichiers de l’ancien atelier FAO lors de la mise à jour de Velocivector.
+
 ## Installation et mise à jour
 
 L’installateur utilise le compte courant. Par défaut, le programme, le profil Velocivector et le dossier des plugins personnels sont regroupés dans `%LOCALAPPDATA%\Velocivector2D`. Le lanceur ouvre le moteur actuel dans une fenêtre Edge dédiée. Il requiert Microsoft Edge 109 ou ultérieur et .NET Framework 4.x. Node.js est utilisé pour les tests de développement.

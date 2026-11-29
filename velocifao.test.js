@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'), {test}=require('node:test');
-const P=require('./velocifao/project'), E=require('./plugins/cam/engine'), G=require('./geometry'), Edit=require('./editing');
+const P=require('./velocifao/project'), E=require('./velocifao/cam-engine'), G=require('./geometry'), Edit=require('./editing');
 const geometry={trace:G.trace,parts:G.strokeParts,constructionAt:G.constructionAt,offset:Edit.offsetTrace};
 
 test('A VelociFAO project configures a table zero and flips the back around the stock',()=>{

@@ -7485,7 +7485,7 @@ toolVisibilityMenu('drawingMenu','velocivector-hidden-drawing-tools',[...$('tool
   return {id,label:definitions[id][1],toolbar,command,action:()=>choose(toolForMethod(id))};
 }));
 const helpSections={
-  draw:'select poly tangentPoly rect rectCenter circle arc arcThree polygon ellipse slot bezier point origin offset text dimension dimensionTable transmissions workshopBuilder cam'.split(' '),
+  draw:'select poly tangentPoly rect rectCenter circle arc arcThree polygon ellipse slot bezier point origin offset text dimension dimensionTable transmissions workshopBuilder'.split(' '),
   constraints:'constraintWorkflow horizontal vertical coincident midpoint parallel collinear radial perpendicular equal tangent symmetry locked'.split(' '),
   modify:'transform move scale rotate mirror reverse explode close autoClose fillet scissors'.split(' '),
   workspace:'shortcutPanel layers groups construction precision rasterLayer calibrateRaster rotateRaster alignRasterOrigin'.split(' '),
@@ -7497,7 +7497,7 @@ const helpGlyphs={dimensionTable:'▤',shortcutPanel:'⌨',
   constraintWorkflow:'◇',layers:'▤',groups:'▣',construction:'┄',rasterLayer:'▧',vectorPreview:'▱',
   recognition:'⌁',autoConstraints:'⊥',junction:'⋈',overlaps:'▣',vectorApply:'↳',
   imagePreview:'▧',brightness:'☼',colors:'◐',scan:'▦',crop:'⌗',perspective:'⏢',
-  straighten:'∠',native:'▤',exportVector:'↗',exportRaster:'↗',preferences:'⚙',transmissions:'⚙',workshopBuilder:'⚙',cam:'⚙'
+  straighten:'∠',native:'▤',exportVector:'↗',exportRaster:'↗',preferences:'⚙',transmissions:'⚙',workshopBuilder:'⚙'
 };
 let activeHelpSection='draw';
 const helpShortcutCommands={

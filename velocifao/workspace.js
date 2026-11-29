@@ -576,8 +576,8 @@ if(faoMode) globalThis.VelociFao=(()=>{
     refresh();
   }
   const left=$('tools'),right=$('optionsScroll'),bar=document.querySelector('.menu-bar');
-  document.body.classList.add('fao-mode');document.title='VelociFAO';
-  document.querySelector('.app-brand b').textContent='VelociFAO';
+  document.body.classList.add('fao-mode');document.title='VelociFAO 0.0.1 pre-alpha';
+  document.querySelector('.app-brand b').textContent=document.title;
   const logo='velocifao/logo.svg';
   document.querySelector('.app-brand img').src=logo;
   for(const item of document.querySelectorAll('link[rel=icon]')) {item.href=logo;item.type='image/svg+xml';}

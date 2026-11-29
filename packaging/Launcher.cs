@@ -21,10 +21,21 @@ internal static class Launcher
     public static int Main(string[] args)
     {
         var french = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr";
+        var fao = Array.IndexOf(args, "--fao") >= 0;
+        var title = fao ? "VelociFAO 0.0.1 pre-alpha" : Title;
         try
         {
             string installation = AppDomain.CurrentDomain.BaseDirectory;
             string application = Path.Combine(installation, "app");
+            if (fao)
+            {
+                string faoPage = Path.Combine(application, "velocifao", "index.html");
+                if (!File.Exists(faoPage))
+                    throw new FileNotFoundException(french
+                        ? "Relancez l’installation et cochez l’option VelociFAO."
+                        : "Run Setup again and select VelociFAO.", faoPage);
+                return OpenWindow(new Uri(faoPage).AbsoluteUri, installation, title, french);
+            }
             string settings = Path.Combine(installation, "plugins-folder.txt");
             string personal = File.Exists(settings) ? File.ReadAllText(settings, Encoding.UTF8).Trim() :
                 Path.Combine(installation, "plugins-personnels");
@@ -56,7 +67,7 @@ internal static class Launcher
             foreach (var folder in Directory.GetDirectories(personal))
             {
                 string id = Path.GetFileName(folder);
-                if (PluginId.IsMatch(id) && !stock.Contains(id) &&
+                if (id != "cam" && PluginId.IsMatch(id) && !stock.Contains(id) &&
                     (File.GetAttributes(folder) & FileAttributes.ReparsePoint) == 0 &&
                     File.Exists(Path.Combine(folder, "plugin.js")))
                     custom.Add(id);
@@ -66,27 +77,32 @@ internal static class Launcher
             ids.Sort(StringComparer.Ordinal);
             ids.AddRange(custom);
             string url = BuildApplicationUrl(page, personal, ids, custom);
-            string edge = FindEdge();
-            if (edge == null)
-            {
-                MessageBox.Show(french
-                    ? "Microsoft Edge 109 ou ultérieur est nécessaire. Installez une version compatible avec votre Windows."
-                    : "Microsoft Edge 109 or later is required. Install a version compatible with your Windows release.",
-                    Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return 2;
-            }
-            string profile = Path.Combine(installation, "Profil");
-            Process.Start(new ProcessStartInfo(edge,
-                "--start-maximized --no-first-run --user-data-dir=\"" + profile + "\" --app=\"" + url + "\"")
-                { UseShellExecute = false, WorkingDirectory = installation });
-            return 0;
+            return OpenWindow(url, installation, title, french);
         }
         catch (Exception error)
         {
-            MessageBox.Show((french ? "Impossible de lancer Velocivector.\n\n" : "Could not start Velocivector.\n\n") + error.Message,
-                Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show((french ? "Impossible de lancer " : "Could not start ") + title + ".\n\n" + error.Message,
+                title, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
+    }
+
+    private static int OpenWindow(string url, string installation, string title, bool french)
+    {
+        string edge = FindEdge();
+        if (edge == null)
+        {
+            MessageBox.Show(french
+                ? "Microsoft Edge 109 ou ultérieur est nécessaire. Installez une version compatible avec votre Windows."
+                : "Microsoft Edge 109 or later is required. Install a version compatible with your Windows release.",
+                title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return 2;
+        }
+        string profile = Path.Combine(installation, "Profil");
+        Process.Start(new ProcessStartInfo(edge,
+            "--start-maximized --no-first-run --user-data-dir=\"" + profile + "\" --app=\"" + url + "\"")
+            { UseShellExecute = false, WorkingDirectory = installation });
+        return 0;
     }
 
     internal static string BuildApplicationUrl(string page, string personal, List<string> plugins, List<string> custom)

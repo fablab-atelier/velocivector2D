@@ -24,8 +24,6 @@ I18n.register('ja', {
   "Tableau de cotes CSV invalide.": "寸法 CSV が無効です。",
   "help.dimensionTable.title": "図面の寸法",
   "help.dimensionTable.effect": "プロジェクト → 図面の寸法を編集. 図面の寸法をクリックすると、その識別子が数式に挿入されます。 CSV を書き出す / CSV を読み込む. 図面上の計算寸法には「fx :」が付きます。別の寸法を参照している場合に識別子が表示されます。 編集中は参照した寸法が緑色で強調されます。",
-  "help.cam.title": "CAMワークショップ",
-  "help.cam.effect": "ツールバーで加工環境と制御装置を選択します。フライス加工ではプレビュー内の図形を選択します。Ctrl または Shift で複数選択できます。工程アイコンで設定を開き、目のアイコンで工具経路の表示を切り替えます。",
   "help.workshopBuilder.title": "ワークショップ作成",
   "help.workshopBuilder.effect": "VCV 図面からパラメトリック工房を作成します。 含める寸法とレイヤーの役割を選択します。 工房を保存しました。Velocivector を再起動してください。 生成した工房は「工房を削除」で削除できます。元の VCV がある場合は、確定前にフォルダーを開いてコピーできます。",
   "Dimensions de la sélection": "選択範囲の寸法",

@@ -24,8 +24,6 @@ I18n.register('cs', {
   "Tableau de cotes CSV invalide.": "Neplatný soubor CSV kót.",
   "help.dimensionTable.title": "Kóty výkresu",
   "help.dimensionTable.effect": "Projekt → Upravit kóty výkresu. Kliknutím na kótu výkresu vložíte její identifikátor do vzorce. Exportovat CSV / Importovat CSV. V kresbě mají vypočtené kóty předponu „fx :“. Identifikátor se zobrazí, jen když kóta odkazuje na jinou kótu. Při úpravě jsou odkazované kóty zvýrazněny zeleně.",
-  "help.cam.title": "Dílna CAM",
-  "help.cam.effect": "Na panelu dílny vyberte prostředí a řídicí jednotku. Pro frézování vyberte viditelnou geometrii v náhledu. Pomocí Ctrl nebo Shift vyberte více objektů. Ikona operace otevře nastavení a oko přepíná viditelnost dráhy.",
   "help.workshopBuilder.title": "Tvůrce dílen",
   "help.workshopBuilder.effect": "Vytváří parametrické dílny z výkresů VCV. Vyberte kóty a role vrstev. Dílna uložena. Restartujte Velocivector. Ve vytvořené dílně zvolte „Odstranit dílnu“. Pokud existuje zdrojový VCV, otevřete jeho složku a před potvrzením jej zkopírujte.",
   "Dimensions de la sélection": "Rozměry výběru",

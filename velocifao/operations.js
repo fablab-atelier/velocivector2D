@@ -1,10 +1,10 @@
 'use strict';
 VelocivectorPlugins.registerAsync('cam',async load=>{
-  await Promise.all([load('cam/engine.js'),load('cam/messages.js')]);
+  await Promise.all([load('cam/cam-engine.js'),load('cam/cam-messages.js')]);
   const E=CamEngine;
   return {id:'cam',apiVersion:1,messages:CamMessages,
     preferences:[{key:'environment',label:'environment',default:'milling',options:Object.keys(E.environments)}],
-    about:{version:'0.1.0',description:'description',authors:['Velocivector 2D CAD'],license:'GNU GPL v3'},
+    about:{version:'0.0.1 pre-alpha',description:'description',authors:['Velocivector 2D CAD'],license:'GNU GPL v3'},
     workshops:[{id:'cam',title:'title',mount}]};
 
   function mount(root,api,snapshot={}) {

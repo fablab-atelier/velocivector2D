@@ -2,8 +2,6 @@
 const helpFR=Object.freeze({
   "help.dimensionTable.title": "Cotes du dessin",
   "help.dimensionTable.effect": "Ouvrez Projet → Éditer les cotes du dessin pour renommer les identifiants ou modifier les valeurs et calculs. Le tableau peut être exporté et réimporté en CSV. Dans l’éditeur de cote, cliquez sur une cote pour insérer son identifiant. Sur le dessin, une cote calculée porte le préfixe « fx : ». Son identifiant ne s’affiche que si elle fait référence à une autre cote. Pendant la saisie, les cotes référencées sont mises en évidence en vert.",
-  "help.cam.title": "Atelier FAO",
-  "help.cam.effect": "Choisissez l’environnement et le contrôleur dans la barre de l’atelier. En fraisage, sélectionnez les tracés visibles dans l’aperçu. Ctrl ou Maj permet une sélection multiple. Cliquez sur un pictogramme d’usinage pour ouvrir ses réglages. L’œil de la liste bascule la visibilité du parcours.",
   "help.workshopBuilder.title": "Fabrique d’ateliers",
   "help.workshopBuilder.effect": "Crée des ateliers paramétriques à partir de dessins VCV. Choisissez les cotes et le rôle des calques à inclure. Atelier enregistré. Relancez Velocivector pour le charger. Dans un atelier généré, utilisez « Supprimer l’atelier ». Si un VCV source existe, ouvrez son dossier pour le copier avant de confirmer.",
   "help.radial.title": "Radiale",

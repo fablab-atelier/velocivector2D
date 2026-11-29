@@ -24,8 +24,6 @@ I18n.register('tr', {
   "Tableau de cotes CSV invalide.": "Geçersiz ölçü CSV dosyası.",
   "help.dimensionTable.title": "Çizim ölçüleri",
   "help.dimensionTable.effect": "Proje → Çizim ölçülerini düzenle. Tanımlayıcısını formüle eklemek için çizimdeki bir ölçüye tıklayın. CSV dışa aktar / CSV içe aktar. Çizimde hesaplanan ölçüler «fx :» öneki alır. Tanımlayıcı yalnızca başka bir ölçüye başvurulduğunda görünür. Düzenleme sırasında başvurulan ölçüler yeşil renkle vurgulanır.",
-  "help.cam.title": "CAM atölyesi",
-  "help.cam.effect": "Atölye araç çubuğundan ortamı ve denetleyiciyi seçin. Frezeleme için önizlemedeki çizimleri seçin. Ctrl veya Shift ile birden fazla çizim seçin. İşlem simgesi ayarları açar. Göz simgesi takım yolunu gösterir veya gizler.",
   "help.workshopBuilder.title": "Atölye oluşturucu",
   "help.workshopBuilder.effect": "VCV çizimlerinden parametrik atölye oluşturur. Ölçüleri ve katman rollerini seçin. Atölye kaydedildi. Velocivector’ı yeniden başlatın. Oluşturulan atölyede «Atölyeyi sil» seçeneğini kullanın. Kaynak VCV varsa onaylamadan önce klasörü açıp dosyayı kopyalayın.",
   "Dimensions de la sélection": "Seçimin boyutları",

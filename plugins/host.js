@@ -571,6 +571,7 @@ const VelocivectorPlugins=(()=>{
 
   function scriptUrl(path) {
     const id=path.split('/')[0];
+    if(id==='cam'&&faoMode) return new URL('velocifao/'+path.slice(4),document.baseURI).href;
     return personalRoot&&personalIds.has(id)?new URL(path,personalRoot).href:new URL('plugins/'+path,document.baseURI).href;
   }
   function localScript(path) {
@@ -590,7 +591,7 @@ const VelocivectorPlugins=(()=>{
   function refresh() {
     const menu=$('pluginsMenu'), buttons=[], builder=[];
     for(const {plugin,entries} of registry.values()) for(const {entry,method} of entries) {
-      if(method==='write') continue;
+      if(method==='write'||plugin.id==='cam') continue;
       const api=context(plugin), button=document.createElement('button');
       button.type='button';button.textContent=api.t(entry.title);
       menuAction(button,async()=>{
@@ -628,10 +629,12 @@ const VelocivectorPlugins=(()=>{
   });
   const requested=launchOptions.get('plugins');
   async function start() {
-    for(const id of new Set((requested??'transmissions,pulleys,airfoils,drone,cam,workshop-builder').split(',').filter(id=>idPattern.test(id)))) {
+    const ids=faoMode?['cam']:(requested??'transmissions,pulleys,airfoils,drone,workshop-builder')
+      .split(',').filter(id=>idPattern.test(id)&&id!=='cam');
+    for(const id of new Set(ids)) {
       expectedId=id;
       pending=null;
-      try {await localScript(id+'/plugin.js');await pending;}
+      try {await localScript(id+(faoMode?'/operations.js':'/plugin.js'));await pending;}
       catch(error) {console.warn('Velocivector extension failed:',id,error);}
       if(!registry.has(id)) console.warn('Velocivector extension failed:',id);
     }

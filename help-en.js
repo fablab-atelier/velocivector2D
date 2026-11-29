@@ -2,8 +2,6 @@
 const helpEN=Object.freeze({
   "help.dimensionTable.title": "Drawing dimensions",
   "help.dimensionTable.effect": "Project → Edit drawing dimensions. Click a dimension in the drawing to insert its identifier into the formula. Export CSV / Import CSV. On the drawing, calculated dimensions carry the prefix “fx :”. Their identifiers appear only when they reference another dimension. Referenced dimensions are highlighted in green during editing.",
-  "help.cam.title": "CAM workshop",
-  "help.cam.effect": "Choose the environment and controller in the workshop toolbar. For milling, select visible geometry in the preview. Use Ctrl or Shift to select multiple traces. Click an operation icon to open its settings. The eye in the operation list toggles the toolpath.",
   "help.workshopBuilder.title": "Workshop Builder",
   "help.workshopBuilder.effect": "Creates parametric workshops from VCV drawings. Choose dimensions and layer roles to include. Workshop saved. Restart Velocivector to load it. In a generated workshop, use Delete workshop. If a source VCV exists, open its folder to copy the file before confirming.",
   "help.radial.title": "Radial",

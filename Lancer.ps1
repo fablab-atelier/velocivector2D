@@ -113,10 +113,10 @@ $existing = [VelocivectorWindows]::Find()
 $url = ([Uri] $app).AbsoluteUri
 $pluginRoot = Join-Path $PSScriptRoot 'plugins'
 if ($Fao) {
-    $url += '?fao=1&plugins=cam'
+    $url += '?fao=1'
 } elseif (Test-Path -LiteralPath $pluginRoot) {
     $pluginIds = @(Get-ChildItem -LiteralPath $pluginRoot -Directory | Where-Object {
-        $_.Name -cmatch '^[a-z][a-z0-9-]{0,47}$' -and
+        $_.Name -cne 'cam' -and $_.Name -cmatch '^[a-z][a-z0-9-]{0,47}$' -and
         (Test-Path -LiteralPath (Join-Path $_.FullName 'plugin.js') -PathType Leaf)
     } | Sort-Object Name | Select-Object -ExpandProperty Name)
     $url += '?plugins=' + [Uri]::EscapeDataString(($pluginIds -join ','))

@@ -24,8 +24,6 @@ I18n.register('pl', {
   "Tableau de cotes CSV invalide.": "Nieprawidłowy CSV wymiarów.",
   "help.dimensionTable.title": "Wymiary rysunku",
   "help.dimensionTable.effect": "Projekt → Edytuj wymiary rysunku. Kliknij wymiar, aby wstawić jego identyfikator do wzoru. Eksportuj CSV / Importuj CSV. Na rysunku obliczone wymiary mają prefiks „fx :”. Identyfikator pojawia się, gdy wymiar odwołuje się do innego. Wymiary użyte w formule są podczas edycji wyróżnione na zielono.",
-  "help.cam.title": "Warsztat CAM",
-  "help.cam.effect": "Wybierz środowisko i sterownik na pasku warsztatu. Do frezowania zaznacz widoczną geometrię na podglądzie. Ctrl lub Shift pozwala wybrać kilka obiektów. Ikona otwiera ustawienia operacji. Oko przełącza widoczność ścieżki.",
   "help.workshopBuilder.title": "Kreator warsztatów",
   "help.workshopBuilder.effect": "Tworzy warsztaty parametryczne z rysunków VCV. Wybierz wymiary i role warstw. Zapisano warsztat. Uruchom ponownie Velocivector. W wygenerowanym warsztacie wybierz „Usuń warsztat”. Jeśli jest źródłowy VCV, otwórz jego folder i skopiuj plik przed potwierdzeniem.",
   "Dimensions de la sélection": "Wymiary zaznaczenia",

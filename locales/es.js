@@ -24,8 +24,6 @@ I18n.register('es', {
   "Tableau de cotes CSV invalide.": "CSV de cotas no válido.",
   "help.dimensionTable.title": "Cotas del dibujo",
   "help.dimensionTable.effect": "Proyecto → Editar cotas del dibujo. Haz clic en una cota para insertar su identificador en la fórmula. Exportar CSV / Importar CSV. En el dibujo, las cotas calculadas llevan «fx :». El identificador aparece cuando la cota depende de otra. Las cotas referenciadas se resaltan en verde durante la edición.",
-  "help.cam.title": "Taller CAM",
-  "help.cam.effect": "Elige el entorno y el controlador en la barra del taller. Para fresar, selecciona trazados visibles en la vista previa. Usa Ctrl o Mayús para selección múltiple. Pulsa un pictograma para abrir los ajustes. El ojo controla la visibilidad de la trayectoria.",
   "help.workshopBuilder.title": "Creador de talleres",
   "help.workshopBuilder.effect": "Crea talleres paramétricos a partir de dibujos VCV. Elige las cotas y la función de las capas. Taller guardado. Reinicia Velocivector para cargarlo. En un taller generado, usa «Eliminar taller». Si hay un VCV de origen, abre su carpeta para copiarlo antes de confirmar.",
   "Dimensions de la sélection": "Dimensiones de la selección",

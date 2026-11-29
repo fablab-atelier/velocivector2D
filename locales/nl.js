@@ -24,8 +24,6 @@ I18n.register('nl', {
   "Tableau de cotes CSV invalide.": "Ongeldige maten-CSV.",
   "help.dimensionTable.title": "Tekeningmaten",
   "help.dimensionTable.effect": "Project → Tekeningmaten bewerken. Klik op een maat om de identificatie in de formule in te voegen. CSV exporteren / CSV importeren. Berekende maten krijgen in de tekening het voorvoegsel ‘fx :’. De identificatie verschijnt bij een verwijzing naar een andere maat. Verwijzingen worden tijdens het bewerken groen gemarkeerd.",
-  "help.cam.title": "CAM-werkplaats",
-  "help.cam.effect": "Kies de omgeving en besturing in de werkbalk. Selecteer bij frezen de zichtbare vormen in de voorvertoning. Gebruik Ctrl of Shift voor meerdere vormen. Het bewerkingspictogram opent de instellingen. Het oog toont of verbergt het gereedschapspad.",
   "help.workshopBuilder.title": "Werkplaatsbouwer",
   "help.workshopBuilder.effect": "Maakt parametrische werkplaatsen van VCV-tekeningen. Kies maten en laagrollen. Werkplaats opgeslagen. Start Velocivector opnieuw. Gebruik in een gegenereerde werkplaats ‘Werkplaats verwijderen’. Open bij een VCV-bronbestand de map om het bestand vóór bevestiging te kopiëren.",
   "Dimensions de la sélection": "Afmetingen van selectie",

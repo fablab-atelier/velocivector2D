@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('zh', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000（曲线转多段线）",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "文件将超过 1.5 MB（{size} MB）。继续导出吗？",
   "Historique d’annulation · {count} / 20 étapes": "撤销历史 · {count} / 20 步",
   "Agrandir le logo": "放大标志",
   "Ouvrir récent": "打开最近文件",
@@ -22,6 +24,8 @@ I18n.register('zh', {
   "Tableau de cotes CSV invalide.": "尺寸 CSV 无效。",
   "help.dimensionTable.title": "图纸尺寸",
   "help.dimensionTable.effect": "项目 → 编辑图纸尺寸. 点击图纸中的尺寸，将其标识符插入公式。 导出 CSV / 导入 CSV. 图纸中的计算尺寸带有「fx :」前缀。引用另一尺寸时才显示该尺寸的标识符。 编辑时，引用的尺寸会以绿色高亮显示。",
+  "help.cam.title": "CAM 工作坊",
+  "help.cam.effect": "在工作坊工具栏中选择加工环境和控制器。铣削时在预览中选择可见图形。按住 Ctrl 或 Shift 可多选。点击工序图标打开设置，点击眼睛图标显示或隐藏刀路。",
   "help.workshopBuilder.title": "工作坊生成器",
   "help.workshopBuilder.effect": "从 VCV 图纸创建参数化工作坊。 选择要包含的尺寸与图层用途。 已保存工作坊。重启 Velocivector 加载。 在生成的工作坊中选择“删除工作坊”。如果存在源 VCV，可在确认前打开目录并复制该文件。",
   "Dimensions de la sélection": "选区尺寸",
@@ -565,7 +569,7 @@ I18n.register('zh', {
   "help.perspective.effect": "在预览中选取要进行透视校正区域的四角。",
   "help.straighten.effect": "选定目标轴，再在参照线上指定两点。图像旋转至参照线与该轴对齐。",
   "help.native.effect": "保存为 VCV 可保留可编辑的图形，以及图层、尺寸、约束、文字和图像。 打开最近文件列出最后打开的 15 个文件。浏览器允许写入时，保存会写回已打开的文件。 VCV 文件重新打开后，仍可撤销最多 20 步。",
-  "help.exportVector.effect": "选择格式，然后导出选区、指定图层或整个图形。若包含文字，则以矢量轮廓导出。默认省略构造线。",
+  "help.exportVector.effect": "选择格式，然后导出选区、指定图层或整个图形。若包含文字，则以矢量轮廓导出。默认省略构造线。 DXF 2000 保留原生曲线。如果目标软件无法读取曲线，请选择多段线版本。",
   "help.exportRaster.effect": "选择一个位图图层导出。导出时忽略图层的显示不透明度设置。",
   "help.preferences.effect": "设置语言、光标模式和工具颜色。快捷键可按类别修改，可随时在设置中查看当前分配。",
   "help.constraintWorkflow.title": "应用和移除约束",

@@ -6,15 +6,15 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
-[assembly: System.Reflection.AssemblyTitle("Velocivector 0.1.0 alpha")]
-[assembly: System.Reflection.AssemblyProduct("Velocivector 0.1.0 alpha")]
-[assembly: System.Reflection.AssemblyFileVersion("0.1.0.0")]
-[assembly: System.Reflection.AssemblyVersion("0.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("0.1.0-alpha")]
+[assembly: System.Reflection.AssemblyTitle("Velocivector 0.1.1 alpha")]
+[assembly: System.Reflection.AssemblyProduct("Velocivector 0.1.1 alpha")]
+[assembly: System.Reflection.AssemblyFileVersion("0.1.1.0")]
+[assembly: System.Reflection.AssemblyVersion("0.1.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("0.1.1-alpha")]
 
 internal static class Launcher
 {
-    private const string Title = "Velocivector 0.1.0 alpha";
+    private const string Title = "Velocivector 0.1.1 alpha";
     private static readonly Regex PluginId = new Regex(@"\A[a-z][a-z0-9-]{0,47}\z");
 
     [STAThread]

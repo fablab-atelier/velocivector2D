@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('pl', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (krzywe jako polilinie)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "Plik przekroczy 1,5 MB ({size} MB). Kontynuować eksport?",
   "Historique d’annulation · {count} / 20 étapes": "Historia cofania · {count} / 20 kroków",
   "Agrandir le logo": "Powiększ logo",
   "Ouvrir récent": "Otwórz ostatnie",
@@ -22,6 +24,8 @@ I18n.register('pl', {
   "Tableau de cotes CSV invalide.": "Nieprawidłowy CSV wymiarów.",
   "help.dimensionTable.title": "Wymiary rysunku",
   "help.dimensionTable.effect": "Projekt → Edytuj wymiary rysunku. Kliknij wymiar, aby wstawić jego identyfikator do wzoru. Eksportuj CSV / Importuj CSV. Na rysunku obliczone wymiary mają prefiks „fx :”. Identyfikator pojawia się, gdy wymiar odwołuje się do innego. Wymiary użyte w formule są podczas edycji wyróżnione na zielono.",
+  "help.cam.title": "Warsztat CAM",
+  "help.cam.effect": "Wybierz środowisko i sterownik na pasku warsztatu. Do frezowania zaznacz widoczną geometrię na podglądzie. Ctrl lub Shift pozwala wybrać kilka obiektów. Ikona otwiera ustawienia operacji. Oko przełącza widoczność ścieżki.",
   "help.workshopBuilder.title": "Kreator warsztatów",
   "help.workshopBuilder.effect": "Tworzy warsztaty parametryczne z rysunków VCV. Wybierz wymiary i role warstw. Zapisano warsztat. Uruchom ponownie Velocivector. W wygenerowanym warsztacie wybierz „Usuń warsztat”. Jeśli jest źródłowy VCV, otwórz jego folder i skopiuj plik przed potwierdzeniem.",
   "Dimensions de la sélection": "Wymiary zaznaczenia",
@@ -947,7 +951,7 @@ I18n.register('pl', {
   "help.native.title": "Velocivector projekt",
   "help.native.effect": "Zapisz się jako VCV, aby zachować rysunek edytowalny, w tym warstwy, wymiary, ograniczenia, tekst i obrazy. Otwórz ostatnie pokazuje 15 plików. Zapisz nadpisuje otwarty plik, jeśli dostęp jest dozwolony. Plik VCV przechowuje do 20 kroków cofania dostępnych po ponownym otwarciu.",
   "help.exportVector.title": "Wywóz wektorowy",
-  "help.exportVector.effect": "Wybierz format i wyeksportuj bieżący wybór, określone warstwy lub cały rysunek. Włączony tekst jest konwertowany na okresy. Geometria konstrukcji jest domyślnie wykluczona.",
+  "help.exportVector.effect": "Wybierz format i wyeksportuj bieżący wybór, określone warstwy lub cały rysunek. Włączony tekst jest konwertowany na okresy. Geometria konstrukcji jest domyślnie wykluczona. DXF 2000 zachowuje natywne krzywe. Jeśli program docelowy ich nie odczytuje, wybierz wariant z poliliniami.",
   "help.exportRaster.title": "Eksport PNG",
   "help.exportRaster.effect": "Wybierz jeden warstw raster do wywozu.",
   "help.preferences.effect": "Wybierz język, tryb kursoru i kolory narzędzia. Skrótki można edytować według kategorii. Sprawdź ich aktualne wiązania.",

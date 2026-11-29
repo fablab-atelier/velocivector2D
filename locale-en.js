@@ -1,5 +1,7 @@
 'use strict';
 const englishMessages=Object.freeze({
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (curves as polylines)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "The file will exceed 1.5 MB ({size} MB). Continue exporting?",
   "Historique d’annulation · {count} / 20 étapes": "Undo history · {count} / 20 steps",
   "Agrandir le logo": "Enlarge the logo",
   "Ouvrir récent": "Open recent",

@@ -69,6 +69,9 @@ const createFormats=()=>{
 
   function validateNative(doc) {
     if(doc?.version!==1 || !Number.isInteger(doc.units) || !units[doc.units] || !Array.isArray(doc.layers) || !Array.isArray(doc.entities)) throw Error('Format de projet incompatible.');
+    if(doc.pluginData!==undefined&&(!doc.pluginData||typeof doc.pluginData!=='object'||Array.isArray(doc.pluginData)||
+      Object.keys(doc.pluginData).some(id=>!/^[a-z][a-z0-9-]{0,47}$/.test(id))||JSON.stringify(doc.pluginData).length>2000000))
+      throw Error('Format de projet incompatible.');
     const names=new Set(), imageLayers=new Set(), originNames=new Set();
     for(const l of doc.layers) {
       if(!l || typeof l.name!=='string' || !l.name.trim() || /[\r\n]/.test(l.name) || names.has(l.name) || !/^#[\da-f]{6}$/i.test(l.color) || typeof l.visible!=='boolean') throw Error('Calque invalide.');
@@ -82,6 +85,8 @@ const createFormats=()=>{
         imageLayers.add(l.name);
       }
       if(l.constructionVisible!==undefined&&typeof l.constructionVisible!=='boolean') throw Error('Visibilité des traits de construction invalide.');
+      if(l.faoConstructionVisible!==undefined&&typeof l.faoConstructionVisible!=='boolean') throw Error('Visibilité des traits de construction invalide.');
+      if(l.opacity!==undefined&&(!Number.isFinite(l.opacity)||l.opacity<0||l.opacity>100)) throw Error('Calque invalide.');
       if(l.origins!==undefined&&!Array.isArray(l.origins)) throw Error('Origines de travail invalides.');
       for(const origin of l.origins??[]) {
         if(!origin||typeof origin.name!=='string'||!/^POT[1-9]\d*$/.test(origin.name)||
@@ -259,6 +264,18 @@ const createFormats=()=>{
       ![...xs,...ys].every(Number.isFinite)||
       weights.length&&(weights.length!==count||!weights.every(w=>Number.isFinite(w)&&w>0))) return null;
     const points=xs.map((x,i)=>[x,ys[i]]);
+    if(degree===3&&!(flags&2)&&weights.every(w=>w===weights[0])&&(count-1)%3===0) {
+      const spans=(count-1)/3;
+      const endKnots=knots.slice(-4);
+      const clamped=knots.slice(0,4).every(k=>k===knots[0])&&endKnots.every(k=>k===endKnots[0]);
+      const joined=Array.from({length:spans-1},(_,i)=>4+3*i).every(at=>
+        knots[at]>knots[at-1]&&knots[at]===knots[at+1]&&knots[at]===knots[at+2]&&knots[at]<knots[at+3]);
+      if(clamped&&joined&&(spans>1||flags&1)) {
+        const segments=Array.from({length:spans},(_,i)=>({type:'bezier',p:points.slice(3*i,3*i+4)}));
+        const closed=Boolean(flags&1)&&geometry.dist(points[0],points.at(-1))<=geometry.eps;
+        return {type:'path',segments,closed};
+      }
+    }
     if(degree===3&&count===4&&!(flags&3)&&weights.every(w=>w===weights[0])&&
       knots.slice(0,4).every(k=>k===knots[0])&&knots.slice(4).every(k=>k===knots[4])) {
       return {type:'bezier',p:points};
@@ -357,7 +374,7 @@ const createFormats=()=>{
     return doc.entities.some(e=>e.type!=='point'&&(includeConstruction||geometry.hasRegularStroke(e)));
   }
 
-  function write(doc,version=false,{includeConstruction=false}={}) {
+  function write(doc,version=false,{includeConstruction=false,curvePolylines=false}={}) {
     const legacy=version===true||version==='r12', r14=version==='r14';
     if((legacy||r14)&&doc.units!==4) {
       const scale=millimeters[doc.units];
@@ -465,7 +482,45 @@ const createFormats=()=>{
       }
     };
     const needsSeparateCurves=e=>e.type==='path'&&e.segments.some(part=>part.type==='bezier'||part.type==='ellipse');
-    const entities=legacy?strokes:strokes.flatMap(e=>{
+    function writeSpline(spans,closed,layer,style) {
+      const points=spans.flatMap((span,i)=>i?span.p.slice(1):span.p);
+      begin('SPLINE',layer,'AcDbSpline',style);
+      pair(210,0,220,0,230,1,70,closed?9:8,71,3,72,points.length+4,73,points.length,74,0,
+        42,1e-7,43,1e-7,44,1e-10);
+      pair(40,0,40,0,40,0,40,0);
+      for(let i=1;i<spans.length;i++) pair(40,i,40,i,40,i);
+      for(let i=0;i<4;i++) pair(40,spans.length);
+      for(const point of points) p(10,point);
+    }
+    const tolerance=.01/millimeters[doc.units];
+    function flatten(entity) {
+      if(entity.type==='path'||entity.type==='spline') {
+        const parts=entity.type==='path'?entity.segments:geometry.splineSpans(entity);
+        return parts.flatMap((part,i)=>flatten(part).slice(i?1:0));
+      }
+      if(entity.type==='line') return entity.p;
+      if(entity.type==='bezier') {
+        const points=[entity.p[0]];
+        const append=(controls,depth=0)=>{
+          const [a,b,c,d]=controls;
+          if(depth===16||[b,c].every(point=>geometry.dist(point,geometry.nearest(a,d,point))<=tolerance)) {
+            points.push(d);return;
+          }
+          const ab=geometry.mid(a,b),bc=geometry.mid(b,c),cd=geometry.mid(c,d);
+          const u=geometry.mid(ab,bc),v=geometry.mid(bc,cd),m=geometry.mid(u,v);
+          append([a,ab,u,m],depth+1);append([m,v,cd,d],depth+1);
+        };
+        append(entity.p);
+        return points;
+      }
+      const start=entity.type==='arc'?entity.a:entity.t??0, sweep=entity.s??(entity.reversed?-geometry.tau:geometry.tau);
+      const radius=Math.max(entity.r,entity.ry??0);
+      const step=Math.min(Math.PI/2,4*Math.asin(Math.sqrt(Math.min(.5,tolerance/(2*radius)))));
+      const count=Math.min(65536,Math.max(1,Math.ceil(Math.abs(sweep)/step)));
+      return Array.from({length:count+1},(_,i)=>geometry.controls(entity,start+sweep*i/count));
+    }
+    const entities=legacy||curvePolylines?strokes:strokes.flatMap(e=>{
+      if(!r14&&(e.type==='spline'||e.type==='path'&&e.segments.every(part=>part.type==='bezier'))) return [e];
       const parts=e.type==='spline'?geometry.splineSpans(e):needsSeparateCurves(e)?e.segments:null;
       return parts?parts.map(part=>({...part,layer:e.layer,construction:e.construction})):[e];
     });
@@ -483,8 +538,11 @@ const createFormats=()=>{
       if(e.type==='poly') curvePolyline(e.p,e.closed,l,[],style);
       if(e.type==='path') {
         if(needsSeparateCurves(e)) {
-          const points=geometry.trace(e,Math.max(1,Formats.millimeters[doc.units]*10));
-          curvePolyline(e.closed?points.slice(0,-1):points,e.closed,l,[],style);
+          if(!legacy&&!curvePolylines) writeSpline(e.segments,e.closed,l,style);
+          else {
+            const points=flatten(e);
+            curvePolyline(e.closed?points.slice(0,-1):points,e.closed,l,[],style);
+          }
           continue;
         }
         const p=[],b=[];
@@ -497,8 +555,8 @@ const createFormats=()=>{
         curvePolyline(p,e.closed,l,b,style);
       }
       if(e.type==='ellipse' || e.type==='bezier' || e.type==='spline') {
-        if(legacy) {
-          const points=geometry.trace(e,Math.max(1,Formats.millimeters[doc.units]*10));
+        if(legacy||curvePolylines) {
+          const points=flatten(e);
           const closed=e.type==='ellipse'&&e.s===undefined||e.closed===true;
           curvePolyline(closed?points.slice(0,-1):points,closed,l,[],style);
         } else if(e.type==='ellipse') {
@@ -507,11 +565,7 @@ const createFormats=()=>{
           const start=(e.t??0)-(swap?Math.PI/2:0),s=e.s??geometry.tau;
           pair(40,Math.min(e.r,e.ry)/Math.max(e.r,e.ry),41,e.s===undefined?0:geometry.mod(s>0?start:start+s),
             42,e.s===undefined?geometry.tau:geometry.mod(s>0?start+s:start));
-        } else {
-          begin('SPLINE',l,'AcDbSpline',style);pair(210,0,220,0,230,1,70,8,71,3,72,8,73,4,74,0);
-          for(const k of [0,0,0,0,1,1,1,1]) pair(40,k);
-          for(const v of e.p) p(10,v);
-        }
+        } else writeSpline(e.type==='spline'?geometry.splineSpans(e):[e],e.closed===true,l,style);
       }
     }
     pair(0,'ENDSEC',0,'EOF');

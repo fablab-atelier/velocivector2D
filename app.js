@@ -1,5 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
+const faoMode=new URLSearchParams(location.search).get('fao')==='1';
 const canvas = $('drawing'), context = canvas.getContext('2d');
 const definitions = {
   select:['↖','Sélection et déplacement','V','Glissez la sélection par un sommet, un milieu ou le centre du cadre. Ctrl + glisser déplace seulement le point ou le tracé saisi.'],
@@ -126,7 +127,7 @@ function updateShortcutTitles() {
     key.textContent=shortcuts[id]?shortcutText(shortcuts[id]):'';
   }
   $('frameReadout').title=I18n.t('Arrondi des dimensions · Tab : 1 mm · Maj + Tab : 10 mm');
-  for(const button of $('tools').children) {
+  for(const button of $('tools').querySelectorAll('[data-tool]')) {
     const id=button.dataset.tool, variant=toolForMethod(id), label=I18n.t(definitions[variant][1]);
     const alternate=id==='poly'?(variant==='poly'?shortcuts.polyAlternate:shortcuts['tool:'+variant]):null;
     const keys=[shortcuts['tool:'+id],alternate].filter(Boolean);
@@ -392,7 +393,8 @@ function applyTheme() {
   requestDraw();
 }
 function constructionShown(layer) {
-  return doc.layers.find(l=>l.name===layer)?.constructionVisible!==false;
+  const item=doc.layers.find(l=>l.name===layer);
+  return faoMode?item?.faoConstructionVisible===true:item?.constructionVisible!==false;
 }
 const visible = e => e&&doc.layers.find(l=>l.name===e.layer)?.visible&&
   (constructionShown(e.layer)||G.hasRegularStroke(e));
@@ -514,8 +516,12 @@ const selected = () => doc.entities.filter(e=>selection.has(e.id)&&
   (visible(e)||e.vectorGroup&&doc.layers.some(layer=>layer.name===e.layer&&layer.visible)));
 const num = x => Number(x.toFixed(5)).toLocaleString(I18n.locale,{maximumFractionDigits:5});
 const message = text => { $('status').textContent=text; };
-const screen = p => [viewport[0]/2+(p[0]-camera.x)*camera.scale,viewport[1]/2-(p[1]-camera.y)*camera.scale];
-const world = p => [camera.x+(p[0]-viewport[0]/2)/camera.scale,camera.y-(p[1]-viewport[1]/2)/camera.scale];
+const viewFaoPoint=p=>faoMode?globalThis.VelociFao?.reference(p)??p:p;
+const screen = point => {
+  const p=viewFaoPoint(point);
+  return [viewport[0]/2+(p[0]-camera.x)*camera.scale,viewport[1]/2-(p[1]-camera.y)*camera.scale];
+};
+const world = p => viewFaoPoint([camera.x+(p[0]-viewport[0]/2)/camera.scale,camera.y-(p[1]-viewport[1]/2)/camera.scale]);
 const mouse = e => {const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
 const identity = e => ({...e,id:nextId++});
 const newVectorGroup=()=>[...crypto.getRandomValues(new Uint32Array(4))].map(n=>n.toString(16).padStart(8,'0')).join('');
@@ -600,6 +606,7 @@ function update() {
   drawLayers();
   updateTextPanel();
   if(rasterMode) $('hint').textContent=rasterHint();
+  if(faoMode) globalThis.VelociFao?.refresh();
   requestDraw();
 }
 function commit(change,join=true,protectContour=false,validated=false,keepGroup=false,coincidence=join,movement=false,recordUndo=true,blockedFeedback=false) {
@@ -728,6 +735,7 @@ function add(entities,axes=[],relations=[],centerSnap=null) {
   return commit(d=>({...d,entities:[...d.entities,...additions],constraints:[...(d.constraints??[]),...defaults]}));
 }
 function choose(id) {
+  if(faoMode&&id!=='select') return false;
   if(tool==='bezier' && points.length) {
     if(id===tool) return false;
     finishBezier();
@@ -988,7 +996,7 @@ function selectSegment(entity,position,mod={}) {
   segmentSelection.set(entity.id,indices);
   selection.add(entity.id);
 }
-const layerGray=['#ffffff','#bdbdbd','#858585','#565656','#303030','#000000'];
+const layerGray=['#000000','#303030','#565656','#858585','#a3a3a3','#bdbdbd'];
 const layerHues=['Rouge','Orange','Jaune','Vert','Bleu','Violet'];
 const layerColors=[
   ['#df3434','#dd701f','#c7a915','#42a34f','#3482d2','#9052c4'],
@@ -997,16 +1005,28 @@ const layerColors=[
   ['#891d23','#853d13','#755c10','#205d32','#194b84','#542f76'],
   ['#701921','#6e3111','#5d4b10','#194b29','#143b69','#47275e']
 ];
-const layerSequence=layerColors.flat().concat(layerGray.slice(0,-1));
+const layerSequence=layerColors.flat().concat(layerGray.slice(1));
 const nextLayerColor=()=>layerSequence[(doc.layers.length-1)%layerSequence.length];
+const layerPaletteRows=[...layerColors,layerGray];
+const importLayerColors=[layerGray[0],...layerSequence];
+function vectorImportLayers(sourceLayers,optimizedDxf) {
+  const existing=new Set(doc.layers.map(layer=>layer.name));
+  const added=sourceLayers.filter(layer=>!existing.has(layer.name));
+  return optimizedDxf?added.map((layer,index)=>({...layer,color:importLayerColors[index%importLayerColors.length]})):added;
+}
+function drawingLayerInk(color) {
+  if(color==='#cbd9eb'||color==='#000000'&&theme==='dark'||color==='#ffffff'&&theme==='light')
+    return palettes[theme].defaultInk;
+  return color;
+}
 function openLayerPalette(layer,button) {
   const menu=$('layerPalette'), box=button.getBoundingClientRect(), shades=$('layerSwatches');
   shades.replaceChildren();
-  const names=[I18n.t('Blanc'),I18n.t('Gris clair'),I18n.t('Gris'),I18n.t('Gris foncé'),I18n.t('Anthracite'),I18n.t('Noir')];
-  for(const [row,colors] of [layerGray,...layerColors].entries()) for(const [i,color] of colors.entries()) {
+  const names=[I18n.t('Noir'),I18n.t('Anthracite'),I18n.t('Gris foncé'),I18n.t('Gris'),I18n.t('Gris clair')+' 1',I18n.t('Gris clair')+' 2'];
+  for(const [row,colors] of layerPaletteRows.entries()) for(const [i,color] of colors.entries()) {
     const swatch=document.createElement('button');
     swatch.type='button';swatch.style.setProperty('--layer-swatch',color);
-    swatch.title=row?I18n.t(layerHues[i])+I18n.t(' · nuance ')+row:names[i];
+    swatch.title=colors===layerGray?names[i]:I18n.t(layerHues[i])+I18n.t(' · nuance ')+(row+1);
     swatch.setAttribute('aria-label',swatch.title);
     swatch.setAttribute('aria-pressed',String(layer.color===color));
     swatch.onclick=()=>{menu.hidden=true;editLayer(layer.name,{color});};
@@ -1188,7 +1208,7 @@ function drawRasterLayers() {
     const [x,y]=screen(placement.center), pixel=placement.pixelSize*placement.scale*camera.scale;
     const width=raster.width*pixel, height=raster.height*pixel;
     context.save();
-    context.globalAlpha=opacity;
+    context.globalAlpha=opacity*(faoMode?(doc.layers[i].opacity??100)/100:1);
     context.translate(x,y);
     context.rotate(-placement.angle*Math.PI/180);
     context.drawImage(bitmap,-width/2,-height/2,width,height);
@@ -1317,13 +1337,13 @@ function drawLayers() {
     color.onclick=()=>openLayerPalette(l,color);
     const eye=document.createElement('button');eye.textContent=l.visible?'◉':'○';eye.title=l.visible?I18n.t('Masquer le calque'):I18n.t('Afficher le calque');
     eye.onclick=()=>editLayer(l.name,{visible:!l.visible});
-    const construction=document.createElement('button'), shown=l.constructionVisible!==false;
+    const construction=document.createElement('button'), shown=constructionShown(l.name);
     construction.type='button';construction.textContent=shown?'┄':'┄̸';
     construction.classList.toggle('active',shown);
     construction.title=(shown?I18n.t('Masquer'):I18n.t('Afficher'))+I18n.t(' les traits de construction de ')+l.name;
     construction.setAttribute('aria-label',construction.title);
     construction.setAttribute('aria-pressed',String(shown));
-    construction.onclick=()=>editLayer(l.name,{constructionVisible:!shown});
+    construction.onclick=()=>editLayer(l.name,{[faoMode?'faoConstructionVisible':'constructionVisible']:!shown});
     if(l.raster) row.append(grip,name,eye);
     else row.append(grip,name,color,eye,construction);
     list.append(row);
@@ -1863,7 +1883,9 @@ function drawCadTexts(ink) {
   for(const text of texts) {
     const layer=doc.layers.find(item=>item.name===text.layer);
     if(!layer?.visible||moving?.id===text.id||draft?.id===text.id&&cadTextValid(draft)&&(inlineText||draft.content.trim())) continue;
-    show(text,textSelection===text.id?ink.selection:layer.color==='#000000'&&theme==='dark'?ink.defaultInk:layer.color);
+    if(faoMode) {context.save();context.globalAlpha*=(layer.opacity??100)/100;}
+    show(text,textSelection===text.id?ink.selection:drawingLayerInk(layer.color));
+    if(faoMode) context.restore();
   }
   if(moving) show(moving,ink.selection);
   else if(draft?.p) show(draft,ink.selection,Boolean(inlineText));
@@ -1892,6 +1914,7 @@ function draw() {
   const [w,h]=viewport, origin=screen(absoluteOrigin.target), gridOrigin=screen(workingOrigin().target);
   context.clearRect(0,0,w,h);
   drawRasterLayers();
+  if(faoMode) globalThis.VelociFao?.draw(context,screen);
   let step=$('spacing').valueAsNumber*camera.scale;
   if($('grid').checked && step>0) {
     while(step<12) step*=10;
@@ -1915,19 +1938,22 @@ function draw() {
   }
   const preview=modificationPreview();
   const colors=new Map(doc.layers.filter(l=>l.visible).map(l=>[l.name,l.color]));
+  const layerOpacity=faoMode?new Map(doc.layers.map(l=>[l.name,(l.opacity??100)/100])):null;
   for(const e of doc.entities) {
     if(!colors.has(e.layer)||!visible(e)) continue;
     const picked=selection.has(e.id);
     const shown=drag?.changes?.get(e.id)??e;
     const layerInk=colors.get(e.layer);
     const partial=segmentSelection.get(e.id), whole=picked&&!partial;
-    const color=whole?ink.selection:layerInk==='#cbd9eb'||layerInk==='#000000'&&theme==='dark'?ink.defaultInk:layerInk;
+    const color=whole?ink.selection:drawingLayerInk(layerInk);
     const construction=constructionShown(e.layer), width=whole?2:1.25;
     const dimmed=preview.originals.get(e.id);
+    if(layerOpacity) {context.save();context.globalAlpha*=layerOpacity.get(e.layer);}
     if(dimmed instanceof Set&&G.strokeParts(shown).length) {
       G.strokeParts(shown).forEach((part,index)=>drawPreviewSource(G.withConstruction(part,G.constructionAt(shown,index)),
         color,width,construction,dimmed.has(index)));
     } else drawPreviewSource(shown,color,width,construction,Boolean(dimmed));
+    if(layerOpacity) context.restore();
     if(shown.type==='spline' && whole && tool==='select') {
       for(const p of shown.p) if(visiblePoint(shown,p)) drawKnotSquare(screen(p),ink,3);
     }
@@ -2738,6 +2764,7 @@ function replaceSelectedRuns(operation,extract=false) {
     (e,i)=>i<(counts.get(e.id)??1));
 }
 function operate(type) {
+  if(faoMode&&!['reverse','autoClose','scissors'].includes(type)&&!(type==='remove'&&selectedDimension)) return;
   if(rasterMode) setRasterMode();
   if(type==='remove') {
     if(selectedConstraint) {
@@ -2780,6 +2807,7 @@ function operate(type) {
   update();
 }
 function openTransformation(mode,protectRelations) {
+  if(faoMode) return;
   const auto=mode==='auto', type=auto?'move':mode;
   if(tool!=='select'&&!choose('select')) return;
   if(drag) cancelDrag();
@@ -3731,9 +3759,13 @@ function fit() {
       bounds[1][axis]=Math.max(bounds[1][axis],center[axis]+size[axis]);
     }
   }
+  if(faoMode) for(const point of globalThis.VelociFao?.bounds()??[]) for(let axis=0;axis<2;axis++) {
+    bounds[0][axis]=Math.min(bounds[0][axis],point[axis]);
+    bounds[1][axis]=Math.max(bounds[1][axis],point[axis]);
+  }
   if(!Number.isFinite(bounds[0][0])) camera={x:0,y:0,scale:4};
   else {
-    const [x,y]=G.mid(...bounds), span=G.sub(bounds[1],bounds[0]);
+    const [x,y]=viewFaoPoint(G.mid(...bounds)), span=G.sub(bounds[1],bounds[0]);
     camera={x,y,scale:Math.max(1e-10,Math.min(1e7,.9*viewport[0]/Math.max(span[0],1e-9),.9*viewport[1]/Math.max(span[1],1e-9)))};
   }
   requestDraw();
@@ -4628,7 +4660,7 @@ canvas.addEventListener('pointerdown',e=>{
     }
     finishInlineText(true);
   }
-  if(e.button===0&&(tool==='text'||tool==='select'&&!modification&&!constraintMode)&&!textPicking) {
+  if(!faoMode&&e.button===0&&(tool==='text'||tool==='select'&&!modification&&!constraintMode)&&!textPicking) {
     const text=textAt(start)??(priorText&&(doc.texts??[]).find(item=>item.id===priorText.id));
     if(text) {startCadTextDrag(e,start,text);return;}
     if(tool==='select') textSelection=null;
@@ -4742,6 +4774,7 @@ canvas.addEventListener('pointerdown',e=>{
   }
   if(tool==='select') {
     const position=world(start);
+    if(faoMode) {drag={kind:'box',start,object:hit(position)[0],id:e.pointerId};return;}
     const direct=!mod.ctrlKey&&(!mod.shiftKey||mod.altKey);
     if(direct) {
       const knot=focusedKnot();
@@ -5089,7 +5122,7 @@ canvas.addEventListener('click',event=>{
 canvas.addEventListener('dblclick',e=>{
   if(dimensionEdit) return;
   if(rasterMode||inlineText) return;
-  if((tool==='select'||tool==='text')&&!modification&&!constraintMode) {
+  if(!faoMode&&(tool==='select'||tool==='text')&&!modification&&!constraintMode) {
     const text=textAt(mouse(e));
     if(text) {
       if(tool==='text'||choose('text')) {
@@ -5142,11 +5175,11 @@ function download(content,name,type='application/octet-stream') {
 }
 let saveHandle=null, linkedSourceSave=null, saving=false, exporting=false;
 async function save(as=false) {
+  if(faoMode) return globalThis.VelociFao?.save(as);
   if(saving||exporting) return;
   const snapshot=doc;
-  const {constraints,...drawing}=doc;
   const dimensionTableCsv=DimensionTable.csv(doc), history=ProjectHistory.pack(doc,undo);
-  const content=JSON.stringify(history||constraints?.length||doc.texts?.some(text=>text.pathMode==='linked')?{...doc,dimensionTableCsv,history}:{...drawing,dimensionTableCsv,entities:doc.entities.map(({id,...entity})=>entity)},null,2);
+  const content=JSON.stringify({...doc,dimensionTableCsv,history},null,2);
   const suggested=filename+'.vcv';
   saving=true;
   try {
@@ -5192,7 +5225,9 @@ function load({history:archivedHistory,...data},name,changed=false) {
   removalBatches=[];blockedMovement=null;
   const constraints=[...(data.constraints??[])];
   const restored=ProjectHistory.unpack(data,archivedHistory,Formats.validateNative).map(DimensionTable.assign);
-  const hasStoredIds=restored.length>0||constraints.length>0||data.texts?.some(text=>text.pathMode==='linked')&&data.entities.every(e=>Number.isSafeInteger(e.id));
+  const entityIds=new Set(data.entities.map(e=>e.id));
+  const validIds=entityIds.size===data.entities.length&&[...entityIds].every(id=>Number.isSafeInteger(id)&&id>0);
+  const hasStoredIds=restored.length>0||constraints.length>0||validIds;
   const known=new Set(constraints.map(Formal.signature));
   const entities=data.entities.map(({angles,...source})=>{
     const entity=hasStoredIds?source:identity(source);
@@ -5637,6 +5672,7 @@ async function openProject(fileOrHandle,fromRecent=false) {
   }
 }
 async function openProjectPicker() {
+  if(faoMode) return globalThis.VelociFao?.open();
   if(saving||exporting) return;
   if(typeof window.showOpenFilePicker==='function') {
     try {
@@ -5979,8 +6015,14 @@ function requestImportDraw() {
     importCanvas.width=Math.round(w*dpr);importCanvas.height=Math.round(h*dpr);
     importContext.setTransform(dpr,0,0,dpr,0,0);
     const {entities,proposal,source,zoom}=importState;
-    const colors=new Map(source.layers.map(l=>[l.name,importPreviewColor(l.color)]));
     const view=$('importView').value==='optimized'&&proposal?'optimized':'source';
+    let previewLayers=source.layers;
+    if(view==='optimized'&&importState.isDxf) {
+      const target=$('importOneLayer').checked?doc.layers.find(l=>l.name===$('importLayer').value):null;
+      const destinationLayers=new Map([...doc.layers,...vectorImportLayers(source.layers,true)].map(l=>[l.name,l]));
+      previewLayers=source.layers.map(layer=>({...layer,color:(target??destinationLayers.get(layer.name)).color}));
+    }
+    const colors=new Map(previewLayers.map(l=>[l.name,importPreviewColor(l.color)]));
     const drawn=view==='optimized'?proposal.entities:entities;
     const layer=$('importPreviewLayer').value, strokes=layer?drawn.filter(e=>e.layer===layer):drawn;
     let open=0, closed=0;
@@ -6070,10 +6112,7 @@ function applyVectorImport(useProposal) {
   const {source,proposal}=importState;
   const oneLayer=$('importOneLayer').checked, destination=$('importLayer').value;
   if(oneLayer&&!doc.layers.some(l=>l.name===destination&&!l.raster)) {message(I18n.t('Le calque cible a changé.'));return;}
-  const layers=doc.layers.slice();
-  if(!oneLayer) for(const layer of source.layers) {
-    if(!layers.some(l=>l.name===layer.name)) layers.push(layer);
-  }
+  const layers=oneLayer?doc.layers:[...doc.layers,...vectorImportLayers(source.layers,useProposal&&importState.isDxf)];
   const scale=(useProposal?1:Formats.millimeters[source.units])/Formats.millimeters[doc.units];
   const prepared=useProposal&&importState.isDxf?Importing.placeProposal(proposal,identity,scale,oneLayer?destination:null):null;
   const added=prepared?.entities??(useProposal?proposal.entities:source.entities).map(e=>{
@@ -6851,6 +6890,7 @@ canvas.addEventListener('contextmenu',e=>{
   angleContext.querySelector('summary, button')?.focus();
 });
 function useConstraint(type) {
+  if(faoMode) return;
   if(rasterMode) setRasterMode();
   modification=null;
   if(constraintMode===type) {
@@ -6952,6 +6992,8 @@ resetConstraintVisibility.onclick=()=>{
 $('constraintMenu').append(resetConstraintVisibility);
 const exportFormats={
   dxf2000:{extension:'.dxf',label:'DXF 2000',mime:'application/dxf',write:(drawing,options)=>Formats.dxfBytes(Formats.write(drawing,false,options))},
+  dxf2000Polyline:{extension:'.dxf',label:'DXF 2000 (courbes en polylignes)',mime:'application/dxf',
+    write:(drawing,options)=>Formats.dxfBytes(Formats.write(drawing,false,{...options,curvePolylines:true}))},
   dxfR14:{extension:'.dxf',label:'DXF R14 (mm)',mime:'application/dxf',write:(drawing,options)=>Formats.dxfBytes(Formats.write(drawing,'r14',options))},
   dxfR12:{extension:'.dxf',label:'DXF R12 (mm)',mime:'application/dxf',write:(drawing,options)=>Formats.dxfBytes(Formats.write(drawing,'r12',options))},
   svg:{extension:'.svg',label:'SVG',mime:'image/svg+xml',write:Formats.writeSVG},
@@ -7007,7 +7049,7 @@ menuAction($('quickExport'),()=>{
   if(saving||exporting) return;
   $('exportName').value=filename;
   $('exportFormat').replaceChildren(...Object.entries(exportFormats).map(([id,format])=>
-    new Option(format.extension+' — '+format.label,id)));
+    new Option(format.extension+' — '+I18n.t(format.label),id)));
   $('exportRasterLayer').replaceChildren(...doc.layers.filter(layer=>layer.raster).map(layer=>new Option(layer.name,layer.name)));
   if(doc.layers.some(layer=>layer.name===activeLayer&&layer.raster)) {
     $('exportRasterLayer').value=activeLayer;
@@ -7056,7 +7098,7 @@ exportForm.onsubmit=async event=>{
     if(typeof window.showSaveFilePicker==='function') {
       try {
         handle=await window.showSaveFilePicker({suggestedName:name,excludeAcceptAllOption:true,
-          types:[{description:format.label,accept:{[format.mime]:[extension]}}],
+          types:[{description:I18n.t(format.label),accept:{[format.mime]:[extension]}}],
           ...(saveHandle?{startIn:saveHandle}:{})});
       } catch(error) {
         if(!['SecurityError','NotSupportedError'].includes(error.name)) throw error;
@@ -7072,6 +7114,10 @@ exportForm.onsubmit=async event=>{
       if(!Formats.hasExportGeometry(drawing,includeConstruction)) throw Error('Aucun tracé à exporter avec ces options.');
     }
     const content=await format.write(drawing,{includeConstruction});
+    const bytes=content?.byteLength??(content instanceof Blob?content.size:new Blob([content]).size);
+    if(bytes>1_500_000&&!confirm(I18n.t('Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?',{
+      size:new Intl.NumberFormat(I18n.locale,{maximumFractionDigits:2}).format(bytes/1_000_000)
+    }))) return;
     if(handle) {
       if(!handle.name.toLowerCase().endsWith(extension)) throw Error(I18n.t('Utilisez l’extension ')+extension+'.');
       const output=await handle.createWritable();
@@ -7439,7 +7485,7 @@ toolVisibilityMenu('drawingMenu','velocivector-hidden-drawing-tools',[...$('tool
   return {id,label:definitions[id][1],toolbar,command,action:()=>choose(toolForMethod(id))};
 }));
 const helpSections={
-  draw:'select poly tangentPoly rect rectCenter circle arc arcThree polygon ellipse slot bezier point origin offset text dimension dimensionTable transmissions workshopBuilder'.split(' '),
+  draw:'select poly tangentPoly rect rectCenter circle arc arcThree polygon ellipse slot bezier point origin offset text dimension dimensionTable transmissions workshopBuilder cam'.split(' '),
   constraints:'constraintWorkflow horizontal vertical coincident midpoint parallel collinear radial perpendicular equal tangent symmetry locked'.split(' '),
   modify:'transform move scale rotate mirror reverse explode close autoClose fillet scissors'.split(' '),
   workspace:'shortcutPanel layers groups construction precision rasterLayer calibrateRaster rotateRaster alignRasterOrigin'.split(' '),
@@ -7451,7 +7497,7 @@ const helpGlyphs={dimensionTable:'▤',shortcutPanel:'⌨',
   constraintWorkflow:'◇',layers:'▤',groups:'▣',construction:'┄',rasterLayer:'▧',vectorPreview:'▱',
   recognition:'⌁',autoConstraints:'⊥',junction:'⋈',overlaps:'▣',vectorApply:'↳',
   imagePreview:'▧',brightness:'☼',colors:'◐',scan:'▦',crop:'⌗',perspective:'⏢',
-  straighten:'∠',native:'▤',exportVector:'↗',exportRaster:'↗',preferences:'⚙',transmissions:'⚙',workshopBuilder:'⚙'
+  straighten:'∠',native:'▤',exportVector:'↗',exportRaster:'↗',preferences:'⚙',transmissions:'⚙',workshopBuilder:'⚙',cam:'⚙'
 };
 let activeHelpSection='draw';
 const helpShortcutCommands={
@@ -7783,12 +7829,12 @@ $('resetConstructionOpacity').onclick=()=>{
 $('dimensionOpacity').oninput=()=>{
   dimensionOpacity=Number($('dimensionOpacity').value);
   $('dimensionOpacityValue').textContent=dimensionOpacity+' %';
-  try {localStorage.setItem('velocivector-dimension-opacity',String(dimensionOpacity));} catch {}
+  if(!faoMode) try {localStorage.setItem('velocivector-dimension-opacity',String(dimensionOpacity));} catch {}
   update();
 };
 $('resetDimensionOpacity').onclick=()=>{
   dimensionOpacity=60;$('dimensionOpacity').value=60;$('dimensionOpacityValue').textContent='60 %';
-  try {localStorage.removeItem('velocivector-dimension-opacity');} catch {}
+  if(!faoMode) try {localStorage.removeItem('velocivector-dimension-opacity');} catch {}
   update();
 };
 $('resetKnot').onclick=()=>{
@@ -7826,7 +7872,8 @@ window.addEventListener('keydown',e=>{
   if(BrandPreview.isOpen()) return;
   if(rasterRotation&&e.key===gestureKeys.shiftKey) updateRasterRotation(e);
   if(Object.hasOwn(modifierLabels,e.key)) updateGestureModifiers(e);
-  if($('dimensionTableDialog').open||$('pluginDialog').open||$('helpDialog').open||$('aboutDialog').open||$('preferencesDialog').open||$('originDialog').open||$('importDialog').open||$('transferLayerDialog').open||$('removeLayerDialog').open||$('renameLayerDialog').open||$('calibrateRasterDialog').open||rasterImportDialog.open||exportDialog.open) return;
+  if($('dimensionTableDialog').open||$('pluginDialog').open||$('helpDialog').open||$('aboutDialog').open||$('preferencesDialog').open||$('originDialog').open||$('importDialog').open||$('transferLayerDialog').open||$('removeLayerDialog').open||$('renameLayerDialog').open||$('calibrateRasterDialog').open||rasterImportDialog.open||exportDialog.open||
+    faoMode&&document.querySelector('.fao-dialog[open]')) return;
   const chord=keyboardChord(e);
   const command=chord&&Object.keys(shortcuts).find(id=>shortcuts[id]===chord);
   if(command==='save'||command==='saveAs') {e.preventDefault();save(command==='saveAs');return;}
@@ -7847,6 +7894,9 @@ window.addEventListener('keydown',e=>{
   }
   const input=e.target.tagName==='INPUT'&&!['checkbox','radio','range','button'].includes(e.target.type);
   if((input||/^(SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.isContentEditable)&&command!=='exit') return;
+  if(faoMode&&(Object.hasOwn(nudgeBindings,command)||['cut','paste','group','ungroup','construction'].includes(command))) {
+    e.preventDefault();return;
+  }
   if(Object.hasOwn(nudgeBindings,command)&&!drag&&
     !e.target.closest?.('input,select,textarea,[contenteditable],.app-menu[open],dialog')) {
     const items=selected();
@@ -7990,6 +8040,7 @@ function refreshInterfaceLanguage() {
   renderShortcuts();
   if($('preferencesDialog').open) renderToolDefaults();
   update();
+  if(faoMode) globalThis.VelociFao?.refreshLanguage();
 }
 const languageSelect=$('interfaceLanguage');
 for(const {code,name,dir} of I18n.options) {
@@ -8129,7 +8180,7 @@ function toolDefaultCategories() {
   const drawingByTool={select:['absoluteFrameDefault'],poly:['polyDefault'],rect:['rectDefault'],arc:['arcDefault'],
     polygon:['sides'],slot:['overall'],bezier:['splineTension'],offset:defaultOffsetFields,
     text:defaultTextFields,dimension:['linearDimensionMode']};
-  const drawing=[...$('tools').children].map(button=>[definitions[button.dataset.tool][1],drawingByTool[button.dataset.tool]])
+  const drawing=[...$('tools').querySelectorAll('[data-tool]')].map(button=>[definitions[button.dataset.tool][1],drawingByTool[button.dataset.tool]])
     .filter(([,fields])=>fields);
   return [
     ['Fichier',[
@@ -8195,6 +8246,20 @@ $('resetToolDefaults').onclick=()=>{
 };
 doc.units=Number(toolDefault('units',doc.units));
 applyTheme();syncGlobalToolDefaults([...globalDefaultFields,...Object.keys(toolDefaults)]);choose(tool);updateShortcutTitles();
+
+if(faoMode) document.addEventListener('DOMContentLoaded',async()=>{
+  const css=document.createElement('link');
+  css.rel='stylesheet';css.href='velocifao/workspace.css';document.head.append(css);
+  const script=name=>new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');tag.src='velocifao/'+name+'.js';
+    tag.onload=resolve;tag.onerror=reject;document.head.append(tag);
+  });
+  try {
+    await Promise.all(['project','files','messages'].map(script));
+    await VelocivectorPlugins.start();
+    await script('workspace');
+  } catch {message('VelociFAO · '+I18n.t('Format de projet incompatible.'));}
+},{once:true});
 
 
 

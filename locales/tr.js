@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('tr', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (çoklu çizgi olarak eğriler)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "Dosya 1,5 MB sınırını aşacak ({size} MB). Dışa aktarma sürdürülsün mü?",
   "Historique d’annulation · {count} / 20 étapes": "Geri alma geçmişi · {count} / 20 adım",
   "Agrandir le logo": "Logoyu büyüt",
   "Ouvrir récent": "Son dosyaları aç",
@@ -22,6 +24,8 @@ I18n.register('tr', {
   "Tableau de cotes CSV invalide.": "Geçersiz ölçü CSV dosyası.",
   "help.dimensionTable.title": "Çizim ölçüleri",
   "help.dimensionTable.effect": "Proje → Çizim ölçülerini düzenle. Tanımlayıcısını formüle eklemek için çizimdeki bir ölçüye tıklayın. CSV dışa aktar / CSV içe aktar. Çizimde hesaplanan ölçüler «fx :» öneki alır. Tanımlayıcı yalnızca başka bir ölçüye başvurulduğunda görünür. Düzenleme sırasında başvurulan ölçüler yeşil renkle vurgulanır.",
+  "help.cam.title": "CAM atölyesi",
+  "help.cam.effect": "Atölye araç çubuğundan ortamı ve denetleyiciyi seçin. Frezeleme için önizlemedeki çizimleri seçin. Ctrl veya Shift ile birden fazla çizim seçin. İşlem simgesi ayarları açar. Göz simgesi takım yolunu gösterir veya gizler.",
   "help.workshopBuilder.title": "Atölye oluşturucu",
   "help.workshopBuilder.effect": "VCV çizimlerinden parametrik atölye oluşturur. Ölçüleri ve katman rollerini seçin. Atölye kaydedildi. Velocivector’ı yeniden başlatın. Oluşturulan atölyede «Atölyeyi sil» seçeneğini kullanın. Kaynak VCV varsa onaylamadan önce klasörü açıp dosyayı kopyalayın.",
   "Dimensions de la sélection": "Seçimin boyutları",
@@ -947,7 +951,7 @@ I18n.register('tr', {
   "help.native.title": "Velocivector proje",
   "help.native.effect": "Düzenlenebilir çizimleri, katmanları, boyutları, kısıtlamaları, metni ve resimleri de dahil olmak üzere VCV olarak saklamak. Son dosyaları aç son 15 dosyayı gösterir. İzin verilirse kaydetme açık dosyaya yazar. VCV dosyası tekrar açıldığında kullanılabilen en fazla 20 geri alma adımını saklar.",
   "help.exportVector.title": "vektör ihracatı",
-  "help.exportVector.effect": "Bir biçimi seçin ve mevcut seçimi, belirli katmanları veya tüm çizimi ihraç edin. İçeri girilen metin çizimlere dönüştürülür. Yapı geometrisinin varsayılan olarak dışlandığı belirtilmiştir.",
+  "help.exportVector.effect": "Bir biçimi seçin ve mevcut seçimi, belirli katmanları veya tüm çizimi ihraç edin. İçeri girilen metin çizimlere dönüştürülür. Yapı geometrisinin varsayılan olarak dışlandığı belirtilmiştir. DXF 2000 yerel eğrileri korur. Hedef uygulama eğrileri okuyamıyorsa çoklu çizgi seçeneğini kullanın.",
   "help.exportRaster.title": "PNG ihracatı",
   "help.exportRaster.effect": "Dışa aktarmak için bir raster katmanı seçin. Katmanın görüntü opaklığı ayarı dışa aktarılan dosyayı etkilemez.",
   "help.preferences.effect": "Dil, kursor modunu ve araç renklerini seçin. Kısa yolu kategorilerle düzenlenebilir.",

@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('ja', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000（曲線をポリライン化）",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "ファイルが 1.5 MB を超えます（{size} MB）。エクスポートを続行しますか？",
   "Historique d’annulation · {count} / 20 étapes": "元に戻す履歴 · {count} / 20 ステップ",
   "Agrandir le logo": "ロゴを拡大",
   "Ouvrir récent": "最近開いたファイル",
@@ -22,6 +24,8 @@ I18n.register('ja', {
   "Tableau de cotes CSV invalide.": "寸法 CSV が無効です。",
   "help.dimensionTable.title": "図面の寸法",
   "help.dimensionTable.effect": "プロジェクト → 図面の寸法を編集. 図面の寸法をクリックすると、その識別子が数式に挿入されます。 CSV を書き出す / CSV を読み込む. 図面上の計算寸法には「fx :」が付きます。別の寸法を参照している場合に識別子が表示されます。 編集中は参照した寸法が緑色で強調されます。",
+  "help.cam.title": "CAMワークショップ",
+  "help.cam.effect": "ツールバーで加工環境と制御装置を選択します。フライス加工ではプレビュー内の図形を選択します。Ctrl または Shift で複数選択できます。工程アイコンで設定を開き、目のアイコンで工具経路の表示を切り替えます。",
   "help.workshopBuilder.title": "ワークショップ作成",
   "help.workshopBuilder.effect": "VCV 図面からパラメトリック工房を作成します。 含める寸法とレイヤーの役割を選択します。 工房を保存しました。Velocivector を再起動してください。 生成した工房は「工房を削除」で削除できます。元の VCV がある場合は、確定前にフォルダーを開いてコピーできます。",
   "Dimensions de la sélection": "選択範囲の寸法",
@@ -949,7 +953,7 @@ I18n.register('ja', {
   "help.native.title": "Velocivector プロジェクト",
   "help.native.effect": "レイヤ,次元,制限,テキスト,画像を含む編集可能な図をVCVとして保存します. 最近開いたファイルには最新の15件が表示されます。書き込みが許可されていれば開いたファイルに保存します。 VCV ファイルを開き直した後も、最大20ステップまで元に戻せます。",
   "help.exportVector.title": "ベクトル輸出",
-  "help.exportVector.effect": "形式を選択して,現在の選択,特定の層または全体を描画を輸出します.含まれているテキストは概要に変換されます. 構造幾何学はデフォルトで除外されます.",
+  "help.exportVector.effect": "形式を選択して,現在の選択,特定の層または全体を描画を輸出します.含まれているテキストは概要に変換されます. 構造幾何学はデフォルトで除外されます. DXF 2000 は曲線を保持します。読み込み先が対応していない場合はポリライン版を選択してください。",
   "help.exportRaster.title": "PNG輸出",
   "help.exportRaster.effect": "輸出するラスターレイヤを選択します. レイヤの表示不透明度設定は輸出時に無視されます.",
   "help.preferences.effect": "言語,カーサーモード,ツール色を選択します. ショートカットをカテゴリー別で編集できます.現在のリンクをチェックしてください.",

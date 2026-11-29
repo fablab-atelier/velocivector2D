@@ -185,10 +185,61 @@ test('closed Bézier pen curves preserve the seam and export in both DXF version
   near(spans.at(-1).p[3],spans[0].p[0]);
   near(G.sub(spans.at(-1).p[3],spans.at(-1).p[2]),G.sub(spans[0].p[1],spans[0].p[0]));
   assert.deepEqual(F.native(JSON.stringify(doc)),doc);
-  assert.deepEqual(F.read(F.write(doc)).doc.entities,spans.map(e=>({...e,layer:'0'})));
+  assert.deepEqual(F.read(F.write(doc)).doc.entities,[{type:'path',segments:spans,closed:true,layer:'0'}]);
   const legacy=F.read(F.write(doc,true)).doc.entities;
   assert.equal(legacy.length,1);
   assert.equal(legacy[0].closed,true);
+});
+
+test('An edited Bézier exports with its exact handles and can fall back to accurate polylines',()=>{
+  const source=withLayer({type:'spline',p:[[0,0],[10,8],[20,2],[25,12]],closed:false,tension:1.38,
+    handles:{1:{split:true,splitAngles:true,inRatio:1.1,outRatio:2,inAngle:-.3,outAngle:.8}}});
+  const doc=F.native(JSON.stringify({...F.empty(),entities:[source]}));
+  const exact=F.write(doc), result=F.read(exact);
+  assert.equal((exact.match(/\r\nSPLINE\r\n/g)??[]).length,1);
+  assert.deepEqual(result.skipped,[]);
+  assert.deepEqual(result.doc.entities[0].segments,G.splineSpans(source));
+  assert.equal(result.sampledSplines,0);
+  const fallback=F.read(F.write(doc,false,{curvePolylines:true})).doc.entities[0];
+  assert.equal(fallback.type,'poly');
+  for(const span of G.splineSpans(source)) for(const p of G.trace(span,500))
+    assert.ok(curveDistance(fallback,p)<=.01001);
+});
+
+function curveDistance(curve,point) {
+  const trace=G.trace(curve,2000);
+  return trace.slice(1).reduce((best,end,i)=>Math.min(best,G.dist(point,G.nearest(trace[i],end,point))),Infinity);
+}
+
+test('DXF versions retain circles, directed arcs, elliptic arcs and mixed curved paths',()=>{
+  const mixed=withLayer({type:'path',closed:false,segments:[
+    {type:'bezier',p:[[2,0],[3,8],[8,6],[12,0]]},
+    {type:'arc',c:[12,4],r:4,a:-Math.PI/2,s:Math.PI/2},
+    {type:'ellipse',c:[16,6],r:4,ry:2,a:0,t:-Math.PI/2,s:Math.PI/2}
+  ]});
+  const arc=withLayer({type:'arc',c:[50,12],r:6,a:1,s:-1.9});
+  const ellipse=withLayer({type:'ellipse',c:[32,3],r:4,ry:6,a:.4,t:1,s:-2});
+  const circle=withLayer({type:'circle',c:[40,3],r:5});
+  const doc={...F.empty(),entities:[circle,arc,ellipse,mixed]};
+  for(const [version,options,types] of [
+    [false,{},['circle','arc','ellipse','bezier','arc','ellipse']],
+    ['r14',{},['circle','arc','ellipse','bezier','arc','ellipse']],
+    [false,{curvePolylines:true},['circle','arc','poly','poly']],
+    ['r12',{},['circle','arc','poly','poly']]
+  ]) {
+    const {doc:read,skipped}=F.read(F.write(doc,version,options));
+    assert.deepEqual(skipped,[]);
+    assert.deepEqual(read.entities.map(e=>e.type),types);
+    for(const [actual,expected] of [[read.entities[1],arc],[read.entities[2],ellipse]]) {
+      for(const point of G.trace(expected,100)) assert.ok(curveDistance(actual,point)<=.011);
+    }
+    if(read.entities.at(-1).type==='poly') {
+      const result=read.entities.at(-1);
+      near(result.p[0],[2,0]);
+      near(result.p.at(-1),[20,6]);
+      for(const p of G.trace(mixed,100)) assert.ok(curveDistance(result,p)<=.011);
+    }
+  }
 });
 
 test('Bézier handle settings scale locally and preserve symmetry through save and reverse',()=>{

@@ -6,6 +6,8 @@ Prototype de dessin géométrique pour préparer des fichiers de découpe. Tout 
 
 Sous Windows, double-cliquer sur **Lancer.cmd** pour ouvrir l’application dans une fenêtre Microsoft Edge dédiée. Le lanceur se replie sur le navigateur par défaut si Edge est absent. Sur Linux ou macOS, ouvrir **index.html** dans un navigateur moderne. Dans **Fichier → Préférences → Langue**, choisir une des 15 langues ou suivre la langue du navigateur. Le choix manuel est mémorisé pour les prochaines ouvertures.
 
+Pour préparer un usinage dans l’interface dédiée, ouvrir **VelociFAO** depuis `velocifao/Lancer.cmd` sous Windows ou `velocifao/index.html` dans Edge. Voir le [guide VelociFAO](velocifao/README.md) pour les projets `.vcvfao`, le lien avec le dessin source et les outils de fraisage.
+
 Le catalogue de chaque langue couvre les menus, champs, infobulles, messages et fiches d’aide. Les traductions complémentaires ont été préparées hors ligne et se chargent à la demande. Les consignes de traduction pour les prochains outils figurent dans `AGENTS.md`.
 
 Dans **Fichier → Préférences → Options par défaut des outils**, personnalisez les réglages de départ des outils et des ateliers. Les réglages sont mémorisés localement. Chaque outil peut être ramené aux réglages d’usine avec **Par défaut**, et **Tout par défaut** réinitialise la rubrique entière.

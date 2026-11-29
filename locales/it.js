@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('it', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (curve come polilinee)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "Il file supererà 1,5 MB ({size} MB). Continuare l’esportazione?",
   "Historique d’annulation · {count} / 20 étapes": "Cronologia annullamenti · {count} / 20 passaggi",
   "Agrandir le logo": "Ingrandisci il logo",
   "Ouvrir récent": "Apri recenti",
@@ -22,6 +24,8 @@ I18n.register('it', {
   "Tableau de cotes CSV invalide.": "CSV delle quote non valido.",
   "help.dimensionTable.title": "Quote del disegno",
   "help.dimensionTable.effect": "Progetto → Modifica quote del disegno. Fai clic su una quota per inserire il suo identificatore nella formula. Esporta CSV / Importa CSV. Nel disegno, le quote calcolate hanno il prefisso «fx :». L’identificatore appare se la quota fa riferimento a un’altra quota. Le quote di riferimento sono evidenziate in verde durante la modifica.",
+  "help.cam.title": "Officina CAM",
+  "help.cam.effect": "Scegli ambiente e controllore nella barra dell’officina. Per la fresatura seleziona i tracciati visibili nell’anteprima. Usa Ctrl o Maiusc per la selezione multipla. L’icona dell’operazione apre le impostazioni. L’occhio mostra o nasconde il percorso.",
   "help.workshopBuilder.title": "Creatore di officine",
   "help.workshopBuilder.effect": "Crea officine parametriche da disegni VCV. Scegli le quote e i ruoli dei livelli. Officina salvata. Riavvia Velocivector. In un’officina generata, usa «Elimina officina». Se è presente un VCV sorgente, apri la cartella per copiarlo prima di confermare.",
   "Dimensions de la sélection": "Dimensioni della selezione",
@@ -948,7 +952,7 @@ I18n.register('it', {
   "help.native.title": "Velocivector progetto",
   "help.native.effect": "Salvare come VCV per conservare il disegno modificabile, compresi strati, dimensioni, vincoli, testo e immagini. Apri recenti mostra gli ultimi 15 file. Salva scrive nel file aperto se autorizzato dal browser. Il VCV conserva fino a 20 annullamenti disponibili dopo la riapertura.",
   "help.exportVector.title": "Esportazione di vettori",
-  "help.exportVector.effect": "Scegli un formato e esporta la selezione corrente, strati specifici o l'intero disegno. Il testo incluso viene convertito in contorni. La geometria della costruzione è esclusa per impostazione predefinita.",
+  "help.exportVector.effect": "Scegli un formato e esporta la selezione corrente, strati specifici o l'intero disegno. Il testo incluso viene convertito in contorni. La geometria della costruzione è esclusa per impostazione predefinita. DXF 2000 conserva le curve native. Usa la variante con polilinee se il programma di destinazione non riesce a leggerle.",
   "help.exportRaster.title": "Esportazione PNG",
   "help.exportRaster.effect": "Scegli un livello raster da esportare. Le impostazioni di opacità degli strati vengono ignorate all'esportazione.",
   "help.preferences.effect": "Scegli la lingua, la modalità del cursore e i colori degli strumenti. Le scorciatoie possono essere modificate per categoria. Controlla le tue correlazioni attuali.",

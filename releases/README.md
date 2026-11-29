@@ -1,6 +1,8 @@
-# Velocivector 0.1.0 alpha pour Windows
+# Velocivector 0.1.1 alpha pour Windows
 
-`Velocivector-Alpha-0.1.0-Windows-TEST-NON-SIGNE.exe` est le paquet de test local. Le fichier `.sha256` permet de vérifier son intégrité. Une publication publique nécessite un installateur signé par l’éditeur.
+`Velocivector-Alpha-0.1.1-Windows-TEST-NON-SIGNE.exe` est le paquet de test local. Le fichier `.sha256` permet de vérifier son intégrité. Une publication publique nécessite un installateur signé par l’éditeur.
+
+La version 0.1.1 conserve les courbes de Bézier éditées en splines compactes à l’export DXF 2000 et ajoute une variante en polylignes pour les lecteurs incompatibles. L’export indique la taille au-delà de 1,5 Mo et reste possible après confirmation.
 
 ## Installation et mise à jour
 
@@ -31,7 +33,7 @@ Le script [Build-Windows.ps1](../packaging/Build-Windows.ps1) utilise le compila
 .\packaging\Build-Windows.ps1 -InnoCompiler 'C:\chemin\vers\ISCC.exe'
 ```
 
-Pour un paquet public, deux parcours permettent d’obtenir une signature Authenticode reconnue par Windows. **Velocivector 0.1.0 alpha** est le nom du produit. Le champ **Éditeur vérifié** de Windows affichera l’identité validée par le prestataire.
+Pour un paquet public, deux parcours permettent d’obtenir une signature Authenticode reconnue par Windows. **Velocivector 0.1.1 alpha** est le nom du produit. Le champ **Éditeur vérifié** de Windows affichera l’identité validée par le prestataire.
 
 - **Publication en nom propre depuis la France.** Demandez un certificat de signature de code à validation individuelle (IV). Sur le portail de SSL.com, choisissez le certificat IV, puis le mode de stockage de la clé, sur jeton ou via eSigner. Le titulaire transmet ses justificatifs au prestataire et valide lui-même la commande. Pour eSigner, configurez son adaptateur CKA pour rendre le certificat accessible dans le magasin Windows. [Certificat IV](https://www.ssl.com/fr/products/software-integrity/code-signing/iv/) · [Vérification d’identité](https://www.ssl.com/how-to/validation-process-for-document-signing-code-signing-and-ev-code-signing-certificates/) · [Configuration de CKA](https://www.ssl.com/how-to/how-to-install-ssl-com-esigner-cloud-key-adapter-cka/)
 - **Publication au nom de la structure juridique qui porte le Fablab.** Un représentant autorisé peut ouvrir un compte Azure Artifact Signing avec un abonnement payant, demander une validation d’identité publique de type organisation, puis créer un profil **Public Trust** et attribuer le rôle de signataire. Le tarif Basic indiqué par Microsoft est de 9,99 USD par mois. [Création et validation](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart) · [Tarifs](https://learn.microsoft.com/azure/artifact-signing/how-to-change-sku)

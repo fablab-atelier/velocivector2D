@@ -1,10 +1,10 @@
-#define ProductDisplayName "Velocivector 0.1.0 alpha"
+#define ProductDisplayName "Velocivector 0.1.1 alpha"
 [Setup]
 AppId={{F9BE1DE7-3CFD-4520-B3D5-385AAE0C7AFF}
 AppName={#ProductDisplayName}
-AppVersion=0.1.0
+AppVersion=0.1.1
 AppVerName={#ProductDisplayName}
-VersionInfoVersion=0.1.0.0
+VersionInfoVersion=0.1.1.0
 VersionInfoDescription={#ProductDisplayName}
 VersionInfoProductName={#ProductDisplayName}
 UninstallDisplayName={#ProductDisplayName}
@@ -21,11 +21,11 @@ Compression=lzma2
 SolidCompression=yes
 OutputDir=..\releases
 #ifdef SignedBuild
-OutputBaseFilename=Velocivector-Alpha-0.1.0-Windows
+OutputBaseFilename=Velocivector-Alpha-0.1.1-Windows
 SignTool=ReleaseSign
 SignedUninstaller=yes
 #else
-OutputBaseFilename=Velocivector-Alpha-0.1.0-Windows-TEST-NON-SIGNE
+OutputBaseFilename=Velocivector-Alpha-0.1.1-Windows-TEST-NON-SIGNE
 #endif
 
 [Languages]

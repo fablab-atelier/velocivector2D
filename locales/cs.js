@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('cs', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (křivky jako polylinie)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "Soubor překročí 1,5 MB ({size} MB). Pokračovat v exportu?",
   "Historique d’annulation · {count} / 20 étapes": "Historie změn · {count} / 20 kroků",
   "Agrandir le logo": "Zvětšit logo",
   "Ouvrir récent": "Otevřít nedávné",
@@ -22,6 +24,8 @@ I18n.register('cs', {
   "Tableau de cotes CSV invalide.": "Neplatný soubor CSV kót.",
   "help.dimensionTable.title": "Kóty výkresu",
   "help.dimensionTable.effect": "Projekt → Upravit kóty výkresu. Kliknutím na kótu výkresu vložíte její identifikátor do vzorce. Exportovat CSV / Importovat CSV. V kresbě mají vypočtené kóty předponu „fx :“. Identifikátor se zobrazí, jen když kóta odkazuje na jinou kótu. Při úpravě jsou odkazované kóty zvýrazněny zeleně.",
+  "help.cam.title": "Dílna CAM",
+  "help.cam.effect": "Na panelu dílny vyberte prostředí a řídicí jednotku. Pro frézování vyberte viditelnou geometrii v náhledu. Pomocí Ctrl nebo Shift vyberte více objektů. Ikona operace otevře nastavení a oko přepíná viditelnost dráhy.",
   "help.workshopBuilder.title": "Tvůrce dílen",
   "help.workshopBuilder.effect": "Vytváří parametrické dílny z výkresů VCV. Vyberte kóty a role vrstev. Dílna uložena. Restartujte Velocivector. Ve vytvořené dílně zvolte „Odstranit dílnu“. Pokud existuje zdrojový VCV, otevřete jeho složku a před potvrzením jej zkopírujte.",
   "Dimensions de la sélection": "Rozměry výběru",
@@ -947,7 +951,7 @@ I18n.register('cs', {
   "help.native.title": "Velocivector projekt",
   "help.native.effect": "Ušetřit jako VCV pro zachování upravitelného kresbu, včetně vrstev, rozměrů, omezení, textu a obrázků. Otevřít nedávné nabízí 15 naposledy otevřených souborů. Uložit zapisuje do otevřeného souboru, pokud má oprávnění. Soubor VCV uchovává až 20 kroků zpět dostupných po opětovném otevření.",
   "help.exportVector.title": "Vývoz vektorů",
-  "help.exportVector.effect": "Vyberte si formát a vyveďte současný výběr, konkrétní vrstvy nebo celý kresbu. Zahrnutý text se přemění na okraj.",
+  "help.exportVector.effect": "Vyberte si formát a vyveďte současný výběr, konkrétní vrstvy nebo celý kresbu. Zahrnutý text se přemění na okraj. DXF 2000 zachovává nativní křivky. Pokud je cílový program neumí načíst, použijte variantu s polyliniemi.",
   "help.exportRaster.title": "Export PNG",
   "help.exportRaster.effect": "Vyberte si jednu rasterovou vrstvu, kterou chcete exportovat.",
   "help.preferences.effect": "Vyberte jazyk, kurzorový režim a barvy nástroje. Zkratky lze upravit podle kategorie. Zkontrolujte je pro současné vazby.",

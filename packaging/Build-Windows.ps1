@@ -23,7 +23,7 @@ if (Test-Path -LiteralPath $stage) {
 $app = Join-Path $stage 'app'
 $pluginDir = Join-Path $app 'plugins'
 New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
-$stock = @('airfoils', 'drone', 'pulleys', 'transmissions', 'workshop-builder')
+$stock = @('airfoils', 'cam', 'drone', 'pulleys', 'transmissions', 'workshop-builder')
 $assets = @('index.html', 'style.css', 'velocivector.ico', 'velocivector-logo.svg', 'LICENSE', 'locales')
 $html = Get-Content -LiteralPath (Join-Path $root 'index.html') -Raw
 $assets += [regex]::Matches($html, '<script src="([a-z0-9-]+\.js)"') |
@@ -49,7 +49,7 @@ if ($CertificateThumbprint -and ($SigningLibrary -or $SigningMetadata)) {
     throw 'Choose either a Windows certificate or an Artifact Signing profile.'
 }
 if ($CertificateThumbprint -or $SigningLibrary -or $SigningMetadata) {
-    $description = 'Velocivector 0.1.0 alpha'
+    $description = 'Velocivector 0.1.1 alpha'
     if (!$SignTool) { throw 'SignTool is required for a signed build.' }
     $signer = (Get-Item -LiteralPath $SignTool).FullName
     if ($CertificateThumbprint) {
@@ -78,7 +78,7 @@ if ($CertificateThumbprint -or $SigningLibrary -or $SigningMetadata) {
 }
 & $compiler @options (Join-Path $PSScriptRoot 'Velocivector.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed.' }
-$output = Join-Path $root "releases\Velocivector-Alpha-0.1.0-Windows$suffix.exe"
+$output = Join-Path $root "releases\Velocivector-Alpha-0.1.1-Windows$suffix.exe"
 if (!$suffix) {
     $signature = Get-AuthenticodeSignature -LiteralPath $output
     if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate) {

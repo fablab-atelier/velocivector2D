@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('nl', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (krommen als polylijnen)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "Het bestand wordt groter dan 1,5 MB ({size} MB). Doorgaan met exporteren?",
   "Historique d’annulation · {count} / 20 étapes": "Ongedaan maken · {count} / 20 stappen",
   "Agrandir le logo": "Logo vergroten",
   "Ouvrir récent": "Recent openen",
@@ -22,6 +24,8 @@ I18n.register('nl', {
   "Tableau de cotes CSV invalide.": "Ongeldige maten-CSV.",
   "help.dimensionTable.title": "Tekeningmaten",
   "help.dimensionTable.effect": "Project → Tekeningmaten bewerken. Klik op een maat om de identificatie in de formule in te voegen. CSV exporteren / CSV importeren. Berekende maten krijgen in de tekening het voorvoegsel ‘fx :’. De identificatie verschijnt bij een verwijzing naar een andere maat. Verwijzingen worden tijdens het bewerken groen gemarkeerd.",
+  "help.cam.title": "CAM-werkplaats",
+  "help.cam.effect": "Kies de omgeving en besturing in de werkbalk. Selecteer bij frezen de zichtbare vormen in de voorvertoning. Gebruik Ctrl of Shift voor meerdere vormen. Het bewerkingspictogram opent de instellingen. Het oog toont of verbergt het gereedschapspad.",
   "help.workshopBuilder.title": "Werkplaatsbouwer",
   "help.workshopBuilder.effect": "Maakt parametrische werkplaatsen van VCV-tekeningen. Kies maten en laagrollen. Werkplaats opgeslagen. Start Velocivector opnieuw. Gebruik in een gegenereerde werkplaats ‘Werkplaats verwijderen’. Open bij een VCV-bronbestand de map om het bestand vóór bevestiging te kopiëren.",
   "Dimensions de la sélection": "Afmetingen van selectie",
@@ -948,7 +952,7 @@ I18n.register('nl', {
   "help.native.title": "Velocivector project",
   "help.native.effect": "Bewaar als VCV om de bewerkbare tekening, met inbegrip van lagen, afmetingen, beperkingen, tekst en afbeeldingen, te bewaren. Recent openen toont de laatste 15 bestanden. Opslaan schrijft naar het geopende bestand als dit is toegestaan. Een VCV-bestand bewaart maximaal 20 stappen om ongedaan te maken na heropening.",
   "help.exportVector.title": "Vectorexport",
-  "help.exportVector.effect": "Kies een formaat en voer de huidige selectie, specifieke lagen of de hele tekening uit.",
+  "help.exportVector.effect": "Kies een formaat en voer de huidige selectie, specifieke lagen of de hele tekening uit. DXF 2000 behoudt oorspronkelijke krommen. Kies de polylijnvariant als het doelprogramma die niet kan lezen.",
   "help.exportRaster.title": "PNG-export",
   "help.exportRaster.effect": "Kies één rasterlaag om te exporteren. De opties voor de schijven worden bij export genegeerd.",
   "help.preferences.effect": "Kies de taal, cursormodus en tool kleuren. Shortcuts kunnen worden bewerkte per categorie. Controleer ze voor uw huidige bindingen.",

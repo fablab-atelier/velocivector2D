@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('pt', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (curvas como polilinhas)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "O ficheiro excederá 1,5 MB ({size} MB). Continuar a exportação?",
   "Historique d’annulation · {count} / 20 étapes": "Histórico de anulação · {count} / 20 passos",
   "Agrandir le logo": "Aumentar o logótipo",
   "Ouvrir récent": "Abrir recentes",
@@ -22,6 +24,8 @@ I18n.register('pt', {
   "Tableau de cotes CSV invalide.": "CSV de cotas inválido.",
   "help.dimensionTable.title": "Cotas do desenho",
   "help.dimensionTable.effect": "Projeto → Editar cotas do desenho. Clique numa cota para inserir o seu identificador na fórmula. Exportar CSV / Importar CSV. No desenho, as cotas calculadas têm o prefixo «fx :». O identificador aparece quando a cota referencia outra. Durante a edição, as cotas referenciadas são realçadas a verde.",
+  "help.cam.title": "Oficina CAM",
+  "help.cam.effect": "Escolha o ambiente e o controlador na barra da oficina. Para fresagem, selecione os traçados visíveis na pré-visualização. Use Ctrl ou Shift para selecionar vários. O ícone da operação abre os ajustes. O olho controla a visibilidade do percurso.",
   "help.workshopBuilder.title": "Criador de oficinas",
   "help.workshopBuilder.effect": "Cria oficinas paramétricas a partir de desenhos VCV. Escolha cotas e funções das camadas. Oficina guardada. Reinicie o Velocivector. Numa oficina gerada, use «Eliminar oficina». Se houver um VCV de origem, abra a pasta para o copiar antes de confirmar.",
   "Dimensions de la sélection": "Dimensões da seleção",
@@ -947,7 +951,7 @@ I18n.register('pt', {
   "help.native.title": "Velocivector projecto",
   "help.native.effect": "Salvar como VCV para manter o desenho editável, incluindo camadas, dimensões, restrições, texto e imagens. Abrir recentes mostra os últimos 15 ficheiros. Guardar escreve no ficheiro aberto quando autorizado. O VCV guarda até 20 passos de anulação disponíveis após reabrir o ficheiro.",
   "help.exportVector.title": "Exportação de vectores",
-  "help.exportVector.effect": "Escolha um formato e exporta a seleção atual, camadas específicas ou todo o desenho. O texto incluído é convertido em contornos. Geometria de construção é excluída por padrão.",
+  "help.exportVector.effect": "Escolha um formato e exporta a seleção atual, camadas específicas ou todo o desenho. O texto incluído é convertido em contornos. Geometria de construção é excluída por padrão. DXF 2000 mantém as curvas nativas. Use a variante de polilinhas se a aplicação de destino não as conseguir ler.",
   "help.exportRaster.title": "Exportação PNG",
   "help.exportRaster.effect": "Escolha uma camada raster para exportar. As configurações de opacidade da camada são ignoradas na exportação.",
   "help.preferences.effect": "Escolha a linguagem, o modo de cursor e as cores da ferramenta. Os atalhos podem ser editados por categoria. Verifique-os para as suas ligações atuais.",

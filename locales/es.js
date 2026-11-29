@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('es', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (curvas como polilíneas)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "El archivo superará 1,5 MB ({size} MB). ¿Continuar con la exportación?",
   "Historique d’annulation · {count} / 20 étapes": "Historial de deshacer · {count} / 20 pasos",
   "Agrandir le logo": "Ampliar el logotipo",
   "Ouvrir récent": "Abrir reciente",
@@ -22,6 +24,8 @@ I18n.register('es', {
   "Tableau de cotes CSV invalide.": "CSV de cotas no válido.",
   "help.dimensionTable.title": "Cotas del dibujo",
   "help.dimensionTable.effect": "Proyecto → Editar cotas del dibujo. Haz clic en una cota para insertar su identificador en la fórmula. Exportar CSV / Importar CSV. En el dibujo, las cotas calculadas llevan «fx :». El identificador aparece cuando la cota depende de otra. Las cotas referenciadas se resaltan en verde durante la edición.",
+  "help.cam.title": "Taller CAM",
+  "help.cam.effect": "Elige el entorno y el controlador en la barra del taller. Para fresar, selecciona trazados visibles en la vista previa. Usa Ctrl o Mayús para selección múltiple. Pulsa un pictograma para abrir los ajustes. El ojo controla la visibilidad de la trayectoria.",
   "help.workshopBuilder.title": "Creador de talleres",
   "help.workshopBuilder.effect": "Crea talleres paramétricos a partir de dibujos VCV. Elige las cotas y la función de las capas. Taller guardado. Reinicia Velocivector para cargarlo. En un taller generado, usa «Eliminar taller». Si hay un VCV de origen, abre su carpeta para copiarlo antes de confirmar.",
   "Dimensions de la sélection": "Dimensiones de la selección",
@@ -949,7 +953,7 @@ I18n.register('es', {
   "help.native.title": "Velocivector proyecto",
   "help.native.effect": "Salva como VCV para mantener el dibujo editable, incluyendo capas, dimensiones, restricciones, texto e imágenes. Abrir reciente muestra los últimos 15 archivos. Guardar escribe en el archivo abierto cuando hay permiso. Un VCV conserva hasta 20 pasos para deshacer disponibles al reabrirlo.",
   "help.exportVector.title": "Exportación de vectores",
-  "help.exportVector.effect": "Elige un formato y exporta la selección actual, capas específicas o todo el dibujo. El texto incluido se convierte en contornos.",
+  "help.exportVector.effect": "Elige un formato y exporta la selección actual, capas específicas o todo el dibujo. El texto incluido se convierte en contornos. DXF 2000 conserva las curvas nativas. Usa la variante de polilíneas si el programa de destino no puede leerlas.",
   "help.exportRaster.title": "Exportación de PNG",
   "help.exportRaster.effect": "Elige una capa de raster para exportar. Las configuraciones de opacidad de la pantalla de la capa se ignoran en la exportación.",
   "help.preferences.effect": "Seleccione el idioma, el modo del cursor y los colores de la herramienta. Los atajos se pueden editar por categoría.",

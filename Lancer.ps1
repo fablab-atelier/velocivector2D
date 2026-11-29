@@ -1,3 +1,4 @@
+param([switch]$Fao)
 $app = Join-Path $PSScriptRoot 'index.html'
 $icon = Join-Path $PSScriptRoot 'velocivector.ico'
 $edge = @(${env:ProgramFiles(x86)}, $env:ProgramFiles) |
@@ -93,7 +94,7 @@ public static class VelocivectorWindows
             {
                 var title = new StringBuilder(512);
                 GetWindowText(window, title, title.Capacity);
-                if (title.ToString().StartsWith("Velocivector 0.1.0 alpha", StringComparison.OrdinalIgnoreCase))
+                if (title.ToString().StartsWith("Velocivector 0.1.1 alpha", StringComparison.OrdinalIgnoreCase))
                     windows.Add(window);
             }
             return true;
@@ -111,7 +112,9 @@ public static class VelocivectorWindows
 $existing = [VelocivectorWindows]::Find()
 $url = ([Uri] $app).AbsoluteUri
 $pluginRoot = Join-Path $PSScriptRoot 'plugins'
-if (Test-Path -LiteralPath $pluginRoot) {
+if ($Fao) {
+    $url += '?fao=1&plugins=cam'
+} elseif (Test-Path -LiteralPath $pluginRoot) {
     $pluginIds = @(Get-ChildItem -LiteralPath $pluginRoot -Directory | Where-Object {
         $_.Name -cmatch '^[a-z][a-z0-9-]{0,47}$' -and
         (Test-Path -LiteralPath (Join-Path $_.FullName 'plugin.js') -PathType Leaf)
@@ -121,9 +124,11 @@ if (Test-Path -LiteralPath $pluginRoot) {
 if ($edge) {
     Start-Process -FilePath $edge -ArgumentList ('--start-maximized --app="{0}"' -f $url) -WindowStyle Maximized
 } else {
-    Start-Process -FilePath $app -WindowStyle Maximized
+    $entry = if ($Fao) { Join-Path $PSScriptRoot 'velocifao\index.html' } else { $app }
+    Start-Process -FilePath $entry -WindowStyle Maximized
 }
 
+if ($Fao) { return }
 $deadline = [DateTime]::UtcNow.AddSeconds(15)
 $window = [IntPtr]::Zero
 $stable = 0

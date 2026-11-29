@@ -3,6 +3,8 @@ const RecentProjects=(()=>{
   const limit=15;
   const callbacks=new Set();
   let entries=[], pending=Promise.resolve();
+  let channel;
+  try {channel=new BroadcastChannel('velocivector-recent-projects');} catch {}
   function storage() {
     return new Promise((resolve,reject)=>{
       const request=indexedDB.open('velocivector-recent-projects',1);
@@ -23,6 +25,9 @@ const RecentProjects=(()=>{
     });
   }
   const ready=restore().catch(()=>{});
+  if(channel) channel.onmessage=()=>{
+    pending=pending.then(restore).then(()=>{for(const callback of callbacks) callback(entries.slice());}).catch(()=>{});
+  };
   const subscribe=callback=>{
     callbacks.add(callback);
     void ready.then(()=>callback(entries.slice()));
@@ -37,6 +42,7 @@ const RecentProjects=(()=>{
       transaction.onabort=()=>reject(transaction.error);
       transaction.objectStore('files').put(entries,'recent');
     });
+    channel?.postMessage('changed');
   }
   function remember(handle) {
     if(!handle?.getFile) return Promise.resolve();
@@ -68,5 +74,20 @@ const RecentProjects=(()=>{
       return pending;
     };
   }
-  return {subscribe,remember,prepareForget};
+  function relocate(from,to) {
+    pending=pending.then(async()=>{
+      await ready;
+      const matches=await Promise.all(entries.map(async entry=>{
+        try {return await from.isSameEntry(entry)||await to.isSameEntry(entry);} catch {return false;}
+      }));
+      let position=matches.findIndex(Boolean);
+      if(position<0) position=0;
+      entries=entries.filter((_,i)=>!matches[i]);
+      entries.splice(position,0,to);
+      entries=entries.slice(0,limit);
+      await persist();
+    }).catch(()=>{});
+    return pending;
+  }
+  return {subscribe,remember,prepareForget,relocate};
 })();

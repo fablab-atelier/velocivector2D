@@ -224,6 +224,53 @@ const VelocivectorPlugins=(()=>{
     ctx.restore();
   }
 
+  function previewReferences(drawing,onChange) {
+    const layers=new Map(drawing.layers.filter(layer=>layer.visible).map(layer=>[layer.name,layer]));
+    const entities=new Map(drawing.entities.map(entity=>[entity.id,entity]));
+    const factor=Formats.millimeters[drawing.units], bounds=[];
+    const images=[...layers.values()].reverse().filter(layer=>layer.raster).map(({raster})=>{
+      const bitmap=new Image(), angle=raster.angle*Math.PI/180, [x,y]=raster.center;
+      const pixel=raster.pixelSize*raster.scale, width=raster.width*pixel,height=raster.height*pixel;
+      const c=Math.cos(angle),s=Math.sin(angle);
+      for(const a of [-width/2,width/2]) for(const b of [-height/2,height/2])
+        bounds.push([x+a*c-b*s,y+a*s+b*c]);
+      bitmap.onload=onChange;
+      bitmap.src=Formats.rasterSource(raster);
+      return {bitmap,center:raster.center,width,height,angle,opacity:raster.inactiveOpacity/100};
+    });
+    const texts=(drawing.texts??[]).filter(text=>layers.has(text.layer)).map(text=>{
+      const glyphs=TextGeometry.layout(text,entities,cadTextMeasure,factor);
+      for(const glyph of glyphs) {
+        const m=glyph.metrics;
+        for(const x of [-(m.actualBoundingBoxLeft??0),m.actualBoundingBoxRight??m.width])
+          for(const y of [-(m.actualBoundingBoxAscent??0),m.actualBoundingBoxDescent??0])
+            bounds.push(TextGeometry.position(glyph,x,y));
+      }
+      return {font:TextGeometry.font(text.family),glyphs,color:layers.get(text.layer).color};
+    });
+    return {
+      bounds,
+      paint(ctx,project,scale) {
+        for(const {bitmap,center,width,height,angle,opacity} of images) {
+          if(!bitmap.complete||!bitmap.naturalWidth||!opacity) continue;
+          ctx.save();
+          ctx.globalAlpha=opacity;ctx.translate(...project(center));ctx.rotate(-angle);
+          ctx.drawImage(bitmap,-width*scale/2,-height*scale/2,width*scale,height*scale);
+          ctx.restore();
+        }
+        ctx.save();ctx.textAlign='left';ctx.textBaseline='alphabetic';
+        for(const {font,glyphs,color} of texts) {
+          ctx.font=font;ctx.fillStyle=drawingLayerInk(color);
+          for(const glyph of glyphs) {
+            ctx.save();ctx.translate(...project(glyph.q));ctx.rotate(-glyph.angle);ctx.scale(glyph.sx*scale,glyph.sy*scale);
+            ctx.fillText(glyph.value,-glyph.half,0);ctx.restore();
+          }
+        }
+        ctx.restore();
+      }
+    };
+  }
+
   async function checkWorkshopFolder(plugin,folder) {
     if(folder.name!==plugin.id) throw Error('wrongFolder');
     const file=await folder.getFileHandle('workshop.json');
@@ -277,10 +324,20 @@ const VelocivectorPlugins=(()=>{
       t:key=>translate(plugin,key),
       language:()=>language(plugin),
       drawing:()=>structuredClone(doc),
+      documentData:()=>structuredClone(Object.hasOwn(doc.pluginData??{},plugin.id)?doc.pluginData[plugin.id]:null),
+      setDocumentData:value=>{
+        const stored=JSON.stringify(value);
+        if(!stored||stored.length>500000) throw Error('Invalid workshop data.');
+        const data=JSON.parse(stored);
+        if(JSON.stringify(doc.pluginData?.[plugin.id])===stored) return;
+        commit(d=>({...d,pluginData:{...d.pluginData,[plugin.id]:data}}),false);
+      },
       selection:()=>structuredClone(selectionRuns(selected())),
+      selectionIds:()=>selected().map(e=>e.id),
       activeLayer:()=>activeLayer,
       units:()=>({code:doc.units,millimeters:Formats.millimeters[doc.units]}),
       insert,preview,insertDrawing,previewDrawing,
+      previewReferences,previewLayerColor:drawingLayerInk,
       fonts:()=>[...cadFontChoices], prepareFont:prepareCadFont,
       readDrawing:raw=>Formats.native(raw),
       openDrawing:(data,name,handle=null,onSave=null)=>{
@@ -292,7 +349,7 @@ const VelocivectorPlugins=(()=>{
         linkedSourceSave=handle&&onSave?{handle,write:onSave}:null;
         return true;
       },
-      geometry:Object.freeze({trace:G.trace,length:G.traceLength}),
+      geometry:Object.freeze({trace:G.trace,length:G.traceLength,offset:Edit.offsetTrace,constructionAt:G.constructionAt,parts:G.strokeParts}),
       setupNumber:input=>Numeric.install(input),
       toolDefault:(key,fallback)=>Object.hasOwn(preferences(plugin).values,key)?preferences(plugin).values[key]:fallback,
       close:()=>dialog.close(),
@@ -414,7 +471,7 @@ const VelocivectorPlugins=(()=>{
     };
   }
 
-  function mountWorkshop(plugin,entry,api) {
+  function mountWorkshop(plugin,entry,api,snapshot) {
     const tabs=$('pluginTabs'), root=$('pluginContent');
     const content=document.createElement('div'), panel=document.createElement('div');
     content.className='plugin-workshop-surface';
@@ -502,11 +559,12 @@ const VelocivectorPlugins=(()=>{
         button.textContent=id==='workshop'?caption(key,api.t(fallback)):caption(key,fallback);
         button.setAttribute('aria-pressed',String(id===page));button.onclick=()=>show(id);return button;
       }));
+      if(page==='workshop'&&mounted?.toolbar) tabs.append(mounted.toolbar);
       if(page==='preferences') preferencesPanel();
       if(page==='about') aboutPanel();
     }
     root.replaceChildren(content,panel);
-    heading();showWorkshop();show('workshop');
+    heading();showWorkshop(snapshot);show('workshop');
     const closeWindow=workshopWindow(plugin,entry);
     return ()=>{closeWindow();cleanup();};
   }
@@ -538,6 +596,8 @@ const VelocivectorPlugins=(()=>{
       menuAction(button,async()=>{
         try {
           if(method==='mount') {
+            if(typeof workshop==='function') workshop();
+            workshop=null;
             dialog.showModal();
             workshop=mountWorkshop(plugin,entry,api);
           } else if(method==='read') {
@@ -560,6 +620,7 @@ const VelocivectorPlugins=(()=>{
 
   dialog.setAttribute('aria-labelledby','pluginTitle');
   dialog.addEventListener('close',()=>{
+    if(dialog.open) return;
     if(typeof workshop==='function') workshop();
     workshop=null;
     $('pluginTabs').replaceChildren();
@@ -567,7 +628,7 @@ const VelocivectorPlugins=(()=>{
   });
   const requested=launchOptions.get('plugins');
   async function start() {
-    for(const id of new Set((requested??'transmissions,pulleys,airfoils,drone,workshop-builder').split(',').filter(id=>idPattern.test(id)))) {
+    for(const id of new Set((requested??'transmissions,pulleys,airfoils,drone,cam,workshop-builder').split(',').filter(id=>idPattern.test(id)))) {
       expectedId=id;
       pending=null;
       try {await localScript(id+'/plugin.js');await pending;}
@@ -577,6 +638,25 @@ const VelocivectorPlugins=(()=>{
     expectedId=null;
     refresh();
   }
-  return Object.freeze({version,register,registerAsync,refresh,start});
+  async function openWorkshop(pluginId,workshopId,snapshot) {
+    await ready;
+    const record=registry.get(pluginId);
+    const entry=record?.entries.find(item=>item.method==='mount'&&item.entry.id===workshopId)?.entry;
+    if(!entry||dialog.open) return false;
+    if(typeof workshop==='function') workshop();
+    workshop=null;
+    try {
+      dialog.showModal();
+      workshop=mountWorkshop(record.plugin,entry,context(record.plugin),snapshot);
+      return true;
+    } catch(error) {
+      dialog.close();
+      message(translate(record.plugin,error.message));
+      return false;
+    }
+  }
+  let ready;
+  function initialize() {return ready??=start();}
+  return Object.freeze({version,register,registerAsync,refresh,start:initialize,openWorkshop});
 })();
 VelocivectorPlugins.start();

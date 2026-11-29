@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('de', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (Kurven als Polylinien)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "Die Datei wird größer als 1,5 MB ({size} MB). Export fortsetzen?",
   "Historique d’annulation · {count} / 20 étapes": "Rückgängig-Verlauf · {count} / 20 Schritte",
   "Agrandir le logo": "Logo vergrößern",
   "Ouvrir récent": "Zuletzt geöffnet",
@@ -22,6 +24,8 @@ I18n.register('de', {
   "Tableau de cotes CSV invalide.": "Ungültige Maß-CSV.",
   "help.dimensionTable.title": "Zeichnungsmaße",
   "help.dimensionTable.effect": "Projekt → Zeichnungsmaße bearbeiten. Klicken Sie auf ein Maß, um seine Kennung in die Formel einzufügen. CSV exportieren / CSV importieren. Berechnete Maße tragen in der Zeichnung das Präfix „fx :“. Die Kennung erscheint bei einem Bezug auf ein anderes Maß. Bezugsmaße werden beim Bearbeiten grün hervorgehoben.",
+  "help.cam.title": "CAM-Werkstatt",
+  "help.cam.effect": "Umgebung und Steuerung in der Werkzeugleiste wählen. Beim Fräsen sichtbare Geometrie in der Vorschau auswählen. Strg oder Umschalt ermöglicht die Mehrfachauswahl. Das Symbol öffnet die Einstellungen. Das Auge schaltet den Werkzeugweg ein oder aus.",
   "help.workshopBuilder.title": "Werkstatt-Generator",
   "help.workshopBuilder.effect": "Erstellt parametrische Werkstätten aus VCV-Zeichnungen. Wählen Sie Maße und Rollen der Ebenen. Werkstatt gespeichert. Velocivector neu starten. Wählen Sie in einer erzeugten Werkstatt „Werkstatt löschen“. Öffnen Sie bei vorhandener VCV-Quelldatei den Ordner, um die Datei vor der Bestätigung zu kopieren.",
   "Dimensions de la sélection": "Auswahlabmessungen",
@@ -948,7 +952,7 @@ I18n.register('de', {
   "help.native.title": "Velocivector Projekt",
   "help.native.effect": "Zur Bewahrung der bearbeitbaren Zeichnungen, einschließlich Schichten, Abmessungen, Beschränkungen, Text und Bilder, als VCV. Zuletzt geöffnet zeigt die letzten 15 Dateien. Speichern schreibt bei erteilter Berechtigung in die geöffnete Datei. Eine VCV-Datei hält nach erneutem Öffnen bis zu 20 Rückgängig-Schritte bereit.",
   "help.exportVector.title": "Vector-Ausfuhr",
-  "help.exportVector.effect": "Wählen Sie ein Format aus und exportieren Sie die aktuelle Auswahl, bestimmte Schichten oder die gesamte Zeichnung. Der enthaltenen Text wird in Umrisse umgewandelt.",
+  "help.exportVector.effect": "Wählen Sie ein Format aus und exportieren Sie die aktuelle Auswahl, bestimmte Schichten oder die gesamte Zeichnung. Der enthaltenen Text wird in Umrisse umgewandelt. DXF 2000 behält native Kurven bei. Verwenden Sie die Polylinienvariante, wenn das Zielprogramm sie nicht lesen kann.",
   "help.exportRaster.title": "PNG-Export",
   "help.exportRaster.effect": "Wähle eine Rasterebene für den Export. Die Deckkraft der Ebene in der Ansicht wird beim Export nicht berücksichtigt.",
   "help.preferences.effect": "Wählen Sie die Sprache, den Kursormodus und die Farben des Tools aus. Kurzungen können nach Kategorie bearbeitet werden.",

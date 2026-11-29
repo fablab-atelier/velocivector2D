@@ -2,6 +2,8 @@
 const helpEN=Object.freeze({
   "help.dimensionTable.title": "Drawing dimensions",
   "help.dimensionTable.effect": "Project → Edit drawing dimensions. Click a dimension in the drawing to insert its identifier into the formula. Export CSV / Import CSV. On the drawing, calculated dimensions carry the prefix “fx :”. Their identifiers appear only when they reference another dimension. Referenced dimensions are highlighted in green during editing.",
+  "help.cam.title": "CAM workshop",
+  "help.cam.effect": "Choose the environment and controller in the workshop toolbar. For milling, select visible geometry in the preview. Use Ctrl or Shift to select multiple traces. Click an operation icon to open its settings. The eye in the operation list toggles the toolpath.",
   "help.workshopBuilder.title": "Workshop Builder",
   "help.workshopBuilder.effect": "Creates parametric workshops from VCV drawings. Choose dimensions and layer roles to include. Workshop saved. Restart Velocivector to load it. In a generated workshop, use Delete workshop. If a source VCV exists, open its folder to copy the file before confirming.",
   "help.radial.title": "Radial",
@@ -142,7 +144,7 @@ const helpEN=Object.freeze({
   "help.native.title": "Velocivector project",
   "help.native.effect": "Save as VCV to keep the editable drawing, including layers, dimensions, constraints, text and images. Open recent lists the last 15 opened files. Save writes to the open file when the browser grants write access. A VCV file keeps up to 20 undo steps available after reopening.",
   "help.exportVector.title": "Vector export",
-  "help.exportVector.effect": "Choose a format and export the current selection, specific layers or the whole drawing. Included text is converted to outlines. Construction geometry is excluded by default.",
+  "help.exportVector.effect": "Choose a format and export the current selection, specific layers or the whole drawing. Included text is converted to outlines. Construction geometry is excluded by default. DXF 2000 keeps native curves. Use the polyline variant if the receiving application cannot read them.",
   "help.exportRaster.title": "PNG export",
   "help.exportRaster.effect": "Choose one raster layer to export. The layer’s display opacity settings are ignored on export.",
   "help.preferences.title": "Preferences",

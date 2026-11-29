@@ -1,5 +1,7 @@
 'use strict';
 I18n.register('id', {
+  "DXF 2000 (courbes en polylignes)": "DXF 2000 (kurva sebagai polyline)",
+  "Le fichier dépassera 1,5 Mo ({size} Mo). Continuer l’export ?": "Berkas akan melebihi 1,5 MB ({size} MB). Lanjutkan ekspor?",
   "Historique d’annulation · {count} / 20 étapes": "Riwayat urungkan · {count} / 20 langkah",
   "Agrandir le logo": "Perbesar logo",
   "Ouvrir récent": "Buka terbaru",
@@ -22,6 +24,8 @@ I18n.register('id', {
   "Tableau de cotes CSV invalide.": "CSV dimensi tidak valid.",
   "help.dimensionTable.title": "Dimensi gambar",
   "help.dimensionTable.effect": "Proyek → Edit dimensi gambar. Klik dimensi pada gambar untuk memasukkan pengenalnya ke rumus. Ekspor CSV / Impor CSV. Pada gambar, dimensi yang dihitung diawali «fx :». Pengenal tampil jika dimensi merujuk ke dimensi lain. Dimensi rujukan disorot hijau saat penyuntingan.",
+  "help.cam.title": "Bengkel CAM",
+  "help.cam.effect": "Pilih lingkungan dan pengendali di bilah bengkel. Untuk frais, pilih geometri yang terlihat pada pratinjau. Gunakan Ctrl atau Shift untuk memilih beberapa objek. Ikon operasi membuka pengaturan. Ikon mata menampilkan atau menyembunyikan lintasan.",
   "help.workshopBuilder.title": "Pembuat bengkel",
   "help.workshopBuilder.effect": "Membuat bengkel parametrik dari gambar VCV. Pilih dimensi dan peran lapisan. Bengkel disimpan. Mulai ulang Velocivector. Di bengkel yang dibuat, gunakan Hapus bengkel. Jika ada VCV sumber, buka foldernya untuk menyalin berkas sebelum mengonfirmasi.",
   "Dimensions de la sélection": "Dimensi pilihan",
@@ -949,7 +953,7 @@ I18n.register('id', {
   "help.native.title": "Velocivector proyek",
   "help.native.effect": "Tempatkan sebagai VCV untuk menyimpan gambar yang dapat diedit, termasuk lapisan, dimensi, batasan, teks dan gambar. Buka terbaru menampilkan 15 berkas terakhir. Simpan menulis ke berkas terbuka jika izin diberikan. Berkas VCV menyimpan hingga 20 langkah urungkan yang tersedia setelah dibuka kembali.",
   "help.exportVector.title": "Ekspor vektor",
-  "help.exportVector.effect": "Pilih format dan ekspor pilihan saat ini, lapisan tertentu atau seluruh gambar. Teks yang termasuk dikonversi menjadi garis besar. Geometri konstruksi dihapus secara default.",
+  "help.exportVector.effect": "Pilih format dan ekspor pilihan saat ini, lapisan tertentu atau seluruh gambar. Teks yang termasuk dikonversi menjadi garis besar. Geometri konstruksi dihapus secara default. DXF 2000 mempertahankan kurva asli. Gunakan varian polyline jika aplikasi tujuan tidak dapat membacanya.",
   "help.exportRaster.title": "Ekspor PNG",
   "help.exportRaster.effect": "Pilih satu lapisan raster untuk diekspor. Pengaturan opasitas tampilan lapisan tidak diterapkan pada hasil ekspor.",
   "help.preferences.effect": "Pilih bahasa, mode kursor dan warna alat. Shortcut dapat diedit berdasarkan kategori. Periksa untuk ikatan Anda saat ini.",

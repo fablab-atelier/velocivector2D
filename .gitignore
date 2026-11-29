@@ -6,6 +6,12 @@
 # Drawings and exported files kept locally
 *.vcv
 *.dxf
+*.vcvfao
+*.vcvtools
+*.vcvstock
+*.nc
+*.ngc
+*.gcode
 
 # Local dependencies and generated output
 node_modules/

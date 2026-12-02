@@ -20,6 +20,7 @@
         <button id="saveAs">Enregistrer sous… <kbd>Ctrl+Maj+S</kbd></button>
         <hr>
         <button id="quickExport" type="button">Export rapide…</button>
+        <button id="print" type="button">Imprimer… <kbd>Ctrl+P</kbd></button>
         <hr><button id="preferences"><span>Préférences…</span><svg class="command-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.6 2.4-2 .9-2.2-1.2-2.1 3.6 1.8 1.7v2.2l-1.8 1.7 2.1 3.6 2.2-1.2 2 .9.6 2.4h4l.6-2.4 2-.9 2.2 1.2 2.1-3.6-1.8-1.7v-2.2l1.8-1.7-2.1-3.6-2.2 1.2-2-.9L14 3z"/><circle cx="12" cy="11.5" r="3"/></svg></button>
       </div>
     </details>
@@ -279,6 +280,51 @@
   <button type="button" data-tool-method="tangent">Polyligne tangente</button>
   <button type="button" data-tool-method="classic">Polyligne classique</button>
 </div>
+<dialog id="printDialog" aria-labelledby="printTitle">
+  <form id="printForm">
+    <h2 id="printTitle">Impression</h2>
+    <div class="print-layout">
+      <div class="print-controls">
+        <label>Format du papier <select id="printPaper">
+          <option value="210,297">A4</option><option value="297,420">A3</option>
+          <option value="420,594">A2</option><option value="594,841">A1</option>
+          <option value="841,1189">A0</option><option value="148,210">A5</option>
+          <option value="215.9,279.4">US Letter</option><option value="215.9,355.6">US Legal</option>
+          <option value="279.4,431.8">Tabloid</option>
+        </select></label>
+        <label>Orientation <select id="printOrientation">
+          <option value="portrait">Portrait</option><option value="landscape">Paysage</option>
+        </select></label>
+        <label>Échelle <select id="printScale">
+          <option value="actual">Taille réelle (1:1)</option><option value="fit">Ajuster à la page</option>
+          <option value="custom">Échelle (%)</option>
+        </select></label>
+        <label id="printPercentRow" hidden>Échelle (%) <input id="printPercent" type="number" min="0.01" max="10000" step="any" value="100"></label>
+        <label>Marges (mm) <input id="printMargin" type="number" min="0" max="70" step="any" value="10"></label>
+        <label>Contenu <select id="printScope">
+          <option value="visible">Calques visibles</option><option value="selection">Sélection en cours</option>
+        </select></label>
+        <label><input id="printText" type="checkbox" checked> Inclure le texte</label>
+        <label><input id="printDimensions" type="checkbox"> Inclure les cotes</label>
+        <label><input id="printImages" type="checkbox" checked> Inclure les images</label>
+        <label><input id="printConstruction" type="checkbox"> Inclure les traits de construction</label>
+        <label><input id="printMono" type="checkbox"> Noir et blanc</label>
+        <button id="printCenter" type="button">Centrer sur la page</button>
+      </div>
+      <div class="print-preview">
+        <p id="printPlacement">Glissez le dessin sur la page pour le positionner.</p>
+        <div id="printPreview" tabindex="0" aria-labelledby="printPlacement"></div>
+        <p id="printNotice" role="status"></p>
+      </div>
+    </div>
+    <p>Dans les paramètres d’impression du navigateur, choisissez le même papier, une échelle de 100 %, aucune marge et désactivez les en-têtes et pieds de page.</p>
+    <div class="tool-actions">
+      <button id="cancelPrint" type="button">Annuler</button>
+      <button id="confirmPrint" type="submit">Imprimer</button>
+    </div>
+  </form>
+</dialog>
+<div id="printOutput"></div>
 <dialog id="exportDialog" aria-labelledby="exportTitle">
   <form id="exportForm">
     <h2 id="exportTitle">Export rapide</h2>

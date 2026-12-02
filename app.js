@@ -26,7 +26,7 @@ const nudgeBindings=Object.fromEntries(nudgeSteps.flatMap(([distance,modifier])=
 const shortcutCatalog={
   'Déplacement au clavier':Object.fromEntries(Object.entries(nudgeBindings).map(([id,{key,modifier}])=>
     [id,['Déplacer la sélection de {distance}',modifier+key]])),
-  'Fichier':{save:['Enregistrer','Ctrl+s'],saveAs:['Enregistrer sous','Ctrl+Maj+s'],open:['Ouvrir','Ctrl+o']},
+  'Fichier':{save:['Enregistrer','Ctrl+s'],saveAs:['Enregistrer sous','Ctrl+Maj+s'],open:['Ouvrir','Ctrl+o'],...(!faoMode?{print:['Imprimer','Ctrl+p']}:{})},
   'Édition':{copy:['Copier','Ctrl+c'],cut:['Couper','Ctrl+x'],paste:['Coller','Ctrl+v'],undo:['Annuler','Ctrl+z'],
     group:['Grouper','Ctrl+g'],ungroup:['Dégrouper','Ctrl+Maj+g'],
     redo:['Rétablir','Ctrl+y'],redoAlternate:['Rétablir (second raccourci)','Ctrl+Maj+z'],remove:['Supprimer','Delete'],selectLayer:['Sélectionner les tracés du calque actif','Ctrl+a'],construction:['Basculer le trait de construction','x']},
@@ -121,7 +121,7 @@ function saveShortcuts() {
 function updateShortcutTitles() {
   const titles={fit:I18n.t('Tout voir'),undo:I18n.t('Annuler'),redo:I18n.t('Rétablir')};
   for(const [id,label] of Object.entries(titles)) $(id).title=label+' ('+shortcutText(shortcuts[id])+')';
-  for(const id of ['open','save','saveAs']) {
+  for(const id of faoMode?['open','save','saveAs']:['open','save','saveAs','print']) {
     const key=$(id).querySelector('kbd');
     key.hidden=!shortcuts[id];
     key.textContent=shortcuts[id]?shortcutText(shortcuts[id]):'';
@@ -7045,6 +7045,208 @@ function updateExportDialog() {
   $('confirmExport').disabled=exporting||Boolean(notice);
   $('cancelExport').disabled=exporting;
 }
+const printDialog=$('printDialog'), printForm=$('printForm');
+const printPreview=$('printPreview'), printOutput=$('printOutput');
+const printNamespace='http://www.w3.org/2000/svg';
+let printRevision=0, printScene=null, printOffset=[0,0], printDrag=null;
+function printElement(tag,attributes={}) {
+  const node=document.createElementNS(printNamespace,tag);
+  for(const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+  return node;
+}
+function printPaper() {
+  const size=$('printPaper').value.split(',').map(Number);
+  return $('printOrientation').value==='landscape'?size.reverse():size;
+}
+function printGeometry() {
+  const layerNames=new Set(doc.layers.filter(layer=>layer.visible).map(layer=>layer.name));
+  const onlySelection=$('printScope').value==='selection';
+  const ids=new Set(onlySelection?selected().map(entity=>entity.id):[]);
+  const drawing=Formats.exportSubset(doc,{layerNames,...(onlySelection?{selectedIds:ids,selectedSegments:segmentSelection}:{})});
+  const usedLayers=doc.layers.filter(layer=>layerNames.has(layer.name));
+  drawing.layers=usedLayers.filter(layer=>!layer.raster).map(layer=>({...layer,
+    color:$('printMono').checked||layer.color.toLowerCase()==='#ffffff'?'#000000':layer.color}));
+  const byLayer=new Map(usedLayers.map(layer=>[layer.name,layer]));
+  drawing.entities=drawing.entities.flatMap(entity=>{
+    if(!$('printConstruction').checked||byLayer.get(entity.layer).constructionVisible!==false) return [entity];
+    if(!G.hasRegularStroke(entity)) return [];
+    const omitted=new Set(G.strokeParts(entity).flatMap((_,index)=>G.constructionAt(entity,index)?[index]:[]));
+    return omitted.size?Edit.removeSegments(entity,omitted).map(part=>({...part,layer:entity.layer})):[entity];
+  });
+  const texts=$('printText').checked?(doc.texts??[]).filter(text=>layerNames.has(text.layer)&&
+    (!onlySelection||text.id===(textDraft?.id??textSelection))):[];
+  const images=$('printImages').checked&&!onlySelection?usedLayers.filter(layer=>layer.raster).reverse():[];
+  const entities=new Map(doc.entities.map(entity=>[entity.id,entity]));
+  const dimensions=$('printDimensions').checked?(doc.constraints??[]).filter(c=>Formal.isDimension(c)&&
+    dimensionVisible(c,entities,true)&&(!onlySelection||c===selectedDimension||c.refs.every(ref=>ids.has(ref.id)))):[];
+  return {drawing,texts,images,entities,dimensions};
+}
+function printAnnotations(dimensions,entities,mm) {
+  const ink=printElement('g',{fill:'#000',stroke:'#000','stroke-width':'.15','stroke-linejoin':'round'});
+  const stroke=points=>ink.append(printElement('polyline',{points:points.map(point=>point.join(',')).join(' '),fill:'none'}));
+  for(const dimension of dimensions) {
+    const layout=dimensionLayout(dimension,entities,([x,y])=>[x*mm,-y*mm],mm);
+    if(!layout) continue;
+    const {start,end,label,guides,arc}=layout;
+    guides.forEach(stroke);
+    stroke(arc??[start,end]);
+    const arrows=arc?[[start,arc[1]],[end,arc.at(-2)]]:
+      layout.radial&&dimension.mode==='radius'?[[end,start]]:[[start,end],[end,start]];
+    if(G.dist(start,end)>3) for(const [p,q] of arrows) {
+      const angle=G.angle(p,q);
+      stroke([G.polar(p,1.8,angle-.4),p,G.polar(p,1.8,angle+.4)]);
+    }
+    const text=printElement('text',{x:label[0],y:label[1],stroke:'#fff','stroke-width':'.65',
+      'paint-order':'stroke','text-anchor':'middle','dominant-baseline':'central','font-size':'3','font-family':'system-ui'});
+    text.textContent=dimensionText(dimension,entities);
+    ink.append(text);
+  }
+  return ink;
+}
+async function preparePrint() {
+  const revision=++printRevision;
+  printScene=null;
+  $('confirmPrint').disabled=true;
+  printPreview.replaceChildren();
+  $('printNotice').textContent='';
+  const {drawing,texts,images,entities,dimensions}=printGeometry();
+  const mm=Formats.millimeters[drawing.units];
+  try {
+    if(texts.length) {
+      await Promise.all([...new Set(texts.map(text=>text.family))].map(prepareCadFont));
+      await document.fonts?.ready;
+      const canvas=document.createElement('canvas');
+      drawing.entities.push(...texts.flatMap(text=>TextGeometry.vectorize(text,entities,cadTextMeasure,canvas,mm)));
+    }
+    const imageNodes=await Promise.all(images.map(async ({name,raster})=>{
+      const opacity=(name===activeLayer?raster.activeOpacity:raster.inactiveOpacity)/100;
+      if(!opacity) return null;
+      const href=Formats.rasterSource(raster), source=new Image();
+      source.src=href;
+      await source.decode();
+      const width=raster.width*raster.pixelSize*raster.scale*mm, height=raster.height*raster.pixelSize*raster.scale*mm;
+      const [x,y]=raster.center;
+      return printElement('image',{href,x:-width/2,y:-height/2,width,height,opacity,
+        transform:'translate('+x*mm+' '+(-y*mm)+') rotate('+(-raster.angle)+')'});
+    }));
+    if(revision!==printRevision||!printDialog.open) return;
+    const content=printElement('g');
+    content.append(...imageNodes.filter(Boolean));
+    const includeConstruction=$('printConstruction').checked;
+    if(Formats.hasExportGeometry(drawing,includeConstruction)) {
+      const svg=new DOMParser().parseFromString(Formats.writeSVG(drawing,{includeConstruction}),'image/svg+xml').documentElement;
+      const [x,y]=svg.getAttribute('data-velocivector-poa').split(' ').map(Number);
+      const vectors=printElement('g',{transform:'scale('+mm+') translate('+(-x)+' '+(-y)+')'});
+      vectors.append(document.importNode(svg.firstElementChild,true));
+      content.append(vectors);
+    }
+    if(dimensions.length) {
+      const annotations=printAnnotations(dimensions,entities,mm);
+      if(annotations.childElementCount) content.append(annotations);
+    }
+    if(!content.childElementCount) {
+      $('printNotice').textContent=I18n.t('Aucun contenu à imprimer.');
+      return;
+    }
+    if($('printMono').checked) content.style.filter='grayscale(1)';
+    const svg=printElement('svg',{'aria-hidden':'true'});
+    const margins=printElement('rect',{class:'print-margin-guide',fill:'none'});
+    svg.append(content,margins);
+    printPreview.replaceChildren(svg);
+    printScene={svg,content,margins,bounds:content.getBBox()};
+    layoutPrint();
+  } catch {
+    if(revision===printRevision) $('printNotice').textContent=I18n.t('Impossible de préparer l’impression.');
+  }
+}
+function layoutPrint() {
+  const mode=$('printScale').value, custom=mode==='custom';
+  $('printPercentRow').hidden=!custom;
+  $('printPercent').disabled=!custom;
+  if(!printScene) return;
+  const [width,height]=printPaper();
+  const margin=$('printMargin').valueAsNumber||0;
+  const {svg,content,margins,bounds}=printScene;
+  const scale=mode==='fit'?Math.min((width-2*margin)/Math.max(.15,bounds.width),
+    (height-2*margin)/Math.max(.15,bounds.height)):custom?($('printPercent').valueAsNumber||100)/100:1;
+  const x=width/2+printOffset[0]-(bounds.x+bounds.width/2)*scale;
+  const y=height/2+printOffset[1]-(bounds.y+bounds.height/2)*scale;
+  svg.setAttribute('viewBox',[0,0,width,height].join(' '));
+  svg.style.width='min(100%, '+(51*width/height)+'vh)';
+  content.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');
+  for(const [key,value] of Object.entries({x:margin,y:margin,width:width-2*margin,height:height-2*margin}))
+    margins.setAttribute(key,value);
+  margins.toggleAttribute('hidden',!margin);
+  const left=x+bounds.x*scale, top=y+bounds.y*scale;
+  $('printNotice').textContent=left<-.001||top<-.001||left+bounds.width*scale>width+.001||top+bounds.height*scale>height+.001?
+    I18n.t('La partie hors de la page sera coupée.'):'';
+  $('confirmPrint').disabled=!printForm.checkValidity();
+}
+function openPrint() {
+  if(faoMode||printDialog.open) return;
+  printOffset=[0,0];
+  const selection=Boolean(selected().length||textSelection||selectedDimension);
+  $('printScope').options[1].disabled=!selection;
+  if(!selection) $('printScope').value='visible';
+  printDialog.showModal();
+  void preparePrint();
+}
+$('print').hidden=faoMode;
+menuAction($('print'),openPrint);
+$('cancelPrint').onclick=()=>printDialog.close();
+$('printCenter').onclick=()=>{printOffset=[0,0];layoutPrint();};
+printDialog.addEventListener('close',()=>{++printRevision;printDrag=null;printScene=null;printPreview.replaceChildren();});
+printForm.oninput=event=>{
+  if(['printScope','printText','printDimensions','printImages','printConstruction','printMono'].includes(event.target.id))
+    void preparePrint();
+  else layoutPrint();
+};
+printPreview.onpointerdown=event=>{
+  if(!printScene||event.button!==0||!printScene.svg.contains(event.target)) return;
+  const pixel=printScene.svg.getBoundingClientRect().width;
+  if(!pixel) return;
+  printPreview.focus({preventScroll:true});
+  printPreview.setPointerCapture(event.pointerId);
+  printDrag={id:event.pointerId,x:event.clientX,y:event.clientY,offset:printOffset,mm:printPaper()[0]/pixel};
+};
+printPreview.onpointermove=event=>{
+  if(printDrag?.id!==event.pointerId) return;
+  printOffset=[printDrag.offset[0]+(event.clientX-printDrag.x)*printDrag.mm,
+    printDrag.offset[1]+(event.clientY-printDrag.y)*printDrag.mm];
+  layoutPrint();
+};
+printPreview.onlostpointercapture=()=>{printDrag=null;};
+printPreview.onkeydown=event=>{
+  const direction=nudgeDirections[event.key];
+  if(!direction||!printScene||event.altKey||event.ctrlKey||event.metaKey) return;
+  event.preventDefault();
+  const step=event.shiftKey?10:1;
+  printOffset=G.add(printOffset,[direction[0]*step,-direction[1]*step]);
+  layoutPrint();
+};
+const printPageStyle=document.createElement('style');
+document.head.append(printPageStyle);
+function clearPrintOutput() {
+  document.body.classList.remove('printing-drawing');
+  printOutput.replaceChildren();
+  printPageStyle.textContent='';
+}
+window.addEventListener('afterprint',clearPrintOutput);
+printForm.onsubmit=event=>{
+  event.preventDefault();
+  if(faoMode||!printScene||document.body.classList.contains('printing-drawing')||!printForm.reportValidity()) return;
+  const [width,height]=printPaper();
+  const sheet=printScene.svg.cloneNode(true);
+  sheet.removeAttribute('aria-hidden');
+  sheet.querySelector('.print-margin-guide').remove();
+  sheet.style.width=width+'mm';
+  sheet.style.height=height+'mm';
+  printPageStyle.textContent='@page { size: '+width+'mm '+height+'mm; margin: 0; }';
+  printOutput.replaceChildren(sheet);
+  document.body.classList.add('printing-drawing');
+  try {window.print();}
+  catch {clearPrintOutput();$('printNotice').textContent=I18n.t('Impossible de préparer l’impression.');}
+};
 menuAction($('quickExport'),()=>{
   if(saving||exporting) return;
   $('exportName').value=filename;
@@ -7491,13 +7693,13 @@ const helpSections={
   workspace:'shortcutPanel layers groups construction precision rasterLayer calibrateRaster rotateRaster alignRasterOrigin'.split(' '),
   vector:'vectorPreview recognition autoConstraints junction overlaps vectorApply'.split(' '),
   image:'imagePreview brightness colors scan crop perspective straighten'.split(' '),
-  files:'native exportVector exportRaster preferences'.split(' '),
+  files:'native print exportVector exportRaster preferences'.split(' '),
 };
 const helpGlyphs={dimensionTable:'▤',shortcutPanel:'⌨',
   constraintWorkflow:'◇',layers:'▤',groups:'▣',construction:'┄',rasterLayer:'▧',vectorPreview:'▱',
   recognition:'⌁',autoConstraints:'⊥',junction:'⋈',overlaps:'▣',vectorApply:'↳',
   imagePreview:'▧',brightness:'☼',colors:'◐',scan:'▦',crop:'⌗',perspective:'⏢',
-  straighten:'∠',native:'▤',exportVector:'↗',exportRaster:'↗',preferences:'⚙',transmissions:'⚙',workshopBuilder:'⚙'
+  straighten:'∠',print:'▣',native:'▤',exportVector:'↗',exportRaster:'↗',preferences:'⚙',transmissions:'⚙',workshopBuilder:'⚙'
 };
 let activeHelpSection='draw';
 const helpShortcutCommands={
@@ -7506,7 +7708,7 @@ const helpShortcutCommands={
   move:['transform:move'],scale:['transform:scale'],rotate:['transform:rotate'],
   transform:['operation:transform','transform:auto'],
   construction:['construction'],layers:['selectLayer'],groups:['group','ungroup'],constraintWorkflow:['remove'],
-  precision:['cycleSnap','suspendSnap'],native:['open','save','saveAs']
+  precision:['cycleSnap','suspendSnap'],native:['open','save','saveAs'],print:['print']
 };
 function helpShortcuts(id) {
   const commands=helpShortcutCommands[id]??(
@@ -7563,7 +7765,7 @@ function showHelpSection(section) {
   for(const button of $('helpSections').children)
     button.setAttribute('aria-pressed',String(button.dataset.helpSection===section));
   $('helpSectionTitle').textContent=I18n.t('help.section.'+section);
-  $('helpCards').replaceChildren(...helpSections[section].map(id=>{
+  $('helpCards').replaceChildren(...helpSections[section].filter(id=>!faoMode||id!=='print').map(id=>{
     const card=document.createElement('li'), icon=document.createElement('span');
     const text=document.createElement('div'), title=document.createElement('h4'), effect=document.createElement('p');
     icon.className='help-icon';
@@ -7872,11 +8074,16 @@ window.addEventListener('keydown',e=>{
   if(BrandPreview.isOpen()) return;
   if(rasterRotation&&e.key===gestureKeys.shiftKey) updateRasterRotation(e);
   if(Object.hasOwn(modifierLabels,e.key)) updateGestureModifiers(e);
+  if(printDialog.open) {
+    if(shortcuts.print&&keyboardChord(e)===shortcuts.print) {e.preventDefault();if(!e.repeat) printForm.requestSubmit();}
+    return;
+  }
   if($('dimensionTableDialog').open||$('pluginDialog').open||$('helpDialog').open||$('aboutDialog').open||$('preferencesDialog').open||$('originDialog').open||$('importDialog').open||$('transferLayerDialog').open||$('removeLayerDialog').open||$('renameLayerDialog').open||$('calibrateRasterDialog').open||rasterImportDialog.open||exportDialog.open||
     faoMode&&document.querySelector('.fao-dialog[open]')) return;
   const chord=keyboardChord(e);
   const command=chord&&Object.keys(shortcuts).find(id=>shortcuts[id]===chord);
   if(command==='save'||command==='saveAs') {e.preventDefault();save(command==='saveAs');return;}
+  if(command==='print') {e.preventDefault();if(!e.repeat) openPrint();return;}
   if(command==='open') {e.preventDefault();openProjectPicker();return;}
   if(e.defaultPrevented) return;
   if(command==='finish'&&modification) {

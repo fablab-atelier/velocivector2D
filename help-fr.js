@@ -1,5 +1,7 @@
 'use strict';
 const helpFR=Object.freeze({
+  "help.print.title": "Impression",
+  "help.print.effect": "Ouvrez Fichier → Imprimer. Choisissez le papier et glissez le dessin dans l’aperçu. À 1:1, chaque millimètre du dessin correspond à un millimètre sur le papier. Les marges ne réduisent pas le dessin. Ce qui dépasse de la page est coupé.",
   "help.dimensionTable.title": "Cotes du dessin",
   "help.dimensionTable.effect": "Ouvrez Projet → Éditer les cotes du dessin pour renommer les identifiants ou modifier les valeurs et calculs. Le tableau peut être exporté et réimporté en CSV. Dans l’éditeur de cote, cliquez sur une cote pour insérer son identifiant. Sur le dessin, une cote calculée porte le préfixe « fx : ». Son identifiant ne s’affiche que si elle fait référence à une autre cote. Pendant la saisie, les cotes référencées sont mises en évidence en vert.",
   "help.workshopBuilder.title": "Fabrique d’ateliers",

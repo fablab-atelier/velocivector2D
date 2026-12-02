@@ -1,5 +1,7 @@
 'use strict';
 const helpEN=Object.freeze({
+  "help.print.title": "Printing",
+  "help.print.effect": "Drag the drawing to position it on the page. Content outside the page will be clipped. In the browser’s print settings, select the same paper, 100% scale and no margins, and turn off headers and footers.",
   "help.dimensionTable.title": "Drawing dimensions",
   "help.dimensionTable.effect": "Project → Edit drawing dimensions. Click a dimension in the drawing to insert its identifier into the formula. Export CSV / Import CSV. On the drawing, calculated dimensions carry the prefix “fx :”. Their identifiers appear only when they reference another dimension. Referenced dimensions are highlighted in green during editing.",
   "help.workshopBuilder.title": "Workshop Builder",

@@ -360,3 +360,27 @@
 #recentProjectList button span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #recentProjectList p{margin:4px 8px}
 #pluginsMenu hr{margin:4px 6px}
+
+#printDialog{width:min(940px,94vw);max-height:94vh;overflow:auto}
+#printDialog h2{margin-block:0 12px}
+.print-layout{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2.25fr);gap:16px}
+.print-controls{display:grid;align-content:start;gap:7px}
+.print-controls label{display:flex;align-items:center;gap:8px}
+.print-controls label[hidden]{display:none}
+.print-controls select,.print-controls input[data-numeric-expression]{margin-inline-start:auto;max-width:55%}
+.print-preview{min-width:0;text-align:center}
+.print-preview p{margin-block:4px;min-height:1.2em}
+#printPreview{display:grid;place-items:center;min-height:120px;touch-action:none}
+#printPreview svg{display:block;height:auto;background:white;box-shadow:0 1px 6px #0006;overflow:hidden;cursor:grab}
+#printPreview:active svg{cursor:grabbing}
+#printPreview .print-margin-guide{stroke:#8b8b8b;stroke-width:.3;stroke-dasharray:2 2;pointer-events:none}
+#printPreview .print-margin-guide[hidden]{display:none}
+#printOutput{display:none}
+@media(max-width:650px){.print-layout{grid-template-columns:1fr}}
+@media print{
+  html:has(body.printing-drawing),body.printing-drawing{margin:0!important;padding:0!important;width:auto!important;height:auto!important;overflow:visible!important;background:white!important}
+  body.printing-drawing{display:block!important}
+  body.printing-drawing>*:not(#printOutput){display:none!important}
+  body.printing-drawing #printOutput{display:block;line-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #printOutput svg{display:block;max-width:none;max-height:none;overflow:hidden}
+}

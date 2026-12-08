@@ -1,0 +1,2419 @@
+# Annexe — Points d’entrée et états
+
+Index statique des déclarations nommées, gestionnaires directs et clés littérales. Les callbacks internes et les bindings construits par le code doivent être lus depuis leur parent.
+
+## Lancer.ps1
+
+- [`Lancer.ps1:16`](../../Lancer.ps1#L16) — `public static class VelocivectorWindows`
+- [`Lancer.ps1:20`](../../Lancer.ps1#L20) — `[DllImport("user32.dll")]`
+- [`Lancer.ps1:21`](../../Lancer.ps1#L21) — `private static extern bool EnumWindows(EnumWindowCallback callback, IntPtr unused);`
+- [`Lancer.ps1:22`](../../Lancer.ps1#L22) — `[DllImport("user32.dll")]`
+- [`Lancer.ps1:23`](../../Lancer.ps1#L23) — `private static extern bool IsWindowVisible(IntPtr window);`
+- [`Lancer.ps1:24`](../../Lancer.ps1#L24) — `[DllImport("user32.dll", CharSet = CharSet.Unicode)]`
+- [`Lancer.ps1:25`](../../Lancer.ps1#L25) — `private static extern int GetWindowText(IntPtr window, StringBuilder title, int size);`
+- [`Lancer.ps1:26`](../../Lancer.ps1#L26) — `[DllImport("user32.dll")]`
+- [`Lancer.ps1:27`](../../Lancer.ps1#L27) — `public static extern IntPtr GetForegroundWindow();`
+- [`Lancer.ps1:28`](../../Lancer.ps1#L28) — `[DllImport("user32.dll")]`
+- [`Lancer.ps1:29`](../../Lancer.ps1#L29) — `public static extern bool IsZoomed(IntPtr window);`
+- [`Lancer.ps1:30`](../../Lancer.ps1#L30) — `[DllImport("user32.dll")]`
+- [`Lancer.ps1:31`](../../Lancer.ps1#L31) — `private static extern bool ShowWindowAsync(IntPtr window, int command);`
+- [`Lancer.ps1:33`](../../Lancer.ps1#L33) — `[StructLayout(LayoutKind.Sequential)]`
+- [`Lancer.ps1:40`](../../Lancer.ps1#L40) — `[StructLayout(LayoutKind.Sequential)]`
+- [`Lancer.ps1:49`](../../Lancer.ps1#L49) — `[ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99")]`
+- [`Lancer.ps1:50`](../../Lancer.ps1#L50) — `[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]`
+- [`Lancer.ps1:56`](../../Lancer.ps1#L56) — `[PreserveSig]`
+- [`Lancer.ps1:60`](../../Lancer.ps1#L60) — `[DllImport("shell32.dll")]`
+- [`Lancer.ps1:61`](../../Lancer.ps1#L61) — `private static extern int SHGetPropertyStoreForWindow(`
+- [`Lancer.ps1:64`](../../Lancer.ps1#L64) — `private static bool SetAppProperty(IPropertyStore store, uint id, string text)`
+- [`Lancer.ps1:72`](../../Lancer.ps1#L72) — `public static bool SetTaskbarIcon(IntPtr window, string icon, string command)`
+- [`Lancer.ps1:88`](../../Lancer.ps1#L88) — `public static IntPtr[] Find()`
+- [`Lancer.ps1:105`](../../Lancer.ps1#L105) — `public static void Maximize(IntPtr window)`
+- [`Lancer.ps1:157`](../../Lancer.ps1#L157) — `[VelocivectorWindows]::Maximize($window)`
+
+## app.js
+
+- [`app.js:24`](../../app.js#L24) — `const nudgeBindings=Object.fromEntries(nudgeSteps.flatMap(([distance,modifier])=>`
+- [`app.js:55`](../../app.js#L55) — `const defaultShortcuts=Object.fromEntries(Object.values(shortcutCatalog).flatMap(group=>`
+- [`app.js:57`](../../app.js#L57) — `let shortcuts={...defaultShortcuts}, gestureKeys=Object.fromEntries(Object.entries(gestureDefaults).map(([id,[,key]])=>[id,key]));`
+- [`app.js:61`](../../app.js#L61) — `const saved=JSON.parse(localStorage.getItem('velocivector-shortcuts')??'null');`
+- [`app.js:87`](../../app.js#L87) — `function keyboardChord(e) {`
+- [`app.js:93`](../../app.js#L93) — `function pointerModifiers(e) {`
+- [`app.js:97`](../../app.js#L97) — `function drawingModifiers(e) {`
+- [`app.js:102`](../../app.js#L102) — `function shortcutText(value) {`
+- [`app.js:107`](../../app.js#L107) — `function nudgeLabel(distance) {`
+- [`app.js:110`](../../app.js#L110) — `function shortcutCaption(id,label) {`
+- [`app.js:114`](../../app.js#L114) — `function saveShortcuts() {`
+- [`app.js:115`](../../app.js#L115) — `try {localStorage.setItem('velocivector-shortcuts',JSON.stringify({keys:shortcuts,gestures:gestureKeys,nudgeStepLayout:2}));} catch {}`
+- [`app.js:121`](../../app.js#L121) — `function updateShortcutTitles() {`
+- [`app.js:155`](../../app.js#L155) — `for(const menu of menus) menu.addEventListener('toggle',()=>{`
+- [`app.js:158`](../../app.js#L158) — `document.addEventListener('click',e=>{`
+- [`app.js:165`](../../app.js#L165) — `function menuAction(button,action) {`
+- [`app.js:166`](../../app.js#L166) — `button.onclick=()=>{`
+- [`app.js:181`](../../app.js#L181) — `const polylineTool=()=>tool==='poly'||tool==='tangentPoly';`
+- [`app.js:182`](../../app.js#L182) — `const tangentMode=(previous=segments.at(-1))=>tool==='tangentPoly'&&tangentHeld&&Boolean(previous);`
+- [`app.js:184`](../../app.js#L184) — `function angularGuide(from,to) {`
+- [`app.js:197`](../../app.js#L197) — `function drawingGuide(vertices,p) {`
+- [`app.js:202`](../../app.js#L202) — `function tangentLineGuide(vertices,p,previous,snap) {`
+- [`app.js:210`](../../app.js#L210) — `function draftLineGuide(vertices,p,previous,snap,align) {`
+- [`app.js:221`](../../app.js#L221) — `const end=part.p.findIndex(q=>G.dist(q,from)<=G.eps);`
+- [`app.js:230`](../../app.js#L230) — `function axisConstraints(refs,existing=[]) {`
+- [`app.js:231`](../../app.js#L231) — `const added=refs.map(({id,index,type})=>({type,refs:[{id,kind:'edge',index}]}));`
+- [`app.js:235`](../../app.js#L235) — `function displayAngularGuide(guide,ink) {`
+- [`app.js:243`](../../app.js#L243) — `const toolPopups=()=>Object.values(toolPopupIds).map($);`
+- [`app.js:244`](../../app.js#L244) — `function toolMethod(id) {`
+- [`app.js:249`](../../app.js#L249) — `function toolForMethod(id,method=toolMethod(id)) {`
+- [`app.js:252`](../../app.js#L252) — `function hideToolPopup(menu) {`
+- [`app.js:254`](../../app.js#L254) — `const button=[...$('tools').children].find(b=>b.dataset.tool===menu.dataset.toolPopup);`
+- [`app.js:257`](../../app.js#L257) — `function closeToolPopups() {`
+- [`app.js:258`](../../app.js#L258) — `const visibleMenus=toolPopups().filter(menu=>!menu.hidden);`
+- [`app.js:271`](../../app.js#L271) — `const saved=JSON.parse(localStorage.getItem('velocivector-construction')??'null');`
+- [`app.js:275`](../../app.js#L275) — `function saveConstructionPreferences() {`
+- [`app.js:276`](../../app.js#L276) — `try {localStorage.setItem('velocivector-construction',JSON.stringify({style:constructionStyle,opacity:constructionOpacity}));} catch {}`
+- [`app.js:278`](../../app.js#L278) — `const drawingUsesConstruction=()=>!['select','dimension','origin','point','text'].includes(tool);`
+- [`app.js:279`](../../app.js#L279) — `const draftStyle=()=>drawConstruction?constructionStyle:null;`
+- [`app.js:280`](../../app.js#L280) — `const styledDraft=e=>G.withConstruction(e,draftStyle());`
+- [`app.js:281`](../../app.js#L281) — `function styledDraftParts(e,styles) {`
+- [`app.js:284`](../../app.js#L284) — `const constructionParts=Object.fromEntries(styles.flatMap((style,i)=>style?[[i,style]]:[]));`
+- [`app.js:292`](../../app.js#L292) — `const saved=localStorage.getItem('velocivector-dimension-opacity');`
+- [`app.js:298`](../../app.js#L298) — `const saved=localStorage.getItem('velocivector-spline-tension');`
+- [`app.js:310`](../../app.js#L310) — `try {snapPreferences=SnapIndicators.normalize(JSON.parse(localStorage.getItem('velocivector-snap-indicators')??'null'));} catch {}`
+- [`app.js:312`](../../app.js#L312) — `try {cursorPreferences=CursorProfiles.normalize(JSON.parse(localStorage.getItem('velocivector-cursors')??'null'));} catch {}`
+- [`app.js:318`](../../app.js#L318) — `const saved=localStorage.getItem('velocivector-close-tolerance');`
+- [`app.js:324`](../../app.js#L324) — `const value=localStorage.getItem('velocivector-auto-close-tolerance');`
+- [`app.js:342`](../../app.js#L342) — `function constraintIcon(type) {`
+- [`app.js:355`](../../app.js#L355) — `function setConstraintButton(button,type,label=Formal.names[type]) {`
+- [`app.js:364`](../../app.js#L364) — `function drawConstraintBadge(type,x,y,ink,selected=false,tint=null) {`
+- [`app.js:382`](../../app.js#L382) — `const angleLabel=angle=>num(angle)+'°';`
+- [`app.js:388`](../../app.js#L388) — `try {if(localStorage.getItem('velocivector-theme')==='light') theme='light';} catch {}`
+- [`app.js:389`](../../app.js#L389) — `function applyTheme() {`
+- [`app.js:395`](../../app.js#L395) — `function constructionShown(layer) {`
+- [`app.js:396`](../../app.js#L396) — `const item=doc.layers.find(l=>l.name===layer);`
+- [`app.js:399`](../../app.js#L399) — `const visible = e => e&&doc.layers.find(l=>l.name===e.layer)?.visible&&`
+- [`app.js:401`](../../app.js#L401) — `function visibleStrokeParts(e) {`
+- [`app.js:407`](../../app.js#L407) — `const visibleSnapFeatures=e=>visibleStrokeParts(e).flatMap(G.snapFeatures);`
+- [`app.js:408`](../../app.js#L408) — `function visibleReference(entities,ref) {`
+- [`app.js:421`](../../app.js#L421) — `function visiblePoint(e,p) {`
+- [`app.js:427`](../../app.js#L427) — `function editableOrigin() {`
+- [`app.js:432`](../../app.js#L432) — `function updateOriginEditor() {`
+- [`app.js:440`](../../app.js#L440) — `function workOriginAt([x,y]) {`
+- [`app.js:447`](../../app.js#L447) — `function originPosition(prefix) {`
+- [`app.js:451`](../../app.js#L451) — `function openOriginDialog(layer,p) {`
+- [`app.js:453`](../../app.js#L453) — `const id=doc.layers.flatMap(l=>l.origins??[]).reduce((max,o)=>Math.max(max,Number(o.name.slice(3))),0)+1;`
+- [`app.js:462`](../../app.js#L462) — `function moveWorkOrigin(origin,target) {`
+- [`app.js:466`](../../app.js#L466) — `const constraints=(doc.constraints??[]).map(c=>{`
+- [`app.js:476`](../../app.js#L476) — `const ids=new Set(connected.flatMap(c=>c.refs.filter(ref=>ref.kind!=='origin').map(ref=>ref.id)));`
+- [`app.js:480`](../../app.js#L480) — `const translated=before.map(e=>ids.has(e.id)?G.transform(e,p=>G.add(p,delta)):e);`
+- [`app.js:487`](../../app.js#L487) — `const layers=doc.layers.map(layer=>layer.name===activeLayer?{...layer,origins:layer.origins.map(o=>`
+- [`app.js:494`](../../app.js#L494) — `function layerOrigins(name,source=doc) {`
+- [`app.js:497`](../../app.js#L497) — `function workingOrigin() {`
+- [`app.js:498`](../../app.js#L498) — `const name=doc.layers.find(l=>l.name===activeLayer)?.activeOrigin??'POA';`
+- [`app.js:501`](../../app.js#L501) — `const fromWork=p=>G.add(p,workingOrigin().target);`
+- [`app.js:502`](../../app.js#L502) — `const toWork=p=>G.sub(p,workingOrigin().target);`
+- [`app.js:503`](../../app.js#L503) — `function setPivotFields(p) {`
+- [`app.js:507`](../../app.js#L507) — `function gridPoint(p,step) {`
+- [`app.js:510`](../../app.js#L510) — `function referencePointVisible(e,index,p) {`
+- [`app.js:512`](../../app.js#L512) — `const center=Formal.theoreticalReferences(e).find(entry=>entry.index===index);`
+- [`app.js:515`](../../app.js#L515) — `const selected = () => doc.entities.filter(e=>selection.has(e.id)&&`
+- [`app.js:517`](../../app.js#L517) — `const num = x => Number(x.toFixed(5)).toLocaleString(I18n.locale,{maximumFractionDigits:5});`
+- [`app.js:518`](../../app.js#L518) — `const message = text => { $('status').textContent=text; };`
+- [`app.js:519`](../../app.js#L519) — `const viewFaoPoint=p=>faoMode?globalThis.VelociFao?.reference(p)??p:p;`
+- [`app.js:520`](../../app.js#L520) — `const screen = point => {`
+- [`app.js:524`](../../app.js#L524) — `const world = p => viewFaoPoint([camera.x+(p[0]-viewport[0]/2)/camera.scale,camera.y-(p[1]-viewport[1]/2)/camera.scale]);`
+- [`app.js:525`](../../app.js#L525) — `const mouse = e => {const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};`
+- [`app.js:526`](../../app.js#L526) — `const identity = e => ({...e,id:nextId++});`
+- [`app.js:527`](../../app.js#L527) — `const newVectorGroup=()=>[...crypto.getRandomValues(new Uint32Array(4))].map(n=>n.toString(16).padStart(8,'0')).join('');`
+- [`app.js:528`](../../app.js#L528) — `const vectorGroupKey=e=>e?.vectorGroup?JSON.stringify([e.layer,e.vectorGroup]):null;`
+- [`app.js:529`](../../app.js#L529) — `function copiedVectorGroup(entity,groups) {`
+- [`app.js:535`](../../app.js#L535) — `function groupedIds(ids) {`
+- [`app.js:541`](../../app.js#L541) — `function groupVectors(group) {`
+- [`app.js:545`](../../app.js#L545) — `const keys=new Map([...layers].filter(([,count])=>count>1).map(([layer])=>[layer,newVectorGroup()]));`
+- [`app.js:546`](../../app.js#L546) — `const changes=doc.entities.some(e=>ids.has(e.id)&&(group?keys.has(e.layer):e.vectorGroup));`
+- [`app.js:557`](../../app.js#L557) — `function requestDraw() {`
+- [`app.js:560`](../../app.js#L560) — `function update() {`
+- [`app.js:575`](../../app.js#L575) — `const command=constraintButtons.find(button=>button.dataset.angle===constraintMode);`
+- [`app.js:612`](../../app.js#L612) — `function commit(change,join=true,protectContour=false,validated=false,keepGroup=false,coincidence=join,movement=false,recordUndo=true,blockedFeedback=false) {`
+- [`app.js:617`](../../app.js#L617) — `const previous=new Map(before.entities.map(e=>[e.id,e]));`
+- [`app.js:618`](../../app.js#L618) — `const changed=next.entities.filter(e=>previous.get(e.id)!==e).map(e=>e.id);`
+- [`app.js:619`](../../app.js#L619) — `const remaining=new Set(next.entities.map(e=>e.id));`
+- [`app.js:620`](../../app.js#L620) — `let constraints=(next.constraints??[]).filter(c=>c.refs.every(r=>r.kind==='origin'||remaining.has(r.id)));`
+- [`app.js:623`](../../app.js#L623) — `const protectedSlots=protectContour?new Set(connected.flatMap(c=>c.refs.map(r=>r.id))`
+- [`app.js:625`](../../app.js#L625) — `const preserves=items=>items&&(!protectContour||Formal.preservesContourOrientation(before.entities,items,connected)&&`
+- [`app.js:627`](../../app.js#L627) — `const showBlock=()=>{if(blockedFeedback) signalBlockedMovement(next.entities,changed);};`
+- [`app.js:634`](../../app.js#L634) — `const original=previous.get(id), result=solved.find(e=>e.id===id);`
+- [`app.js:659`](../../app.js#L659) — `const layers=new Map(next.layers.map(layer=>[layer.name,layer]));`
+- [`app.js:681`](../../app.js#L681) — `function history(back) {`
+- [`app.js:701`](../../app.js#L701) — `function add(entities,axes=[],relations=[],centerSnap=null) {`
+- [`app.js:703`](../../app.js#L703) — `const layer=doc.layers.find(l=>l.name===activeLayer);`
+- [`app.js:706`](../../app.js#L706) — `const additions=entities.map(e=>identity({...e,layer:activeLayer}));`
+- [`app.js:708`](../../app.js#L708) — `const defaults=additions.flatMap(e=>Formal.shapeConstraints(e,shapeTool));`
+- [`app.js:713`](../../app.js#L713) — `const items=[...doc.entities,...additions], map=new Map(items.map(item=>[item.id,item]));`
+- [`app.js:721`](../../app.js#L721) — `const refs=[before,after].map(index=>typeof index==='number'?{id:entity.id,kind:'edge',index}:index);`
+- [`app.js:737`](../../app.js#L737) — `function choose(id) {`
+- [`app.js:798`](../../app.js#L798) — `function toolHint(id) {`
+- [`app.js:810`](../../app.js#L810) — `try {toolShortcutsCollapsed=localStorage.getItem('velocivector-tool-shortcuts-collapsed')==='true';} catch {}`
+- [`app.js:811`](../../app.js#L811) — `$('toggleToolShortcuts').onclick=()=>{`
+- [`app.js:813`](../../app.js#L813) — `try {localStorage.setItem('velocivector-tool-shortcuts-collapsed',String(toolShortcutsCollapsed));} catch {}`
+- [`app.js:816`](../../app.js#L816) — `function updateToolShortcutHint() {`
+- [`app.js:818`](../../app.js#L818) — `const bind=(id,label)=>{if(shortcuts[id]) rows.push([shortcutText(shortcuts[id]),label]);};`
+- [`app.js:819`](../../app.js#L819) — `const gesture=(id,label)=>rows.push([I18n.t(modifierLabels[gestureKeys[id]])+I18n.t(' + glisser'),label]);`
+- [`app.js:820`](../../app.js#L820) — `const metric=label=>{`
+- [`app.js:823`](../../app.js#L823) — `const transformModesHint=()=>{`
+- [`app.js:870`](../../app.js#L870) — `const bindings=Object.keys(nudgeDirections).map(key=>shortcuts['nudge:'+distance+':'+key]);`
+- [`app.js:871`](../../app.js#L871) — `const unchanged=Object.keys(nudgeDirections).every((key,i)=>bindings[i]===modifier+key);`
+- [`app.js:892`](../../app.js#L892) — `function exitTool() {`
+- [`app.js:899`](../../app.js#L899) — `function constructionTargets() {`
+- [`app.js:904`](../../app.js#L904) — `function updateConstructionOptions() {`
+- [`app.js:907`](../../app.js#L907) — `const active=drawing?drawConstruction:targets.length>0&&targets.every(({entity,index})=>`
+- [`app.js:915`](../../app.js#L915) — `const styles=new Set(targets.flatMap(({entity,index})=>{`
+- [`app.js:924`](../../app.js#L924) — `function toggleConstruction() {`
+- [`app.js:933`](../../app.js#L933) — `const style=targets.every(({entity,index})=>`
+- [`app.js:940`](../../app.js#L940) — `function restyleConstruction(style) {`
+- [`app.js:947`](../../app.js#L947) — `const restyle=i=>{`
+- [`app.js:958`](../../app.js#L958) — `function segmentAt(entity,position) {`
+- [`app.js:971`](../../app.js#L971) — `function selectSegment(entity,position,mod={}) {`
+- [`app.js:1009`](../../app.js#L1009) — `const nextLayerColor=()=>layerSequence[(doc.layers.length-1)%layerSequence.length];`
+- [`app.js:1012`](../../app.js#L1012) — `function vectorImportLayers(sourceLayers,optimizedDxf) {`
+- [`app.js:1013`](../../app.js#L1013) — `const existing=new Set(doc.layers.map(layer=>layer.name));`
+- [`app.js:1014`](../../app.js#L1014) — `const added=sourceLayers.filter(layer=>!existing.has(layer.name));`
+- [`app.js:1017`](../../app.js#L1017) — `function drawingLayerInk(color) {`
+- [`app.js:1022`](../../app.js#L1022) — `function openLayerPalette(layer,button) {`
+- [`app.js:1032`](../../app.js#L1032) — `swatch.onclick=()=>{menu.hidden=true;editLayer(layer.name,{color});};`
+- [`app.js:1037`](../../app.js#L1037) — `custom.onchange=()=>{menu.hidden=true;editLayer(layer.name,{color:custom.value});};`
+- [`app.js:1047`](../../app.js#L1047) — `const activeRasterLayer=()=>doc.layers.find(layer=>layer.name===activeLayer&&layer.raster);`
+- [`app.js:1048`](../../app.js#L1048) — `function setRasterMode(mode=null) {`
+- [`app.js:1059`](../../app.js#L1059) — `function rasterHint() {`
+- [`app.js:1064`](../../app.js#L1064) — `for(const [mode,id] of Object.entries(rasterButtons)) $(id).onclick=()=>{`
+- [`app.js:1072`](../../app.js#L1072) — `function rasterPointerDown(event) {`
+- [`app.js:1104`](../../app.js#L1104) — `function updateRasterRotation(event,position) {`
+- [`app.js:1116`](../../app.js#L1116) — `function applyRasterTransform(layer,image) {`
+- [`app.js:1122`](../../app.js#L1122) — `$('calibrateRasterForm').onsubmit=event=>{`
+- [`app.js:1136`](../../app.js#L1136) — `$('cancelCalibrateRaster').onclick=()=>$('calibrateRasterDialog').close();`
+- [`app.js:1137`](../../app.js#L1137) — `$('calibrateRasterDialog').addEventListener('close',()=>{`
+- [`app.js:1140`](../../app.js#L1140) — `function drawRasterGuide(ink) {`
+- [`app.js:1160`](../../app.js#L1160) — `function updateRasterOptions(layer) {`
+- [`app.js:1174`](../../app.js#L1174) — `function updateRasterOpacityLabels() {`
+- [`app.js:1178`](../../app.js#L1178) — `function rasterPlacement(image) {`
+- [`app.js:1185`](../../app.js#L1185) — `function drawRasterLayers() {`
+- [`app.js:1186`](../../app.js#L1186) — `const current=new Set(doc.layers.flatMap(layer=>layer.raster?[Formats.rasterSource(layer.raster)]:[]));`
+- [`app.js:1203`](../../app.js#L1203) — `bitmap.onload=requestDraw;`
+- [`app.js:1204`](../../app.js#L1204) — `bitmap.onerror=()=>message(I18n.t('Le projet contient une image illisible.'));`
+- [`app.js:1218`](../../app.js#L1218) — `for(const id of ['rasterAngle','rasterScale']) $(id).addEventListener('blur',event=>{`
+- [`app.js:1221`](../../app.js#L1221) — `$('rasterOptions').oninput=()=>{`
+- [`app.js:1225`](../../app.js#L1225) — `$('rasterOptions').addEventListener('keydown',event=>{`
+- [`app.js:1228`](../../app.js#L1228) — `$('rasterOptions').onsubmit=event=>{`
+- [`app.js:1230`](../../app.js#L1230) — `const layer=doc.layers.find(item=>item.name===activeLayer&&item.raster);`
+- [`app.js:1239`](../../app.js#L1239) — `$('resetRasterOptions').onclick=()=>{`
+- [`app.js:1240`](../../app.js#L1240) — `const layer=doc.layers.find(item=>item.name===activeLayer&&item.raster);`
+- [`app.js:1244`](../../app.js#L1244) — `function drawLayers() {`
+- [`app.js:1261`](../../app.js#L1261) — `const clearTarget=()=>{`
+- [`app.js:1265`](../../app.js#L1265) — `const locateTarget=y=>{`
+- [`app.js:1272`](../../app.js#L1272) — `list.ondragover=event=>{`
+- [`app.js:1279`](../../app.js#L1279) — `list.ondragleave=event=>{`
+- [`app.js:1282`](../../app.js#L1282) — `list.ondrop=event=>{`
+- [`app.js:1292`](../../app.js#L1292) — `const layers=d.layers.filter(layer=>layer.name!==name);`
+- [`app.js:1293`](../../app.js#L1293) — `const index=layers.findIndex(layer=>layer.name===destination)+(after?1:0);`
+- [`app.js:1305`](../../app.js#L1305) — `grip.onclick=()=>grip.focus();`
+- [`app.js:1306`](../../app.js#L1306) — `grip.ondragstart=event=>{`
+- [`app.js:1313`](../../app.js#L1313) — `grip.ondragend=()=>{`
+- [`app.js:1325`](../../app.js#L1325) — `name.onclick=()=>{`
+- [`app.js:1333`](../../app.js#L1333) — `name.ondblclick=()=>openRenameLayer(l.name);`
+- [`app.js:1337`](../../app.js#L1337) — `color.onclick=()=>openLayerPalette(l,color);`
+- [`app.js:1339`](../../app.js#L1339) — `eye.onclick=()=>editLayer(l.name,{visible:!l.visible});`
+- [`app.js:1346`](../../app.js#L1346) — `construction.onclick=()=>editLayer(l.name,{[faoMode?'faoConstructionVisible':'constructionVisible']:!shown});`
+- [`app.js:1353`](../../app.js#L1353) — `function openRenameLayer(name) {`
+- [`app.js:1361`](../../app.js#L1361) — `$('renameLayerName').oninput=event=>event.target.setCustomValidity('');`
+- [`app.js:1362`](../../app.js#L1362) — `$('cancelRenameLayer').onclick=()=>$('renameLayerDialog').close();`
+- [`app.js:1363`](../../app.js#L1363) — `$('renameLayerForm').onsubmit=event=>{`
+- [`app.js:1375`](../../app.js#L1375) — `const rename=item=>item.layer===previous?{...item,layer:name}:item;`
+- [`app.js:1387`](../../app.js#L1387) — `function askRemoveLayer(name) {`
+- [`app.js:1388`](../../app.js#L1388) — `const destinations=doc.layers.filter(layer=>layer.name!==name&&!layer.raster);`
+- [`app.js:1390`](../../app.js#L1390) — `const count=doc.entities.filter(entity=>entity.layer===name).length+(doc.texts??[]).filter(text=>text.layer===name).length;`
+- [`app.js:1399`](../../app.js#L1399) — `function removeLayer(name,destination) {`
+- [`app.js:1400`](../../app.js#L1400) — `const source=doc.layers.find(layer=>layer.name===name);`
+- [`app.js:1401`](../../app.js#L1401) — `const remaining=doc.layers.filter(layer=>layer.name!==name);`
+- [`app.js:1404`](../../app.js#L1404) — `const removed=new Set(before.filter(entity=>entity.layer===name).map(entity=>entity.id));`
+- [`app.js:1405`](../../app.js#L1405) — `const entities=destination?before.map(entity=>removed.has(entity.id)?{...entity,layer:destination}:entity):`
+- [`app.js:1407`](../../app.js#L1407) — `const layers=destination&&source.origins?.length?remaining.map(layer=>layer.name===destination?`
+- [`app.js:1410`](../../app.js#L1410) — `const constraints=(doc.constraints??[]).flatMap(constraint=>{`
+- [`app.js:1427`](../../app.js#L1427) — `const texts=(doc.texts??[]).flatMap(text=>text.layer===name?destination?[{...text,layer:destination}]:[]:[text]);`
+- [`app.js:1433`](../../app.js#L1433) — `$('removeLayerTraces').onclick=()=>{`
+- [`app.js:1438`](../../app.js#L1438) — `$('moveLayerTraces').onclick=()=>{`
+- [`app.js:1444`](../../app.js#L1444) — `$('cancelRemoveLayer').onclick=()=>$('removeLayerDialog').close();`
+- [`app.js:1445`](../../app.js#L1445) — `function editLayer(name,values) {`
+- [`app.js:1449`](../../app.js#L1449) — `function stroke(p,color,width=1,dashes=[]) {`
+- [`app.js:1455`](../../app.js#L1455) — `function drawEntity(e,color,width,showConstruction=true) {`
+- [`app.js:1469`](../../app.js#L1469) — `function paintEntity(e,color,width,dashes) {`
+- [`app.js:1503`](../../app.js#L1503) — `function drawGeometryHover(ink,preview) {`
+- [`app.js:1508`](../../app.js#L1508) — `const entity=doc.entities.find(e=>e.id===ref.id);`
+- [`app.js:1546`](../../app.js#L1546) — `function prepareCadFont(family) {`
+- [`app.js:1550`](../../app.js#L1550) — `const load=(async()=>{`
+- [`app.js:1562`](../../app.js#L1562) — `const cadFontFamily=name=>TextGeometry.font(name).replace(/^\d+px /,'');`
+- [`app.js:1563`](../../app.js#L1563) — `function syncCadFontChoice() {`
+- [`app.js:1570`](../../app.js#L1570) — `function showCadFonts(fonts) {`
+- [`app.js:1577`](../../app.js#L1577) — `button.onclick=()=>{`
+- [`app.js:1595`](../../app.js#L1595) — `function readSavedCadFonts() {`
+- [`app.js:1597`](../../app.js#L1597) — `const families=JSON.parse(localStorage.getItem(cadFontStorageKey)??'[]');`
+- [`app.js:1601`](../../app.js#L1601) — `function updateCadFontRefresh(hasLocalFonts) {`
+- [`app.js:1607`](../../app.js#L1607) — `function showCadFontCatalog(families) {`
+- [`app.js:1612`](../../app.js#L1612) — `$('cadTextFont').onchange=()=>{syncCadFontChoice();if(textDraft?.id) applyCadText();};`
+- [`app.js:1614`](../../app.js#L1614) — `$('listCadFonts').onclick=async()=>{`
+- [`app.js:1624`](../../app.js#L1624) — `try {localStorage.setItem(cadFontStorageKey,JSON.stringify(families));} catch {}`
+- [`app.js:1633`](../../app.js#L1633) — `function updateTextPanel() {`
+- [`app.js:1638`](../../app.js#L1638) — `const curve=linked&&doc.entities.find(entity=>entity.id===textDraft?.pathId);`
+- [`app.js:1645`](../../app.js#L1645) — `function cadTextValues() {`
+- [`app.js:1657`](../../app.js#L1657) — `function cadTextValid(text) {`
+- [`app.js:1662`](../../app.js#L1662) — `function loadCadText(text) {`
+- [`app.js:1674`](../../app.js#L1674) — `function applyCadText() {`
+- [`app.js:1686`](../../app.js#L1686) — `const items=doc.texts??[], id=text.id??items.reduce((max,item)=>Math.max(max,item.id),0)+1;`
+- [`app.js:1689`](../../app.js#L1689) — `const original=items.find(item=>item.id===id);`
+- [`app.js:1698`](../../app.js#L1698) — `function deleteCadText() {`
+- [`app.js:1706`](../../app.js#L1706) — `$('textOptions').onsubmit=event=>{event.preventDefault();applyCadText();};`
+- [`app.js:1707`](../../app.js#L1707) — `$('textOptions').addEventListener('keydown',event=>{`
+- [`app.js:1710`](../../app.js#L1710) — `$('textOptions').oninput=()=>{`
+- [`app.js:1715`](../../app.js#L1715) — `$('newCadText').onclick=()=>{`
+- [`app.js:1719`](../../app.js#L1719) — `$('pickCadTextPath').onclick=()=>{`
+- [`app.js:1722`](../../app.js#L1722) — `$('moveCadText').onclick=()=>{`
+- [`app.js:1726`](../../app.js#L1726) — `$('deleteCadText').onclick=deleteCadText;`
+- [`app.js:1727`](../../app.js#L1727) — `function refreshInlineCaret() {`
+- [`app.js:1738`](../../app.js#L1738) — `function startInlineText(position,caret) {`
+- [`app.js:1750`](../../app.js#L1750) — `function finishInlineText(save) {`
+- [`app.js:1760`](../../app.js#L1760) — `cadInlineEditor.oninput=()=>{`
+- [`app.js:1764`](../../app.js#L1764) — `cadInlineEditor.onblur=()=>finishInlineText(true);`
+- [`app.js:1765`](../../app.js#L1765) — `cadInlineEditor.onselect=refreshInlineCaret;`
+- [`app.js:1766`](../../app.js#L1766) — `cadInlineEditor.onkeyup=refreshInlineCaret;`
+- [`app.js:1767`](../../app.js#L1767) — `cadInlineEditor.onkeydown=event=>{`
+- [`app.js:1774`](../../app.js#L1774) — `function cadCaretAt(text,at) {`
+- [`app.js:1775`](../../app.js#L1775) — `const entities=new Map(doc.entities.map(entity=>[entity.id,entity])), p=world(at), carets=[];`
+- [`app.js:1777`](../../app.js#L1777) — `const character=glyphs.find(glyph=>cadGlyphContains(glyph,p,0));`
+- [`app.js:1787`](../../app.js#L1787) — `function positionCadCaret(at,anchor=null) {`
+- [`app.js:1794`](../../app.js#L1794) — `function paintCadCaret(carets,ink) {`
+- [`app.js:1797`](../../app.js#L1797) — `const caret=carets.find(item=>item.index===index)??carets.reduce((best,item)=>`
+- [`app.js:1804`](../../app.js#L1804) — `function startCadTextDrag(event,start,text) {`
+- [`app.js:1812`](../../app.js#L1812) — `function movedCadText(action,at) {`
+- [`app.js:1816`](../../app.js#L1816) — `const entity=doc.entities.find(item=>item.id===text.pathId);`
+- [`app.js:1825`](../../app.js#L1825) — `function finishCadTextDrag(action,at,distance) {`
+- [`app.js:1836`](../../app.js#L1836) — `function clickCadText(at) {`
+- [`app.js:1839`](../../app.js#L1839) — `const entity=hit(p).find(item=>item.type!=='point');`
+- [`app.js:1856`](../../app.js#L1856) — `function cadTextLayout(text,entities,carets) {`
+- [`app.js:1859`](../../app.js#L1859) — `function drawCadTexts(ink) {`
+- [`app.js:1861`](../../app.js#L1861) — `const entities=new Map(doc.entities.map(entity=>[entity.id,drag?.changes?.get(entity.id)??entity]));`
+- [`app.js:1864`](../../app.js#L1864) — `const show=(text,color,editing=false)=>{`
+- [`app.js:1884`](../../app.js#L1884) — `const layer=doc.layers.find(item=>item.name===text.layer);`
+- [`app.js:1896`](../../app.js#L1896) — `function cadGlyphContains(glyph,p,margin) {`
+- [`app.js:1902`](../../app.js#L1902) — `function textAt(at) {`
+- [`app.js:1903`](../../app.js#L1903) — `const p=world(at), entities=new Map(doc.entities.map(entity=>[entity.id,entity]));`
+- [`app.js:1908`](../../app.js#L1908) — `function draw() {`
+- [`app.js:1940`](../../app.js#L1940) — `const colors=new Map(doc.layers.filter(l=>l.visible).map(l=>[l.name,l.color]));`
+- [`app.js:1941`](../../app.js#L1941) — `const layerOpacity=faoMode?new Map(doc.layers.map(l=>[l.name,(l.opacity??100)/100])):null;`
+- [`app.js:1993`](../../app.js#L1993) — `const entities=new Map(doc.entities.map(e=>[e.id,drag?.changes?.get(e.id)??e]));`
+- [`app.js:2060`](../../app.js#L2060) — `const styles=G.strokeParts(current).map((_,i)=>i<draftConstruction.length?draftConstruction[i]:draftStyle());`
+- [`app.js:2110`](../../app.js#L2110) — `function previewPolylinePoint(vertices,p,color,previous=segments.at(-1)) {`
+- [`app.js:2123`](../../app.js#L2123) — `function midpointMarkers(entities) {`
+- [`app.js:2131`](../../app.js#L2131) — `function theoreticalMarkers() {`
+- [`app.js:2132`](../../app.js#L2132) — `const used=new Set(), entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:2156`](../../app.js#L2156) — `const shown=new Map([...entities].map(([id,e])=>[id,drag?.changes?.get(id)??e]));`
+- [`app.js:2168`](../../app.js#L2168) — `function drawTheoreticalPoints(ink) {`
+- [`app.js:2181`](../../app.js#L2181) — `function rightAngleBadge(entities,constraint) {`
+- [`app.js:2185`](../../app.js#L2185) — `const vertex=a.p.find(p=>b.p.some(q=>G.dist(p,q)<=1e-7))??G.intersection(...a.p,...b.p);`
+- [`app.js:2188`](../../app.js#L2188) — `const rays=[a,b].map(line=>{`
+- [`app.js:2189`](../../app.js#L2189) — `const end=line.p.slice().sort((p,q)=>G.dist(q,vertex)-G.dist(p,vertex))[0];`
+- [`app.js:2197`](../../app.js#L2197) — `function constraintTags(entities,extra=new Set()) {`
+- [`app.js:2202`](../../app.js#L2202) — `const ref=constraint.refs.find(r=>tool==='select'&&selection.has(r.id)&&visibleReference(entities,r))??`
+- [`app.js:2227`](../../app.js#L2227) — `function constraintTagAt([x,y]) {`
+- [`app.js:2229`](../../app.js#L2229) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:2233`](../../app.js#L2233) — `function drawAngleTag(label,x,y,ink) {`
+- [`app.js:2241`](../../app.js#L2241) — `function liveLength(value) {`
+- [`app.js:2244`](../../app.js#L2244) — `function metricStep(action) {`
+- [`app.js:2247`](../../app.js#L2247) — `function drawFrameDimensions([left,top],[right,bottom],[width,height],ink) {`
+- [`app.js:2251`](../../app.js#L2251) — `const clampX=(x,size)=>Math.max(2,Math.min(x,viewport[0]-size-2));`
+- [`app.js:2252`](../../app.js#L2252) — `const clampY=y=>Math.max(15,Math.min(y,viewport[1]-5));`
+- [`app.js:2262`](../../app.js#L2262) — `function syncTransformSize(frame) {`
+- [`app.js:2273`](../../app.js#L2273) — `function setTransformSize(field) {`
+- [`app.js:2282`](../../app.js#L2282) — `const restore=()=>{`
+- [`app.js:2310`](../../app.js#L2310) — `function drawLiveMeasurements(measured,ink) {`
+- [`app.js:2319`](../../app.js#L2319) — `const frame=active&&original?selectionFrame(items.map(e=>tf?transformSelection(e,tf)??e:changed.get(e.id)??e)):original;`
+- [`app.js:2358`](../../app.js#L2358) — `function drawKnotSquare([x,y],ink,size,color=ink.selection) {`
+- [`app.js:2365`](../../app.js#L2365) — `function selectionFrame(items) {`
+- [`app.js:2370`](../../app.js#L2370) — `function rotationCenter(items,frame=selectionFrame(items)) {`
+- [`app.js:2373`](../../app.js#L2373) — `const center=G.theoreticalPoints(items[0]).find(point=>point.part===undefined);`
+- [`app.js:2378`](../../app.js#L2378) — `function selectionAnchor(p,items,frame=selectionFrame(items)) {`
+- [`app.js:2387`](../../app.js#L2387) — `function drawSelectionFrame(ink) {`
+- [`app.js:2388`](../../app.js#L2388) — `const items=selected().map(e=>drag?.changes?.get(e.id)??e);`
+- [`app.js:2407`](../../app.js#L2407) — `function placingCircularCenter(count=points.length) {`
+- [`app.js:2410`](../../app.js#L2410) — `function snapped(p,allowSelect=false) {`
+- [`app.js:2416`](../../app.js#L2416) — `const include=(q,kind,entity,refs)=>{`
+- [`app.js:2426`](../../app.js#L2426) — `const features=visibleSnapFeatures(e).filter(({q})=>G.dist(q,p)<=margin);`
+- [`app.js:2429`](../../app.js#L2429) — `const exact=pointRefs.find(entry=>G.dist(entry.p,q)<=G.eps*4);`
+- [`app.js:2430`](../../app.js#L2430) — `const index=center&&kind==='quadrant'?parts.findIndex((part,i)=>`
+- [`app.js:2452`](../../app.js#L2452) — `const unique=candidates.filter(({q},i)=>!i || !candidates.slice(0,i).some(other=>G.dist(q,other.q)*camera.scale<.1));`
+- [`app.js:2461`](../../app.js#L2461) — `function snapIsEndpoint(entity,p) {`
+- [`app.js:2466`](../../app.js#L2466) — `function uniqueJoinTarget(entity,p,sourceId) {`
+- [`app.js:2469`](../../app.js#L2469) — `function draftSnapExtra(snap,staged=false) {`
+- [`app.js:2484`](../../app.js#L2484) — `const snapIndicatorColor=()=>cursorPreferences.colors[modification?.type??constraintMode??tool]??cursorPreferences.colors.select;`
+- [`app.js:2485`](../../app.js#L2485) — `function updatePrecisionIcons() {`
+- [`app.js:2492`](../../app.js#L2492) — `function updateSnapIndicator(previewPoints,pointDrag) {`
+- [`app.js:2502`](../../app.js#L2502) — `const kinds=[snap?.kind==='trace'?'point':snap?.kind,extra].filter(kind=>kind&&snapPreferences.enabled[kind]);`
+- [`app.js:2507`](../../app.js#L2507) — `const add=(points,weight)=>{`
+- [`app.js:2513`](../../app.js#L2513) — `const traced=(entity,weight)=>{`
+- [`app.js:2524`](../../app.js#L2524) — `const knots=previewPoints.filter((p,i)=>!i||G.dist(p,previewPoints[i-1])>G.eps);`
+- [`app.js:2540`](../../app.js#L2540) — `const key=kinds.join('/')+(kinds.some(kind=>kind==='coincidence'||kind==='dimension')?color:'')+(action??'');`
+- [`app.js:2551`](../../app.js#L2551) — `function showCoordinates(p) {`
+- [`app.js:2555`](../../app.js#L2555) — `function refreshPointer(p) {`
+- [`app.js:2564`](../../app.js#L2564) — `function hitsEntity(e,p) {`
+- [`app.js:2569`](../../app.js#L2569) — `function hitsStroke(e,p) {`
+- [`app.js:2585`](../../app.js#L2585) — `function hit(p) {`
+- [`app.js:2588`](../../app.js#L2588) — `function guess(p) {`
+- [`app.js:2597`](../../app.js#L2597) — `function roundedSize(value,step) {`
+- [`app.js:2600`](../../app.js#L2600) — `function roundDistance(from,to,step) {`
+- [`app.js:2604`](../../app.js#L2604) — `function roundDraftPoint(vertices,p,previous,snap) {`
+- [`app.js:2623`](../../app.js#L2623) — `const segmentStart = s => s.type==='line'?s.p[0]:G.polar(s.c,s.r,s.a);`
+- [`app.js:2624`](../../app.js#L2624) — `const segmentEnd = s => s.type==='line'?s.p[1]:G.polar(s.c,s.r,s.a+s.s);`
+- [`app.js:2625`](../../app.js#L2625) — `function finishPolyline(closed=false) {`
+- [`app.js:2628`](../../app.js#L2628) — `const e=singleLine?segments[0]:segments.some(s=>s.type==='arc')?{type:'path',segments,closed}:`
+- [`app.js:2635`](../../app.js#L2635) — `function finishBezier(closed=false) {`
+- [`app.js:2644`](../../app.js#L2644) — `function place(p,align=false,snap) {`
+- [`app.js:2653`](../../app.js#L2653) — `const layer=doc.layers.find(l=>l.name===activeLayer);`
+- [`app.js:2698`](../../app.js#L2698) — `function replaceSelected(fn,join=true,rebind=false,removedSegments,bindCut=null,selectedOutput=null) {`
+- [`app.js:2699`](../../app.js#L2699) — `const picked=new Set(selected().map(e=>e.id));`
+- [`app.js:2702`](../../app.js#L2702) — `let entities=doc.entities.flatMap(e=>{`
+- [`app.js:2704`](../../app.js#L2704) — `const parts=fn(e).map((part,i)=>{`
+- [`app.js:2716`](../../app.js#L2716) — `const after=new Map(entities.map(e=>[e.id,e]));`
+- [`app.js:2720`](../../app.js#L2720) — `const removed=c.refs.some(r=>r.kind==='edge'&&removedSegments?.get(r.id)?.has(r.index));`
+- [`app.js:2735`](../../app.js#L2735) — `const original=before.find(e=>e.id===id);`
+- [`app.js:2747`](../../app.js#L2747) — `function replaceSelectedRuns(operation,extract=false) {`
+- [`app.js:2755`](../../app.js#L2755) — `const modified=runs.flatMap(run=>operation(run)??[run]);`
+- [`app.js:2757`](../../app.js#L2757) — `const unchanged=modified.length===runs.length&&modified.every((run,i)=>run===runs[i]);`
+- [`app.js:2766`](../../app.js#L2766) — `function operate(type) {`
+- [`app.js:2809`](../../app.js#L2809) — `function openTransformation(mode,protectRelations) {`
+- [`app.js:2831`](../../app.js#L2831) — `function modificationItems() {`
+- [`app.js:2834`](../../app.js#L2834) — `function selectionRuns(items) {`
+- [`app.js:2837`](../../app.js#L2837) — `function selectionSignature(items) {`
+- [`app.js:2840`](../../app.js#L2840) — `function selectedTraceHit(entity,position) {`
+- [`app.js:2844`](../../app.js#L2844) — `function mirrorMode() {`
+- [`app.js:2847`](../../app.js#L2847) — `function updateModification() {`
+- [`app.js:2900`](../../app.js#L2900) — `const traces=items.filter(e=>e.type!=='point'), closed=traces.filter(Edit.isClosed).length;`
+- [`app.js:2922`](../../app.js#L2922) — `function modificationPivot() {`
+- [`app.js:2926`](../../app.js#L2926) — `function setMoveDestination(p) {`
+- [`app.js:2930`](../../app.js#L2930) — `function captureCoordinateFields() {`
+- [`app.js:2935`](../../app.js#L2935) — `function restoreCoordinateFields(fields) {`
+- [`app.js:2939`](../../app.js#L2939) — `function signedDegrees(value) {`
+- [`app.js:2944`](../../app.js#L2944) — `function modificationTransform() {`
+- [`app.js:2965`](../../app.js#L2965) — `function planarTransform(pivot,rotation,factor,sy,mirror=false) {`
+- [`app.js:2967`](../../app.js#L2967) — `const map=p=>{`
+- [`app.js:2974`](../../app.js#L2974) — `function displayedScaleTransform(tf) {`
+- [`app.js:2977`](../../app.js#L2977) — `function transformModification(e,tf) {`
+- [`app.js:2980`](../../app.js#L2980) — `function transformSelection(e,tf) {`
+- [`app.js:2984`](../../app.js#L2984) — `function modificationClick(p) {`
+- [`app.js:2994`](../../app.js#L2994) — `const hitEdge=hit(p).map(entity=>edgeAt(entity,p,true)).find(Boolean);`
+- [`app.js:3000`](../../app.js#L3000) — `function automaticGesture(p) {`
+- [`app.js:3008`](../../app.js#L3008) — `const rotationPivot=()=>modification?.pivot??rotationCenter(items,frame);`
+- [`app.js:3010`](../../app.js#L3010) — `const handle=scaleHandleAt({pivot,map:q=>q},[Math.max(left,Math.min(right,p[0])),Math.max(top,Math.min(bottom,p[1]))]);`
+- [`app.js:3013`](../../app.js#L3013) — `function scaleHandles(tf) {`
+- [`app.js:3018`](../../app.js#L3018) — `const point=min.map((n,i)=>n+(max[i]-n)*fraction[i]);`
+- [`app.js:3023`](../../app.js#L3023) — `function scaleCursor(handle,active) {`
+- [`app.js:3029`](../../app.js#L3029) — `function scaleHandleAt(tf,p) {`
+- [`app.js:3031`](../../app.js#L3031) — `const valid=h=>h.axes.some((active,i)=>active&&Math.abs(h.point[i]-tf.pivot[i])>G.eps);`
+- [`app.js:3032`](../../app.js#L3032) — `const corner=handles.find(h=>valid(h)&&G.dist(h.at,p)<=8);`
+- [`app.js:3041`](../../app.js#L3041) — `function canvasCursor(p) {`
+- [`app.js:3043`](../../app.js#L3043) — `const mode=(behavior,native,source=colorTool)=>({behavior,native,tool:source,direction:0});`
+- [`app.js:3087`](../../app.js#L3087) — `function precisionTool(next) {`
+- [`app.js:3090`](../../app.js#L3090) — `function cursorActionBadge(next) {`
+- [`app.js:3092`](../../app.js#L3092) — `const badge=(path,size)=>'data:image/svg+xml,'+encodeURIComponent(`
+- [`app.js:3106`](../../app.js#L3106) — `function updateCanvasCursor() {`
+- [`app.js:3126`](../../app.js#L3126) — `function pickRotationGroup(entity,mod) {`
+- [`app.js:3129`](../../app.js#L3129) — `const endpoints=visibleObjects.map(e=>({id:e.id,points:Edit.contour(e)?.points??Formal.vertices(e)}));`
+- [`app.js:3130`](../../app.js#L3130) — `const coincident=(doc.constraints??[]).filter(c=>c.type==='coincident'&&!Formal.isPointOnTrace(c));`
+- [`app.js:3135`](../../app.js#L3135) — `const points=endpoints.filter(e=>ids.has(e.id)).flatMap(e=>e.points);`
+- [`app.js:3141`](../../app.js#L3141) — `function rotationReference(p) {`
+- [`app.js:3146`](../../app.js#L3146) — `const edge=edgeAt(e,position,false,index=>(!indices||indices.has(index))&&Edit.edges(e)[index]?.type==='line');`
+- [`app.js:3151`](../../app.js#L3151) — `function changeRotation(action,p) {`
+- [`app.js:3182`](../../app.js#L3182) — `function changeScale(action,p) {`
+- [`app.js:3184`](../../app.js#L3184) — `const available=action.handle.axes.map((enabled,i)=>enabled&&Math.abs(action.handle.point[i]-action.pivot[i])>G.eps);`
+- [`app.js:3185`](../../app.js#L3185) — `const factors=action.factors.map((factor,i)=>available[i]?`
+- [`app.js:3202`](../../app.js#L3202) — `function snapTransform(action,p) {`
+- [`app.js:3210`](../../app.js#L3210) — `const cell=q=>q.map(n=>Math.floor(n/radius));`
+- [`app.js:3212`](../../app.js#L3212) — `const items=selected(), ids=new Set(items.map(e=>e.id)), buckets=new Map();`
+- [`app.js:3253`](../../app.js#L3253) — `function coincidenceTransform(action,tf,source,target) {`
+- [`app.js:3259`](../../app.js#L3259) — `const ratios=a.map((value,i)=>Math.abs(value)>G.eps?b[i]/value:null);`
+- [`app.js:3261`](../../app.js#L3261) — `const factors=modification.locked?Array(2).fill(ratios.find(r=>r!==null)):`
+- [`app.js:3266`](../../app.js#L3266) — `function directionArrows(entity,ink) {`
+- [`app.js:3269`](../../app.js#L3269) — `const halfLength=points.slice(1).reduce((sum,p,i)=>sum+G.dist(points[i],p)/2,0);`
+- [`app.js:3271`](../../app.js#L3271) — `const arrow=(p,angle)=>stroke([G.polar(p,8,angle+2.58),p,G.polar(p,8,angle-2.58)],ink.point,1.7);`
+- [`app.js:3294`](../../app.js#L3294) — `function previewDimsPart(preview,id,index) {`
+- [`app.js:3298`](../../app.js#L3298) — `function drawPreviewSource(entity,color,width,construction,dimmed) {`
+- [`app.js:3305`](../../app.js#L3305) — `function modificationPreview() {`
+- [`app.js:3307`](../../app.js#L3307) — `const mark=(entity,index)=>{`
+- [`app.js:3350`](../../app.js#L3350) — `function drawModification(ink,preview) {`
+- [`app.js:3393`](../../app.js#L3393) — `function transferRelation(c,ids,before,after,tf,{copy=false,scale=false,layer}={}) {`
+- [`app.js:3394`](../../app.js#L3394) — `const refs=c.refs.map(r=>r.kind==='origin'?r:{...r,id:ids.get(r.id)??r.id});`
+- [`app.js:3395`](../../app.js#L3395) — `const all=c.refs.every(r=>ids.has(r.id));`
+- [`app.js:3425`](../../app.js#L3425) — `function warnLost(count,action) {`
+- [`app.js:3428`](../../app.js#L3428) — `function confirmCoincidence(before,after,constraints,lost) {`
+- [`app.js:3438`](../../app.js#L3438) — `function nudgeSelection(items,nudge,event) {`
+- [`app.js:3441`](../../app.js#L3441) — `const transform=entity=>G.transform(entity,p=>G.add(p,delta));`
+- [`app.js:3446`](../../app.js#L3446) — `const changes=new Map(items.map(entity=>{`
+- [`app.js:3459`](../../app.js#L3459) — `function commitWithoutCoincidence(changes,axes=[]) {`
+- [`app.js:3464`](../../app.js#L3464) — `const ok=commit(d=>({...d,entities:d.entities.map(e=>changes.get(e.id)??e),`
+- [`app.js:3469`](../../app.js#L3469) — `function commitTransform(tf,type,withoutSnap,axes=[]) {`
+- [`app.js:3471`](../../app.js#L3471) — `const partialCopy=copy&&selectedItems.some(e=>segmentSelection.has(e.id));`
+- [`app.js:3474`](../../app.js#L3474) — `const ids=new Map(), before=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:3477`](../../app.js#L3477) — `const transformed=source.map(e=>{`
+- [`app.js:3484`](../../app.js#L3484) — `const after=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:3487`](../../app.js#L3487) — `const constraints=(doc.constraints??[]).map(c=>c.refs.every(r=>ids.has(r.id))?`
+- [`app.js:3498`](../../app.js#L3498) — `const affected=c.refs.some(r=>ids.has(r.id));`
+- [`app.js:3509`](../../app.js#L3509) — `const changes=new Map(source.map(e=>[e.id,transformSelection(e,raw)]));`
+- [`app.js:3523`](../../app.js#L3523) — `function closeSelected() {`
+- [`app.js:3529`](../../app.js#L3529) — `const ok=replaceSelectedRuns(e=>{`
+- [`app.js:3549`](../../app.js#L3549) — `function automaticClosurePlan(items) {`
+- [`app.js:3552`](../../app.js#L3552) — `const method=$('autoCloseMethod').value, key=method+':'+items.map(e=>e.id).join(',');`
+- [`app.js:3558`](../../app.js#L3558) — `function applyAutomaticClosure() {`
+- [`app.js:3573`](../../app.js#L3573) — `function finishTransformGesture(action) {`
+- [`app.js:3585`](../../app.js#L3585) — `function storeMovedPivot(pivot) {`
+- [`app.js:3589`](../../app.js#L3589) — `function updateTranslationPivot(changes,action) {`
+- [`app.js:3599`](../../app.js#L3599) — `function commitFreeTranslation(changes,action,p) {`
+- [`app.js:3605`](../../app.js#L3605) — `const entities=before.map(e=>changes.get(e.id)??e);`
+- [`app.js:3606`](../../app.js#L3606) — `const after=new Map(entities.map(e=>[e.id,e]));`
+- [`app.js:3608`](../../app.js#L3608) — `const constraints=(doc.constraints??[]).filter(c=>{`
+- [`app.js:3623`](../../app.js#L3623) — `function applyModification(exact,axes=[]) {`
+- [`app.js:3647`](../../app.js#L3647) — `function relationLabel(c) {`
+- [`app.js:3652`](../../app.js#L3652) — `function clipboardIncludes(relation,ids) {`
+- [`app.js:3656`](../../app.js#L3656) — `function updateClipboardOptions() {`
+- [`app.js:3657`](../../app.js#L3657) — `const ids=new Set(selected().map(e=>e.id));`
+- [`app.js:3658`](../../app.js#L3658) — `const relations=(doc.constraints??[]).filter(c=>c.refs.some(r=>ids.has(r.id)));`
+- [`app.js:3664`](../../app.js#L3664) — `check.onchange=()=>{`
+- [`app.js:3678`](../../app.js#L3678) — `function copyGeometry(cut=false) {`
+- [`app.js:3681`](../../app.js#L3681) — `const ids=new Set(entities.map(e=>e.id));`
+- [`app.js:3682`](../../app.js#L3682) — `const constraints=(doc.constraints??[]).filter(c=>clipboardIncludes(c,ids));`
+- [`app.js:3691`](../../app.js#L3691) — `function pasteGeometry() {`
+- [`app.js:3696`](../../app.js#L3696) — `const map=p=>G.add(p,delta), tf={map,factor:1};`
+- [`app.js:3697`](../../app.js#L3697) — `const ids=new Map(), groups=new Map(), before=new Map(clipboard.entities.map(e=>[e.id,e]));`
+- [`app.js:3698`](../../app.js#L3698) — `const added=clipboard.entities.map(e=>{`
+- [`app.js:3703`](../../app.js#L3703) — `const after=new Map(added.map(e=>[e.id,e]));`
+- [`app.js:3704`](../../app.js#L3704) — `const relations=DimensionTable.rebase(clipboard.constraints.map(c=>transferRelation(c,ids,before,after,tf,{copy:true,layer:activeLayer})).filter(Boolean),doc);`
+- [`app.js:3709`](../../app.js#L3709) — `function selectionSnapshot(items,relations) {`
+- [`app.js:3711`](../../app.js#L3711) — `const entities=items.flatMap(e=>{`
+- [`app.js:3714`](../../app.js#L3714) — `const runs=Edit.selectedRuns(e,indices).map(run=>identity(run));`
+- [`app.js:3718`](../../app.js#L3718) — `const before=new Map(items.map(entity=>[entity.id,entity]));`
+- [`app.js:3719`](../../app.js#L3719) — `const after=new Map(entities.map(entity=>[entity.id,entity]));`
+- [`app.js:3720`](../../app.js#L3720) — `const related=relations.filter(c=>c.refs.some(ref=>before.has(ref.id)));`
+- [`app.js:3721`](../../app.js#L3721) — `const constraints=related.flatMap(c=>{`
+- [`app.js:3728`](../../app.js#L3728) — `function getBounds(entities) {`
+- [`app.js:3735`](../../app.js#L3735) — `function fit() {`
+- [`app.js:3738`](../../app.js#L3738) — `const entities=new Map(doc.entities.map(entity=>[entity.id,entity]));`
+- [`app.js:3773`](../../app.js#L3773) — `function pick(ids,mod,parts=new Map(),refs=[]) {`
+- [`app.js:3784`](../../app.js#L3784) — `const touched=doc.entities.find(e=>e.id===id)?.vectorGroup?null:parts.get(id), previous=segmentSelection.get(id);`
+- [`app.js:3787`](../../app.js#L3787) — `const entity=doc.entities.find(e=>e.id===id);`
+- [`app.js:3788`](../../app.js#L3788) — `const remaining=new Set([...(previous??G.strokeParts(entity).keys())].filter(index=>!touched.has(index)));`
+- [`app.js:3808`](../../app.js#L3808) — `function curveKnotHandle(entity,index) {`
+- [`app.js:3811`](../../app.js#L3811) — `function curveKnots(entity) {`
+- [`app.js:3815`](../../app.js#L3815) — `function focusedKnot() {`
+- [`app.js:3817`](../../app.js#L3817) — `const entity=doc.entities.find(e=>e.id===knotFocus.id), {index}=knotFocus;`
+- [`app.js:3820`](../../app.js#L3820) — `function knotAt(position) {`
+- [`app.js:3832`](../../app.js#L3832) — `function handleLayout(entity,index) {`
+- [`app.js:3835`](../../app.js#L3835) — `const arms=angles.map((angle,i)=>handle.arms[i]&&G.polar(center,Math.max(11,Math.hypot(...handle.arms[i])*camera.scale),-angle));`
+- [`app.js:3838`](../../app.js#L3838) — `function updateHandleFields(setting) {`
+- [`app.js:3842`](../../app.js#L3842) — `function knotChanges(knot,setting) {`
+- [`app.js:3851`](../../app.js#L3851) — `function handleSetting(setting,arm,ratio,angle) {`
+- [`app.js:3859`](../../app.js#L3859) — `function curveRatioLimit(entity,setting) {`
+- [`app.js:3862`](../../app.js#L3862) — `function adjustHandle(action,position) {`
+- [`app.js:3873`](../../app.js#L3873) — `function moveKnot(action,position) {`
+- [`app.js:3884`](../../app.js#L3884) — `function focusedEdge() {`
+- [`app.js:3886`](../../app.js#L3886) — `const entity=doc.entities.find(e=>e.id===edgeFocus.id);`
+- [`app.js:3890`](../../app.js#L3890) — `function handleAt(p,straightOnly=false) {`
+- [`app.js:3907`](../../app.js#L3907) — `function edgeAt(e,p,straightOnly=false,accept=()=>true,limit=straightOnly?7/camera.scale:Infinity) {`
+- [`app.js:3919`](../../app.js#L3919) — `function applyChanges(changes,protectContour=false,keepGroup=false,axes=[],movement=false) {`
+- [`app.js:3928`](../../app.js#L3928) — `function editDrag(action,p) {`
+- [`app.js:3954`](../../app.js#L3954) — `const pivot=part.p.find(q=>G.dist(q,vertex)>G.eps);`
+- [`app.js:3974`](../../app.js#L3974) — `const vertex=action.vertices[0], pivot=edge.p.find(q=>G.dist(q,vertex)>G.eps);`
+- [`app.js:3985`](../../app.js#L3985) — `function movementAngleGuide(action,pivot,target) {`
+- [`app.js:4013`](../../app.js#L4013) — `function editedPoint(action,entities,original,delta) {`
+- [`app.js:4016`](../../app.js#L4016) — `function endpointSnap(action,sources,moving,delta) {`
+- [`app.js:4018`](../../app.js#L4018) — `const near=(a,b)=>G.dist(a,b)<=G.eps;`
+- [`app.js:4020`](../../app.js#L4020) — `const cell=p=>p.map(n=>Math.floor(n/radius));`
+- [`app.js:4060`](../../app.js#L4060) — `function moveDelta(action,end,entities) {`
+- [`app.js:4072`](../../app.js#L4072) — `const moving=new Set(entities.map(e=>e.id));`
+- [`app.js:4091`](../../app.js#L4091) — `function confirmDragSnap(action,p) {`
+- [`app.js:4096`](../../app.js#L4096) — `const originBound=target.kind==='origin'&&[...action.changes.values()].some(e=>`
+- [`app.js:4100`](../../app.js#L4100) — `const formalSource=action.items.some(e=>Formal.vertices(e).some(q=>G.dist(q,action.anchor.q)<=G.eps));`
+- [`app.js:4101`](../../app.js#L4101) — `const formalTarget=target.entity&&Formal.vertices(target.entity).some(q=>G.dist(q,target.q)<=G.eps);`
+- [`app.js:4107`](../../app.js#L4107) — `const position=ref=>{`
+- [`app.js:4121`](../../app.js#L4121) — `const canBind=layerOrigins(from?.layer).some(o=>o.name===candidate.target.origin.name);`
+- [`app.js:4137`](../../app.js#L4137) — `function contourDragMode(entity) {`
+- [`app.js:4142`](../../app.js#L4142) — `const tangencies=constraints.filter(c=>c.type==='tangent'&&c.contact&&c.refs.every(ref=>ref.id===entity.id));`
+- [`app.js:4144`](../../app.js#L4144) — `const dimensions=constraints.filter(c=>Formal.isDimension(c)&&Formal.isDriving(c)&&c.refs.some(r=>r.id===entity.id));`
+- [`app.js:4147`](../../app.js#L4147) — `const sides=new Set(dimensions.filter(c=>c.mode==='aligned'&&c.refs.length===1&&c.refs[0].kind==='edge').map(c=>c.refs[0].index));`
+- [`app.js:4150`](../../app.js#L4150) — `function rigidDrag(entity,start,id) {`
+- [`app.js:4152`](../../app.js#L4152) — `const positional=constraints.filter(c=>['coincident','symmetry','tangent'].includes(c.type)||`
+- [`app.js:4156`](../../app.js#L4156) — `const ids=new Set([...base,...related.flatMap(c=>c.refs.map(r=>r.id))]);`
+- [`app.js:4157`](../../app.js#L4157) — `const blocked=constraints.some(c=>c.type==='locked'&&ids.has(c.refs[0].id));`
+- [`app.js:4160`](../../app.js#L4160) — `function projectDraggedCoincidence(changes) {`
+- [`app.js:4161`](../../app.js#L4161) — `const relations=(doc.constraints??[]).filter(c=>Formal.isPointOnTrace(c)&&`
+- [`app.js:4169`](../../app.js#L4169) — `const entities=new Map(doc.entities.map(e=>[e.id,changes.get(e.id)??e]));`
+- [`app.js:4171`](../../app.js#L4171) — `const point=c.refs.find(r=>r.kind==='point'), edge=c.refs.find(r=>r.kind==='edge');`
+- [`app.js:4179`](../../app.js#L4179) — `function dragGeometry(action,p,preview=false) {`
+- [`app.js:4219`](../../app.js#L4219) — `const translate=part=>G.transform(part,q=>G.add(q,delta));`
+- [`app.js:4220`](../../app.js#L4220) — `const changes=new Map(items.map(e=>{`
+- [`app.js:4235`](../../app.js#L4235) — `function freeTranslation() {`
+- [`app.js:4238`](../../app.js#L4238) — `function updateDragPreview(action) {`
+- [`app.js:4271`](../../app.js#L4271) — `const involved=new Set(constraints.flatMap(c=>c.refs.map(r=>r.id)));`
+- [`app.js:4272`](../../app.js#L4272) — `const items=constraints.length?doc.entities.filter(e=>involved.has(e.id)):[];`
+- [`app.js:4283`](../../app.js#L4283) — `const requested=items.map(e=>desired.get(e.id)??e);`
+- [`app.js:4298`](../../app.js#L4298) — `function pickBox(start,end,mod) {`
+- [`app.js:4299`](../../app.js#L4299) — `const a=world(start),b=world(end),lo=a.map((v,i)=>Math.min(v,b[i])),hi=a.map((v,i)=>Math.max(v,b[i]));`
+- [`app.js:4300`](../../app.js#L4300) — `const inside=p=>p.every((v,i)=>v>=lo[i]&&v<=hi[i]);`
+- [`app.js:4315`](../../app.js#L4315) — `function filletTarget(position) {`
+- [`app.js:4326`](../../app.js#L4326) — `const vertex=candidates.find(a=>candidates.some(b=>a!==b&&a.entity.layer===b.entity.layer&&G.dist(a.q,b.q)<=G.eps*8));`
+- [`app.js:4328`](../../app.js#L4328) — `const sides=candidates.filter(side=>side.entity.layer===vertex.entity.layer&&G.dist(vertex.q,side.q)<=G.eps*8);`
+- [`app.js:4342`](../../app.js#L4342) — `const supports=sides.map(side=>side.index);`
+- [`app.js:4360`](../../app.js#L4360) — `function applyFillet(position) {`
+- [`app.js:4362`](../../app.js#L4362) — `const refs=target?.sides.map(({entity,index})=>({id:entity.id,kind:'edge',index}))??[];`
+- [`app.js:4371`](../../app.js#L4371) — `const styles=sides.map(side=>G.constructionAt(side.entity,side.index));`
+- [`app.js:4373`](../../app.js#L4373) — `function rebuild(entity,updated,insert=false) {`
+- [`app.js:4395`](../../app.js#L4395) — `const entities=before.map(entity=>replacements.get(entity.id)??entity);`
+- [`app.js:4402`](../../app.js#L4402) — `const after=new Map(entities.map(entity=>[entity.id,entity]));`
+- [`app.js:4403`](../../app.js#L4403) — `const changed=new Map([...replacements.keys()].map(id=>[id,id]));`
+- [`app.js:4404`](../../app.js#L4404) — `const mapRef=ref=>{`
+- [`app.js:4418`](../../app.js#L4418) — `const lost=[], constraints=(doc.constraints??[]).flatMap(c=>{`
+- [`app.js:4429`](../../app.js#L4429) — `const point=side=>Formal.vertices(after.get(lineRef.id)).findIndex(q=>G.dist(q,side)<=G.eps*8);`
+- [`app.js:4440`](../../app.js#L4440) — `function scissorsToleranceWorld() {`
+- [`app.js:4444`](../../app.js#L4444) — `function scissorsParts(entity) {`
+- [`app.js:4449`](../../app.js#L4449) — `function scissorsTarget(position) {`
+- [`app.js:4460`](../../app.js#L4460) — `function scissorsInterval(best,tolerance) {`
+- [`app.js:4463`](../../app.js#L4463) — `const result=Edit.trimAlong(parts,best.index,best.t,Boolean(best.entity.closed),index=>`
+- [`app.js:4471`](../../app.js#L4471) — `const bounds=[from,to].map(t=>{`
+- [`app.js:4477`](../../app.js#L4477) — `function scissorsStops(best,tolerance,along) {`
+- [`app.js:4514`](../../app.js#L4514) — `const ordered=stops.map(stop=>({...stop,t:cyclic&&stop.t>=1-1e-7?0:stop.t}))`
+- [`app.js:4527`](../../app.js#L4527) — `function bindScissorsCoincidences(target,before,entities,constraints,remap,updated) {`
+- [`app.js:4559`](../../app.js#L4559) — `const map=new Map(entities.map(e=>[e.id,e]));`
+- [`app.js:4562`](../../app.js#L4562) — `const fixed=new Set(entities.filter(e=>e.id!==endpoint.id).map(e=>e.id));`
+- [`app.js:4572`](../../app.js#L4572) — `function scissorsSweep(points) {`
+- [`app.js:4580`](../../app.js#L4580) — `const limits=[0,1].map(axis=>[Math.min(...bounds.map(p=>p[axis])),Math.max(...bounds.map(p=>p[axis]))]);`
+- [`app.js:4593`](../../app.js#L4593) — `const key=entity.id+'/'+(cut.cuts??[cut]).map(part=>[part.index,part.from,part.to].join(':')).join('/');`
+- [`app.js:4601`](../../app.js#L4601) — `function applyScissorsCuts(targets) {`
+- [`app.js:4605`](../../app.js#L4605) — `const portions=(target.cuts??[target]).filter(cut=>cut.to-cut.from>1e-8);`
+- [`app.js:4614`](../../app.js#L4614) — `const bind=$('scissorsCoincidence').checked?(before,entities,constraints,remap,updated)=>{`
+- [`app.js:4630`](../../app.js#L4630) — `canvas.addEventListener('pointerdown',e=>{`
+- [`app.js:4664`](../../app.js#L4664) — `const text=textAt(start)??(priorText&&(doc.texts??[]).find(item=>item.id===priorText.id));`
+- [`app.js:4721`](../../app.js#L4721) — `const previewObject=modification.type==='rotate'&&!modification.applied&&tf&&tf.rotation!==0&&modificationItems().find(e=>`
+- [`app.js:4760`](../../app.js#L4760) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:4783`](../../app.js#L4783) — `const arm=arms.findIndex(p=>p&&G.dist(p,start)<=7);`
+- [`app.js:4794`](../../app.js#L4794) — `const object=hits.find(e=>selectedTraceHit(e,position))??hits[snapIndex%hits.length];`
+- [`app.js:4838`](../../app.js#L4838) — `const orientations=(doc.constraints??[]).filter(c=>['horizontal','vertical','parallel'].includes(c.type)).flatMap(c=>c.refs);`
+- [`app.js:4854`](../../app.js#L4854) — `function isRadialRim(entity,p) {`
+- [`app.js:4859`](../../app.js#L4859) — `function radialCenterConstrained(entity) {`
+- [`app.js:4864`](../../app.js#L4864) — `function radialResizeDrag(entity,start,id) {`
+- [`app.js:4867`](../../app.js#L4867) — `function localSelectionDrag(group,object) {`
+- [`app.js:4871`](../../app.js#L4871) — `const index=Edit.ends(object).findIndex(q=>G.dist(q,position)<=Math.min(7/camera.scale,object.r/2));`
+- [`app.js:4888`](../../app.js#L4888) — `function switchSelectionDrag(event,p) {`
+- [`app.js:4908`](../../app.js#L4908) — `function isPointDrag(action,distance,timeStamp) {`
+- [`app.js:4912`](../../app.js#L4912) — `canvas.addEventListener('pointermove',e=>{`
+- [`app.js:4958`](../../app.js#L4958) — `canvas.addEventListener('pointerup',e=>{`
+- [`app.js:5076`](../../app.js#L5076) — `function restoreAutomaticMode() {`
+- [`app.js:5082`](../../app.js#L5082) — `function cancelDrag() {`
+- [`app.js:5098`](../../app.js#L5098) — `for(const type of ['lostpointercapture','pointercancel']) canvas.addEventListener(type,event=>{`
+- [`app.js:5102`](../../app.js#L5102) — `canvas.addEventListener('pointerleave',()=>{`
+- [`app.js:5107`](../../app.js#L5107) — `canvas.addEventListener('pointerenter',e=>{cursorPoint=mouse(e);requestDraw();});`
+- [`app.js:5108`](../../app.js#L5108) — `canvas.addEventListener('click',event=>{`
+- [`app.js:5122`](../../app.js#L5122) — `canvas.addEventListener('dblclick',e=>{`
+- [`app.js:5157`](../../app.js#L5157) — `canvas.addEventListener('wheel',e=>{`
+- [`app.js:5171`](../../app.js#L5171) — `function download(content,name,type='application/octet-stream') {`
+- [`app.js:5177`](../../app.js#L5177) — `async function save(as=false) {`
+- [`app.js:5221`](../../app.js#L5221) — `function undoHistoryStatus(count) {return I18n.t("Historique d’annulation · {count} / 20 étapes",{count});}`
+- [`app.js:5222`](../../app.js#L5222) — `function canReplace() {return !saving&&!exporting && (!(dirty||tool==='bezier'&&points.length) || confirm(I18n.t('Remplacer le dessin actuel ? Enregistrez-le avant de continuer si nécessaire.')));}`
+- [`app.js:5223`](../../app.js#L5223) — `function load({history:archivedHistory,...data},name,changed=false) {`
+- [`app.js:5228`](../../app.js#L5228) — `const entityIds=new Set(data.entities.map(e=>e.id));`
+- [`app.js:5229`](../../app.js#L5229) — `const validIds=entityIds.size===data.entities.length&&[...entityIds].every(id=>Number.isSafeInteger(id)&&id>0);`
+- [`app.js:5232`](../../app.js#L5232) — `const entities=data.entities.map(({angles,...source})=>{`
+- [`app.js:5268`](../../app.js#L5268) — `function rasterPreviewSize(zoom) {`
+- [`app.js:5273`](../../app.js#L5273) — `function layoutRasterPreview() {`
+- [`app.js:5281`](../../app.js#L5281) — `rasterViewport.addEventListener('wheel',event=>{`
+- [`app.js:5301`](../../app.js#L5301) — `$('resetRasterZoom').onclick=()=>{`
+- [`app.js:5309`](../../app.js#L5309) — `function readRasterDataURL(blob) {`
+- [`app.js:5312`](../../app.js#L5312) — `reader.onload=()=>resolve(reader.result);`
+- [`app.js:5313`](../../app.js#L5313) — `reader.onerror=()=>reject(reader.error);`
+- [`app.js:5317`](../../app.js#L5317) — `function rasterImportSettings() {`
+- [`app.js:5318`](../../app.js#L5318) — `const read=id=>{`
+- [`app.js:5322`](../../app.js#L5322) — `const rgb=hex=>hex.slice(1).match(/../g).map(channel=>parseInt(channel,16));`
+- [`app.js:5329`](../../app.js#L5329) — `const rasterRetouched=s=>Boolean(s.brightness||s.contrast||s.opacity!==100||s.erase.length||s.scan.enabled||s.shape.crop||s.shape.quad||s.shape.angle);`
+- [`app.js:5330`](../../app.js#L5330) — `function drawRasterColorList() {`
+- [`app.js:5338`](../../app.js#L5338) — `remove.onclick=()=>{`
+- [`app.js:5348`](../../app.js#L5348) — `function resetRasterImportSettings() {`
+- [`app.js:5354`](../../app.js#L5354) — `function setRasterColorPicking(state,picking) {`
+- [`app.js:5363`](../../app.js#L5363) — `function refreshRasterImport() {`
+- [`app.js:5395`](../../app.js#L5395) — `function drawRasterWorkshopOverlay(state) {`
+- [`app.js:5414`](../../app.js#L5414) — `function setRasterWorkshopAction(action=null) {`
+- [`app.js:5424`](../../app.js#L5424) — `for(const [id,action] of Object.entries(rasterWorkshopCommands)) $(id).onclick=()=>setRasterWorkshopAction(rasterImport.action===action?null:action);`
+- [`app.js:5425`](../../app.js#L5425) — `$('rasterResetShape').onclick=()=>{`
+- [`app.js:5428`](../../app.js#L5428) — `function rasterWorkshopPoint(event) {`
+- [`app.js:5433`](../../app.js#L5433) — `rasterPreview.onpointermove=event=>{`
+- [`app.js:5439`](../../app.js#L5439) — `function completeRasterWorkshopPick(state) {`
+- [`app.js:5464`](../../app.js#L5464) — `$('rasterFile').onchange=async event=>{`
+- [`app.js:5502`](../../app.js#L5502) — `$('rasterImportForm').oninput=refreshRasterImport;`
+- [`app.js:5503`](../../app.js#L5503) — `$('resetRasterImport').onclick=()=>{`
+- [`app.js:5512`](../../app.js#L5512) — `for(const [id,mode] of [['pickRasterColor','protect'],['pickRasterBackground','erase']]) $(id).onclick=()=>{`
+- [`app.js:5520`](../../app.js#L5520) — `rasterPreview.onclick=event=>{`
+- [`app.js:5541`](../../app.js#L5541) — `const color='#'+[...pixel.subarray(0,3)].map(channel=>channel.toString(16).padStart(2,'0')).join('');`
+- [`app.js:5551`](../../app.js#L5551) — `$('cancelRasterImport').onclick=()=>rasterImportDialog.close();`
+- [`app.js:5552`](../../app.js#L5552) — `rasterImportDialog.addEventListener('cancel',event=>{`
+- [`app.js:5557`](../../app.js#L5557) — `rasterImportDialog.addEventListener('close',()=>{`
+- [`app.js:5566`](../../app.js#L5566) — `async function renderRasterImport(state,settings) {`
+- [`app.js:5572`](../../app.js#L5572) — `const finish=(error,blob)=>{`
+- [`app.js:5573`](../../app.js#L5573) — `worker.onmessage=worker.onerror=null;`
+- [`app.js:5578`](../../app.js#L5578) — `worker.onmessage=({data})=>finish(data.error?'Le traitement de l’image a échoué.':null,data.blob);`
+- [`app.js:5579`](../../app.js#L5579) — `worker.onerror=()=>finish('Le traitement de l’image a échoué.');`
+- [`app.js:5596`](../../app.js#L5596) — `$('rasterImportForm').onsubmit=async event=>{`
+- [`app.js:5622`](../../app.js#L5622) — `function addRasterImport(source,width,height) {`
+- [`app.js:5647`](../../app.js#L5647) — `async function openProject(fileOrHandle,fromRecent=false) {`
+- [`app.js:5674`](../../app.js#L5674) — `async function openProjectPicker() {`
+- [`app.js:5690`](../../app.js#L5690) — `$('file').onchange=event=>{`
+- [`app.js:5695`](../../app.js#L5695) — `function showRecentProjects() {`
+- [`app.js:5705`](../../app.js#L5705) — `button.onclick=()=>{`
+- [`app.js:5714`](../../app.js#L5714) — `$('vectorFile').onchange=async e=>{`
+- [`app.js:5732`](../../app.js#L5732) — `function importSettings() {`
+- [`app.js:5738`](../../app.js#L5738) — `function resetImportSettings(group=$('importForm')) {`
+- [`app.js:5745`](../../app.js#L5745) — `const names=[...field.options].map(option=>option.value);`
+- [`app.js:5752`](../../app.js#L5752) — `function importOptions(settings=importSettings()) {`
+- [`app.js:5755`](../../app.js#L5755) — `function showImportActionReport(state,options) {`
+- [`app.js:5757`](../../app.js#L5757) — `const section=(title,rows)=>{`
+- [`app.js:5776`](../../app.js#L5776) — `const enabled=(active,result)=>active?result:I18n.t('Option désactivée.');`
+- [`app.js:5798`](../../app.js#L5798) — `const total=counts=>{`
+- [`app.js:5824`](../../app.js#L5824) — `function openImportWorkshop(name,{doc:source,skipped,unitKnown,sampledSplines=0},fileSize=0) {`
+- [`app.js:5826`](../../app.js#L5826) — `const rasterNames=new Set(doc.layers.filter(layer=>layer.raster).map(layer=>layer.name.toUpperCase()));`
+- [`app.js:5828`](../../app.js#L5828) — `const taken=new Set([...doc.layers,...source.layers].map(layer=>layer.name.toUpperCase()));`
+- [`app.js:5830`](../../app.js#L5830) — `const layers=source.layers.map(layer=>{`
+- [`app.js:5842`](../../app.js#L5842) — `const entities=units===1?source.entities:source.entities.map(e=>G.transform(e,p=>G.mul(p,units),0,units));`
+- [`app.js:5863`](../../app.js#L5863) — `function invalidateImport(delay=120) {`
+- [`app.js:5879`](../../app.js#L5879) — `const valid=tolerances.every(n=>Number.isFinite(n)&&n>=0);`
+- [`app.js:5892`](../../app.js#L5892) — `function stopImportCalculation(state) {`
+- [`app.js:5900`](../../app.js#L5900) — `function showImportProgress(phase,done,total) {`
+- [`app.js:5912`](../../app.js#L5912) — `function queueImportCalculation(state,delay) {`
+- [`app.js:5924`](../../app.js#L5924) — `const finish=({proposal,overlaps,before,after,error})=>{`
+- [`app.js:5943`](../../app.js#L5943) — `const current=()=>importState===state&&state.revision===revision&&state.worker===worker;`
+- [`app.js:5944`](../../app.js#L5944) — `worker.onmessage=({data})=>{`
+- [`app.js:5949`](../../app.js#L5949) — `worker.onerror=event=>{`
+- [`app.js:5956`](../../app.js#L5956) — `$('calculateLargeImport').onclick=()=>{`
+- [`app.js:5959`](../../app.js#L5959) — `$('stopImportCalculation').onclick=()=>{`
+- [`app.js:5969`](../../app.js#L5969) — `$('checkImportOverlaps').onchange=invalidateImport;`
+- [`app.js:5970`](../../app.js#L5970) — `$('removeImportOverlaps').onchange=invalidateImport;`
+- [`app.js:5971`](../../app.js#L5971) — `function importPreviewColor(color) {`
+- [`app.js:5973`](../../app.js#L5973) — `const luminance=hex=>{`
+- [`app.js:5974`](../../app.js#L5974) — `const rgb=hex.slice(1).match(/../g).map(c=>parseInt(c,16)/255)`
+- [`app.js:5981`](../../app.js#L5981) — `function importViewState() {`
+- [`app.js:5988`](../../app.js#L5988) — `function drawImportTrace(entity,toScreen,scale) {`
+- [`app.js:5990`](../../app.js#L5990) — `const drawPart=(part,move)=>{`
+- [`app.js:6008`](../../app.js#L6008) — `function requestImportDraw() {`
+- [`app.js:6021`](../../app.js#L6021) — `const target=$('importOneLayer').checked?doc.layers.find(l=>l.name===$('importLayer').value):null;`
+- [`app.js:6022`](../../app.js#L6022) — `const destinationLayers=new Map([...doc.layers,...vectorImportLayers(source.layers,true)].map(l=>[l.name,l]));`
+- [`app.js:6025`](../../app.js#L6025) — `const colors=new Map(previewLayers.map(l=>[l.name,importPreviewColor(l.color)]));`
+- [`app.js:6027`](../../app.js#L6027) — `const layer=$('importPreviewLayer').value, strokes=layer?drawn.filter(e=>e.layer===layer):drawn;`
+- [`app.js:6031`](../../app.js#L6031) — `const overlaps=importState.overlaps?.[view].filter(entry=>!layer||entry.layer===layer);`
+- [`app.js:6049`](../../app.js#L6049) — `importCanvas.addEventListener('wheel',e=>{`
+- [`app.js:6059`](../../app.js#L6059) — `importCanvas.addEventListener('pointerdown',e=>{`
+- [`app.js:6064`](../../app.js#L6064) — `importCanvas.addEventListener('pointermove',e=>{`
+- [`app.js:6071`](../../app.js#L6071) — `for(const event of ['pointerup','pointercancel','lostpointercapture']) importCanvas.addEventListener(event,()=>{importDrag=null;});`
+- [`app.js:6073`](../../app.js#L6073) — `$('fitImport').onclick=()=>{`
+- [`app.js:6078`](../../app.js#L6078) — `$('importView').onchange=()=>{`
+- [`app.js:6082`](../../app.js#L6082) — `$('importPreviewLayer').onchange=requestImportDraw;`
+- [`app.js:6085`](../../app.js#L6085) — `'importOverlapTolerance']) $(id).oninput=invalidateImport;`
+- [`app.js:6086`](../../app.js#L6086) — `for(const button of $('importForm').querySelectorAll('[data-reset-import-group]')) button.onclick=()=>{`
+- [`app.js:6090`](../../app.js#L6090) — `$('resetAllImportSettings').onclick=()=>{`
+- [`app.js:6094`](../../app.js#L6094) — `$('importOneLayer').onchange=()=>{`
+- [`app.js:6098`](../../app.js#L6098) — `$('importLayer').onchange=invalidateImport;`
+- [`app.js:6099`](../../app.js#L6099) — `$('cancelImport').onclick=()=>$('importDialog').close();`
+- [`app.js:6100`](../../app.js#L6100) — `$('importDialog').addEventListener('close',()=>{`
+- [`app.js:6105`](../../app.js#L6105) — `$('importForm').onsubmit=e=>{`
+- [`app.js:6109`](../../app.js#L6109) — `$('importSource').onclick=()=>applyVectorImport(false);`
+- [`app.js:6110`](../../app.js#L6110) — `function applyVectorImport(useProposal) {`
+- [`app.js:6118`](../../app.js#L6118) — `const added=prepared?.entities??(useProposal?proposal.entities:source.entities).map(e=>{`
+- [`app.js:6119`](../../app.js#L6119) — `const shape=scale===1?e:G.transform(e,q=>G.mul(q,scale),0,scale);`
+- [`app.js:6132`](../../app.js#L6132) — `$('theme').onclick=()=>{`
+- [`app.js:6134`](../../app.js#L6134) — `try {localStorage.setItem('velocivector-theme',theme);} catch {}`
+- [`app.js:6138`](../../app.js#L6138) — `function dimensionReady() {`
+- [`app.js:6141`](../../app.js#L6141) — `function dimensionHint() {`
+- [`app.js:6153`](../../app.js#L6153) — `function radialCenterReference(entity,edge) {`
+- [`app.js:6155`](../../app.js#L6155) — `const center=Formal.theoreticalReferences(entity).find(entry=>entity.type==='path'?entry.part===edge.index:entry.part===undefined);`
+- [`app.js:6158`](../../app.js#L6158) — `function dimensionItems() {`
+- [`app.js:6161`](../../app.js#L6161) — `const isDimensionPoint=ref=>ref.kind==='point'||ref.kind==='origin';`
+- [`app.js:6162`](../../app.js#L6162) — `function seedDimension(refs) {`
+- [`app.js:6163`](../../app.js#L6163) — `const entities=new Map(dimensionItems().map(e=>[e.id,e]));`
+- [`app.js:6172`](../../app.js#L6172) — `const center=refs.find(r=>r.kind==='point'), edge=refs.find(r=>r.kind==='edge');`
+- [`app.js:6173`](../../app.js#L6173) — `const values=refs.map(r=>Formal.resolve(entities,r));`
+- [`app.js:6180`](../../app.js#L6180) — `const compatible=refs.map((ref,index)=>['circle','arc'].includes(values[index]?.type)?`
+- [`app.js:6182`](../../app.js#L6182) — `const resolved=compatible.map(ref=>ref&&Formal.resolve(entities,ref));`
+- [`app.js:6192`](../../app.js#L6192) — `function dimensionDraft(entities,p) {`
+- [`app.js:6225`](../../app.js#L6225) — `function perpendicularLayout(geometry) {`
+- [`app.js:6232`](../../app.js#L6232) — `function dimensionNormal(a,b,mode) {`
+- [`app.js:6238`](../../app.js#L6238) — `function dimensionLayout(c,entities,project=screen,scale=camera.scale) {`
+- [`app.js:6246`](../../app.js#L6246) — `const arc=Array.from({length:steps+1},(_,i)=>project(G.polar(center,radius,angle+sweep*i/steps)));`
+- [`app.js:6272`](../../app.js#L6272) — `function dimensionText(c,entities,units=doc.units) {`
+- [`app.js:6282`](../../app.js#L6282) — `function dimensionVisible(c,entities,anyVisibleLayer=false) {`
+- [`app.js:6287`](../../app.js#L6287) — `function paintDimension(c,entities,ink,color,highlight=false) {`
+- [`app.js:6306`](../../app.js#L6306) — `function drawDimensions(ink) {`
+- [`app.js:6310`](../../app.js#L6310) — `const entities=new Map(items.map(e=>[e.id,drag?.changes?.get(e.id)??e]));`
+- [`app.js:6311`](../../app.js#L6311) — `const paint=(c,color,highlight)=>{if(dimensionVisible(c,entities)) paintDimension(c,entities,ink,color,highlight);};`
+- [`app.js:6312`](../../app.js#L6312) — `const sources=new Set(dimensionEdit?Numeric.references($('dimensionExpression').value).map(name=>name.toUpperCase()):[]);`
+- [`app.js:6313`](../../app.js#L6313) — `const referenced=dimensions.filter(c=>c!==dimensionEdit?.c&&sources.has(c.dimensionName?.toUpperCase()));`
+- [`app.js:6331`](../../app.js#L6331) — `const points=dimensionRefs.map(ref=>Formal.resolve(entities,ref));`
+- [`app.js:6348`](../../app.js#L6348) — `function sameMovementGeometry(before,after) {`
+- [`app.js:6353`](../../app.js#L6353) — `function signalBlockedMovement(requested,ids) {`
+- [`app.js:6355`](../../app.js#L6355) — `const candidate=new Map(requested.map(e=>[e.id,e]));`
+- [`app.js:6356`](../../app.js#L6356) — `const violated=group.filter(c=>!c.driven&&!Formal.satisfied(candidate,c));`
+- [`app.js:6359`](../../app.js#L6359) — `function animateBlockedMovement(relations) {`
+- [`app.js:6367`](../../app.js#L6367) — `function drawBlockedMovement(ink) {`
+- [`app.js:6376`](../../app.js#L6376) — `const entities=new Map(doc.entities.map(e=>[e.id,drag?.changes?.get(e.id)??e]));`
+- [`app.js:6388`](../../app.js#L6388) — `function animateRemoval(relations,entities,highlightGeometry=false,geometryOnly=false) {`
+- [`app.js:6393`](../../app.js#L6393) — `function removalAlpha(elapsed) {`
+- [`app.js:6398`](../../app.js#L6398) — `function drawRemovedRelations(ink) {`
+- [`app.js:6408`](../../app.js#L6408) — `const refs=new Map(batch.relations.flatMap(c=>c.refs).map(ref=>[Formal.key(ref),ref]));`
+- [`app.js:6422`](../../app.js#L6422) — `const ref=batch.highlightGeometry?c.refs.find(r=>visibleReference(batch.entities,r)):c.refs[0];`
+- [`app.js:6437`](../../app.js#L6437) — `function dimensionAt(p) {`
+- [`app.js:6441`](../../app.js#L6441) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:6450`](../../app.js#L6450) — `function dimensionTarget(p) {`
+- [`app.js:6451`](../../app.js#L6451) — `const origin=layerOrigins(activeLayer).map(o=>({...o,kind:'origin',distance:G.dist(p,o.target)*camera.scale}))`
+- [`app.js:6460`](../../app.js#L6460) — `function dimensionClick(p) {`
+- [`app.js:6465`](../../app.js#L6465) — `const entities=new Map(dimensionItems().map(e=>[e.id,e]));`
+- [`app.js:6467`](../../app.js#L6467) — `const isEndpoint=a?.type==='line'&&Array.isArray(b)&&a.p.some(q=>G.dist(q,b)<=G.eps);`
+- [`app.js:6475`](../../app.js#L6475) — `const c=dimensionDraft(new Map(dimensionItems().map(e=>[e.id,e])),p);`
+- [`app.js:6482`](../../app.js#L6482) — `const extra=dimensionSelectionPoint&&c.refs.some(ref=>ref.id===dimensionSelectionPoint.id)?dimensionSelectionPoint:null;`
+- [`app.js:6494`](../../app.js#L6494) — `function addDrivenDimension(c,items) {`
+- [`app.js:6499`](../../app.js#L6499) — `function recoverSlotDimension(c) {`
+- [`app.js:6500`](../../app.js#L6500) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:6513`](../../app.js#L6513) — `function closeDimensionEditor() {`
+- [`app.js:6518`](../../app.js#L6518) — `function editDimension(c,creating=false,items=doc.entities) {`
+- [`app.js:6530`](../../app.js#L6530) — `$('dimensionEditor').onsubmit=event=>{`
+- [`app.js:6538`](../../app.js#L6538) — `const constraints=creating?[...existing,replacement]:existing.map(old=>old===c?replacement:old);`
+- [`app.js:6549`](../../app.js#L6549) — `$('cancelDimensionEditor').onclick=closeDimensionEditor;`
+- [`app.js:6550`](../../app.js#L6550) — `$('dimensionExpression').addEventListener('input',requestDraw);`
+- [`app.js:6551`](../../app.js#L6551) — `function renderDimensionTable() {`
+- [`app.js:6561`](../../app.js#L6561) — `value.oninput=()=>{if(!value.readOnly) formula.value='';};`
+- [`app.js:6569`](../../app.js#L6569) — `function readDimensionRow(row) {`
+- [`app.js:6571`](../../app.js#L6571) — `const old=doc.constraints.find(c=>c.dimensionId===row.dataset.id);`
+- [`app.js:6576`](../../app.js#L6576) — `function applyDimensionRows(edits,refresh=true) {`
+- [`app.js:6583`](../../app.js#L6583) — `const byId=new Map(DimensionTable.rows(doc).map(row=>[row.id,row]));`
+- [`app.js:6596`](../../app.js#L6596) — `$('closeDimensionTable').onclick=()=>$('dimensionTableDialog').close();`
+- [`app.js:6597`](../../app.js#L6597) — `$('dimensionTableForm').onsubmit=event=>{`
+- [`app.js:6601`](../../app.js#L6601) — `$('dimensionTableRows').onchange=event=>{`
+- [`app.js:6605`](../../app.js#L6605) — `$('downloadDimensionCsv').onclick=()=>download('\uFEFF'+DimensionTable.csv(doc),filename+'-cotes.csv','text/csv;charset=utf-8');`
+- [`app.js:6606`](../../app.js#L6606) — `$('readDimensionCsv').onclick=()=>$('dimensionCsvFile').click();`
+- [`app.js:6607`](../../app.js#L6607) — `$('dimensionCsvFile').onchange=async event=>{`
+- [`app.js:6614`](../../app.js#L6614) — `const existing=new Map(DimensionTable.rows(doc).map(row=>[row.id,row]));`
+- [`app.js:6618`](../../app.js#L6618) — `const valueChanged=Numeric.evaluate(row.value,()=>NaN)!==previous.value;`
+- [`app.js:6624`](../../app.js#L6624) — `function annotationOffset(action,position) {`
+- [`app.js:6627`](../../app.js#L6627) — `function dimensionOffsetAt(c,geometry,p) {`
+- [`app.js:6640`](../../app.js#L6640) — `function constraintPrompt(type,index) {`
+- [`app.js:6644`](../../app.js#L6644) — `const entity=first&&doc.entities.find(e=>e.id===first.id);`
+- [`app.js:6656`](../../app.js#L6656) — `function constraintTarget(p,type,index,first,excluded=[],accept=null,includeMidpoints=false) {`
+- [`app.js:6657`](../../app.js#L6657) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:6658`](../../app.js#L6658) — `const ok=ref=>!excluded.some(r=>Formal.sameRef(r,ref))&&`
+- [`app.js:6701`](../../app.js#L6701) — `function applyFormal(type,refs) {`
+- [`app.js:6714`](../../app.js#L6714) — `function rejectFormal(relations,status=I18n.t('Contrainte incompatible avec la géométrie ou les contraintes existantes.')) {`
+- [`app.js:6719`](../../app.js#L6719) — `function applyFormalBatch(type,requested,anchored) {`
+- [`app.js:6722`](../../app.js#L6722) — `const additions=requested.filter(c=>!signatures.has(Formal.signature(c)));`
+- [`app.js:6727`](../../app.js#L6727) — `const group=Formal.connected(constraints,additions.flatMap(c=>c.refs.map(r=>r.id)));`
+- [`app.js:6734`](../../app.js#L6734) — `function collectConstraint(p) {`
+- [`app.js:6736`](../../app.js#L6736) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:6749`](../../app.js#L6749) — `function canCreateLayer(name) {`
+- [`app.js:6752`](../../app.js#L6752) — `function sendSelectionToLayer(destination,copy,create=false) {`
+- [`app.js:6754`](../../app.js#L6754) — `const valid=create?canCreateLayer(destination):doc.layers.some(l=>l.name===destination&&!l.raster);`
+- [`app.js:6757`](../../app.js#L6757) — `const picked=new Map(source.map(e=>[e.id,e]));`
+- [`app.js:6759`](../../app.js#L6759) — `const entities=before.flatMap(entity=>{`
+- [`app.js:6762`](../../app.js#L6762) — `const keep=indices?new Set(G.strokeParts(entity).flatMap((_,i)=>indices.has(i)?[]:[i])):null;`
+- [`app.js:6765`](../../app.js#L6765) — `const survivors=copy?remainder:remainder.map((e,i)=>i?identity({...e,layer:entity.layer}):{...e,id:entity.id,layer:entity.layer});`
+- [`app.js:6766`](../../app.js#L6766) — `const transfers=target.map((e,i)=>!copy&&!survivors.length&&i===0?`
+- [`app.js:6773`](../../app.js#L6773) — `const map=new Map(entities.map(e=>[e.id,e])), transferred=new Set(moved.map(e=>e.id));`
+- [`app.js:6776`](../../app.js#L6776) — `const affected=c.refs.some(r=>remap.has(r.id)||!copy&&transferred.has(r.id));`
+- [`app.js:6779`](../../app.js#L6779) — `const mapped=copy&&!c.refs.every(r=>r.kind==='origin'||picked.has(r.id))?null:Formal.remap(before,entities,[c],remap);`
+- [`app.js:6781`](../../app.js#L6781) — `const keepsOrigin=!result?.origin||layerOrigins(map.get(result.refs[0].id)?.layer).some(o=>o.name===result.origin);`
+- [`app.js:6782`](../../app.js#L6782) — `const moveLabel=Formal.isDimension(result??{})&&(copy||result.refs.every(r=>r.kind==='origin'||map.get(r.id)?.layer===destination)&&`
+- [`app.js:6784`](../../app.js#L6784) — `const keepsDimensionOrigins=result?.refs.every(r=>r.kind!=='origin'||layerOrigins(moveLabel?destination:result.layer)`
+- [`app.js:6797`](../../app.js#L6797) — `function openTransferLayer(copy) {`
+- [`app.js:6806`](../../app.js#L6806) — `$('transferLayerName').oninput=()=>$('transferLayerName').setCustomValidity('');`
+- [`app.js:6807`](../../app.js#L6807) — `$('cancelTransferLayer').onclick=()=>$('transferLayerDialog').close();`
+- [`app.js:6808`](../../app.js#L6808) — `$('transferLayerForm').onsubmit=e=>{`
+- [`app.js:6819`](../../app.js#L6819) — `function addLayerDestinations(copy,menuY) {`
+- [`app.js:6824`](../../app.js#L6824) — `group.addEventListener('toggle',()=>{`
+- [`app.js:6830`](../../app.js#L6830) — `option.onclick=()=>{angleContext.hidden=true;sendSelectionToLayer(layer.name,copy);};`
+- [`app.js:6835`](../../app.js#L6835) — `create.onclick=()=>openTransferLayer(copy);`
+- [`app.js:6839`](../../app.js#L6839) — `canvas.addEventListener('contextmenu',e=>{`
+- [`app.js:6846`](../../app.js#L6846) — `let relevant=dimension?[dimension]:ref?(doc.constraints??[]).filter(c=>c.refs.some(r=>Formal.sameRef(r,ref))):[];`
+- [`app.js:6848`](../../app.js#L6848) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:6856`](../../app.js#L6856) — `button.onclick=()=>{angleContext.hidden=true;groupVectors(group);};`
+- [`app.js:6868`](../../app.js#L6868) — `edit.onclick=()=>{angleContext.hidden=true;editDimension(dimension);};`
+- [`app.js:6873`](../../app.js#L6873) — `drive.onclick=()=>{angleContext.hidden=true;recoverSlotDimension(dimension);};`
+- [`app.js:6881`](../../app.js#L6881) — `button.onclick=()=>{`
+- [`app.js:6892`](../../app.js#L6892) — `function useConstraint(type) {`
+- [`app.js:6899`](../../app.js#L6899) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`app.js:6900`](../../app.js#L6900) — `let refs=type==='equal'?[...selection].flatMap(id=>{`
+- [`app.js:6911`](../../app.js#L6911) — `const edges=[...selection].map(id=>{`
+- [`app.js:6916`](../../app.js#L6916) — `const pair=edges.map(list=>refs.find(ref=>list.some(edge=>Formal.sameRef(edge,ref)))??(list.length===1?list[0]:null));`
+- [`app.js:6924`](../../app.js#L6924) — `const followers=new Set(equalities.map(c=>c.refs[1].id));`
+- [`app.js:6942`](../../app.js#L6942) — `function labelToolMenuCommand(command,label) {`
+- [`app.js:6952`](../../app.js#L6952) — `for(const value of JSON.parse(localStorage.getItem('velocivector-hidden-formal-constraints')||'[]')) hiddenConstraints.add(value);`
+- [`app.js:6965`](../../app.js#L6965) — `function syncVisibility() {`
+- [`app.js:6972`](../../app.js#L6972) — `eye.onclick=()=>{`
+- [`app.js:6975`](../../app.js#L6975) — `try {localStorage.setItem('velocivector-hidden-formal-constraints',JSON.stringify([...hiddenConstraints]));} catch {}`
+- [`app.js:6979`](../../app.js#L6979) — `button.onclick=()=>useConstraint(value);`
+- [`app.js:6987`](../../app.js#L6987) — `resetConstraintVisibility.onclick=()=>{`
+- [`app.js:6989`](../../app.js#L6989) — `try {localStorage.removeItem('velocivector-hidden-formal-constraints');} catch {}`
+- [`app.js:7003`](../../app.js#L7003) — `async function exportRasterPNG(image) {`
+- [`app.js:7016`](../../app.js#L7016) — `function exportDrawing() {`
+- [`app.js:7023`](../../app.js#L7023) — `const image=doc.layers.find(layer=>layer.name===$('exportRasterLayer').value)?.raster;`
+- [`app.js:7030`](../../app.js#L7030) — `const scope=mode==='layers'?{layerNames:new Set([...layers.querySelectorAll('input:checked')].map(input=>input.value))}:`
+- [`app.js:7033`](../../app.js#L7033) — `const texts=$('exportText').checked?(doc.texts??[]).filter(text=>`
+- [`app.js:7041`](../../app.js#L7041) — `function updateExportDialog() {`
+- [`app.js:7052`](../../app.js#L7052) — `function printElement(tag,attributes={}) {`
+- [`app.js:7057`](../../app.js#L7057) — `function printPaper() {`
+- [`app.js:7061`](../../app.js#L7061) — `function printGeometry() {`
+- [`app.js:7062`](../../app.js#L7062) — `const layerNames=new Set(doc.layers.filter(layer=>layer.visible).map(layer=>layer.name));`
+- [`app.js:7064`](../../app.js#L7064) — `const ids=new Set(onlySelection?selected().map(entity=>entity.id):[]);`
+- [`app.js:7066`](../../app.js#L7066) — `const usedLayers=doc.layers.filter(layer=>layerNames.has(layer.name));`
+- [`app.js:7069`](../../app.js#L7069) — `const byLayer=new Map(usedLayers.map(layer=>[layer.name,layer]));`
+- [`app.js:7073`](../../app.js#L7073) — `const omitted=new Set(G.strokeParts(entity).flatMap((_,index)=>G.constructionAt(entity,index)?[index]:[]));`
+- [`app.js:7076`](../../app.js#L7076) — `const texts=$('printText').checked?(doc.texts??[]).filter(text=>layerNames.has(text.layer)&&`
+- [`app.js:7078`](../../app.js#L7078) — `const images=$('printImages').checked&&!onlySelection?usedLayers.filter(layer=>layer.raster).reverse():[];`
+- [`app.js:7079`](../../app.js#L7079) — `const entities=new Map(doc.entities.map(entity=>[entity.id,entity]));`
+- [`app.js:7080`](../../app.js#L7080) — `const dimensions=$('printDimensions').checked?(doc.constraints??[]).filter(c=>Formal.isDimension(c)&&`
+- [`app.js:7084`](../../app.js#L7084) — `function printAnnotations(dimensions,entities,mm) {`
+- [`app.js:7086`](../../app.js#L7086) — `const stroke=points=>ink.append(printElement('polyline',{points:points.map(point=>point.join(',')).join(' '),fill:'none'}));`
+- [`app.js:7088`](../../app.js#L7088) — `const layout=dimensionLayout(dimension,entities,([x,y])=>[x*mm,-y*mm],mm);`
+- [`app.js:7106`](../../app.js#L7106) — `async function preparePrint() {`
+- [`app.js:7121`](../../app.js#L7121) — `const imageNodes=await Promise.all(images.map(async ({name,raster})=>{`
+- [`app.js:7162`](../../app.js#L7162) — `function layoutPrint() {`
+- [`app.js:7185`](../../app.js#L7185) — `function openPrint() {`
+- [`app.js:7196`](../../app.js#L7196) — `$('cancelPrint').onclick=()=>printDialog.close();`
+- [`app.js:7197`](../../app.js#L7197) — `$('printCenter').onclick=()=>{printOffset=[0,0];layoutPrint();};`
+- [`app.js:7198`](../../app.js#L7198) — `printDialog.addEventListener('close',()=>{++printRevision;printDrag=null;printScene=null;printPreview.replaceChildren();});`
+- [`app.js:7199`](../../app.js#L7199) — `printForm.oninput=event=>{`
+- [`app.js:7204`](../../app.js#L7204) — `printPreview.onpointerdown=event=>{`
+- [`app.js:7212`](../../app.js#L7212) — `printPreview.onpointermove=event=>{`
+- [`app.js:7218`](../../app.js#L7218) — `printPreview.onlostpointercapture=()=>{printDrag=null;};`
+- [`app.js:7219`](../../app.js#L7219) — `printPreview.onkeydown=event=>{`
+- [`app.js:7229`](../../app.js#L7229) — `function clearPrintOutput() {`
+- [`app.js:7234`](../../app.js#L7234) — `window.addEventListener('afterprint',clearPrintOutput);`
+- [`app.js:7235`](../../app.js#L7235) — `printForm.onsubmit=event=>{`
+- [`app.js:7260`](../../app.js#L7260) — `const hasSelection=Boolean(selected().length||(doc.texts??[]).some(text=>text.id===(textDraft?.id??textSelection)));`
+- [`app.js:7278`](../../app.js#L7278) — `exportForm.onchange=updateExportDialog;`
+- [`app.js:7279`](../../app.js#L7279) — `$('cancelExport').onclick=()=>exportDialog.close();`
+- [`app.js:7280`](../../app.js#L7280) — `exportDialog.addEventListener('cancel',event=>{if(exporting) event.preventDefault();});`
+- [`app.js:7281`](../../app.js#L7281) — `exportForm.onsubmit=async event=>{`
+- [`app.js:7288`](../../app.js#L7288) — `const suffix=Object.values(exportFormats).map(item=>item.extension)`
+- [`app.js:7311`](../../app.js#L7311) — `const entities=new Map(doc.entities.map(entity=>[entity.id,entity]));`
+- [`app.js:7345`](../../app.js#L7345) — `function saveCursorPreferences() {`
+- [`app.js:7346`](../../app.js#L7346) — `try {localStorage.setItem('velocivector-cursors',JSON.stringify(cursorPreferences));} catch {}`
+- [`app.js:7351`](../../app.js#L7351) — `function saveSnapPreferences() {`
+- [`app.js:7352`](../../app.js#L7352) — `try {localStorage.setItem('velocivector-snap-indicators',JSON.stringify(snapPreferences));} catch {}`
+- [`app.js:7356`](../../app.js#L7356) — `function showSnapPreferences() {`
+- [`app.js:7364`](../../app.js#L7364) — `check.onchange=()=>{snapPreferences.enabled[kind]=check.checked;saveSnapPreferences();};`
+- [`app.js:7368`](../../app.js#L7368) — `function showCursorPreferences() {`
+- [`app.js:7379`](../../app.js#L7379) — `function show() {`
+- [`app.js:7383`](../../app.js#L7383) — `select.onchange=()=>{cursorPreferences.shapes[key]=select.value;saveCursorPreferences();show();};`
+- [`app.js:7391`](../../app.js#L7391) — `function show() {preview.src=CursorProfiles.image(cursorPreferences.mode==='precision'&&key!=='text'?'precision':cursorPreferences.shapes.select,color.value).src;}`
+- [`app.js:7392`](../../app.js#L7392) — `color.oninput=()=>{cursorPreferences.colors[key]=color.value;saveCursorPreferences();show();};`
+- [`app.js:7397`](../../app.js#L7397) — `function renderShortcuts() {`
+- [`app.js:7400`](../../app.js#L7400) — `const section=(title)=>{`
+- [`app.js:7404`](../../app.js#L7404) — `const row=(group,label)=>{`
+- [`app.js:7414`](../../app.js#L7414) — `change.onclick=()=>{change.textContent=I18n.t('Appuyez sur les touches');change.dataset.capture='true';};`
+- [`app.js:7415`](../../app.js#L7415) — `change.onblur=()=>{delete change.dataset.capture;change.textContent=shortcutText(shortcuts[id]);};`
+- [`app.js:7416`](../../app.js#L7416) — `change.onkeydown=e=>{`
+- [`app.js:7421`](../../app.js#L7421) — `const conflict=Object.keys(shortcuts).find(other=>other!==id&&shortcuts[other]===chord);`
+- [`app.js:7423`](../../app.js#L7423) — `const action=Object.values(shortcutCatalog).find(category=>category[conflict])[conflict][0];`
+- [`app.js:7432`](../../app.js#L7432) — `clear.onclick=()=>{shortcuts[id]='';change.textContent=I18n.t('Aucun');feedback.textContent='';saveShortcuts();};`
+- [`app.js:7442`](../../app.js#L7442) — `select.onchange=()=>{`
+- [`app.js:7443`](../../app.js#L7443) — `const conflict=Object.keys(gestureKeys).find(other=>other!==id&&gestureKeys[other]===select.value);`
+- [`app.js:7453`](../../app.js#L7453) — `for(const button of document.querySelectorAll('[data-preference-page]')) button.onclick=()=>{`
+- [`app.js:7461`](../../app.js#L7461) — `$('resetShortcuts').onclick=()=>{`
+- [`app.js:7468`](../../app.js#L7468) — `$('resetCursorShapes').onclick=()=>{`
+- [`app.js:7471`](../../app.js#L7471) — `$('resetCursorColors').onclick=()=>{`
+- [`app.js:7474`](../../app.js#L7474) — `$('cursorMode').onchange=()=>{`
+- [`app.js:7479`](../../app.js#L7479) — `$('snapIndicatorCorner').onchange=()=>{`
+- [`app.js:7483`](../../app.js#L7483) — `$('resetSnapIndicators').onclick=()=>{`
+- [`app.js:7486`](../../app.js#L7486) — `$('fit').onclick=fit;`
+- [`app.js:7487`](../../app.js#L7487) — `$('panel').onclick=()=>{$('options').hidden=!$('options').hidden;};`
+- [`app.js:7488`](../../app.js#L7488) — `$('undo').onclick=()=>history(true);`
+- [`app.js:7489`](../../app.js#L7489) — `$('redo').onclick=()=>history(false);`
+- [`app.js:7507`](../../app.js#L7507) — `function toolIconSource(id,method=toolMethod(id)) {`
+- [`app.js:7510`](../../app.js#L7510) — `const color='#'+cursorColor.slice(1).match(/../g).map(channel=>`
+- [`app.js:7517`](../../app.js#L7517) — `const marks=points.map(([x,y])=>'<rect x="'+(x-1.4)+'" y="'+(y-1.4)+'" width="2.8" height="2.8" fill="'+color+'" stroke="none"/>').join('');`
+- [`app.js:7522`](../../app.js#L7522) — `function updateToolIcons() {`
+- [`app.js:7534`](../../app.js#L7534) — `function bindToolOptions(button,id) {`
+- [`app.js:7540`](../../app.js#L7540) — `function show() {`
+- [`app.js:7555`](../../app.js#L7555) — `option.onclick=()=>{`
+- [`app.js:7563`](../../app.js#L7563) — `const hovered=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-tool-method]');`
+- [`app.js:7564`](../../app.js#L7564) — `button.addEventListener('pointerdown',e=>{`
+- [`app.js:7570`](../../app.js#L7570) — `button.addEventListener('pointermove',e=>{`
+- [`app.js:7575`](../../app.js#L7575) — `button.addEventListener('pointerup',e=>{`
+- [`app.js:7581`](../../app.js#L7581) — `button.addEventListener('pointercancel',()=>{clearTimeout(timer);held=false;hideToolPopup(menu);});`
+- [`app.js:7582`](../../app.js#L7582) — `button.addEventListener('lostpointercapture',()=>clearTimeout(timer));`
+- [`app.js:7583`](../../app.js#L7583) — `button.addEventListener('keydown',e=>{`
+- [`app.js:7586`](../../app.js#L7586) — `button.addEventListener('contextmenu',e=>{e.preventDefault();show();});`
+- [`app.js:7587`](../../app.js#L7587) — `button.onclick=e=>{`
+- [`app.js:7602`](../../app.js#L7602) — `button.onclick=()=>choose(id);`
+- [`app.js:7624`](../../app.js#L7624) — `function toolVisibilityMenu(menuId,storageKey,entries) {`
+- [`app.js:7627`](../../app.js#L7627) — `for(const id of JSON.parse(localStorage.getItem(storageKey)??'[]')) hidden.add(id);`
+- [`app.js:7635`](../../app.js#L7635) — `const sync=()=>{`
+- [`app.js:7642`](../../app.js#L7642) — `eye.onclick=()=>{`
+- [`app.js:7644`](../../app.js#L7644) — `try {localStorage.setItem(storageKey,JSON.stringify([...hidden]));} catch {}`
+- [`app.js:7654`](../../app.js#L7654) — `reset.onclick=()=>{`
+- [`app.js:7656`](../../app.js#L7656) — `try {localStorage.removeItem(storageKey);} catch {}`
+- [`app.js:7662`](../../app.js#L7662) — `function setModificationIcon(button,operation,label) {`
+- [`app.js:7677`](../../app.js#L7677) — `b.onclick=()=>operate(operation);`
+- [`app.js:7713`](../../app.js#L7713) — `function helpShortcuts(id) {`
+- [`app.js:7725`](../../app.js#L7725) — `const label=Object.values(shortcutCatalog).find(group=>Object.hasOwn(group,command))?.[command][0];`
+- [`app.js:7734`](../../app.js#L7734) — `function helpIcon(id) {`
+- [`app.js:7754`](../../app.js#L7754) — `function showHelpSection(section) {`
+- [`app.js:7787`](../../app.js#L7787) — `tab.onclick=()=>showHelpSection(section);`
+- [`app.js:7798`](../../app.js#L7798) — `b.onclick=()=>openTransformation(mode,modification?.protected??!modification?.transform);`
+- [`app.js:7801`](../../app.js#L7801) — `function offsetSides() {`
+- [`app.js:7804`](../../app.js#L7804) — `function offsetProposal() {`
+- [`app.js:7821`](../../app.js#L7821) — `function applyOffset() {`
+- [`app.js:7826`](../../app.js#L7826) — `const added=entities.map(e=>identity({...styledDraft(e),layer:activeLayer}));`
+- [`app.js:7831`](../../app.js#L7831) — `$('offsetOptions').onsubmit=e=>{e.preventDefault();applyOffset();};`
+- [`app.js:7832`](../../app.js#L7832) — `$('offsetDistance').oninput=requestDraw;`
+- [`app.js:7833`](../../app.js#L7833) — `for(const id of ['offsetInside','offsetOutside']) $(id).onchange=()=>{`
+- [`app.js:7837`](../../app.js#L7837) — `$('applyModification').onclick=()=>applyModification();`
+- [`app.js:7838`](../../app.js#L7838) — `$('cancelModification').onclick=exitTool;`
+- [`app.js:7839`](../../app.js#L7839) — `$('pickPivot').onclick=()=>{if(modification) {modification.phase='pivot';update();}};`
+- [`app.js:7840`](../../app.js#L7840) — `$('pickMirrorAxis').onclick=()=>{if(modification) {modification.phase='axis';update();}};`
+- [`app.js:7841`](../../app.js#L7841) — `for(const id of ['mirrorHorizontal','mirrorVertical','mirrorSegment']) $(id).onchange=()=>{`
+- [`app.js:7846`](../../app.js#L7846) — `$(id).onchange=$(id).onblur=event=>setTransformSize(event.target);`
+- [`app.js:7848`](../../app.js#L7848) — `$('transformSize').addEventListener('keydown',event=>{`
+- [`app.js:7856`](../../app.js#L7856) — `$('scaleLock').onclick=$('transformSizeLock').onclick=()=>{`
+- [`app.js:7863`](../../app.js#L7863) — `for(const id of ['pivotX','pivotY']) $(id).oninput=()=>{`
+- [`app.js:7867`](../../app.js#L7867) — `for(const id of ['rotateValue','scaleValue','scaleY','moveX','moveY']) $(id).oninput=()=>{`
+- [`app.js:7871`](../../app.js#L7871) — `$('moveMode').onchange=()=>{`
+- [`app.js:7877`](../../app.js#L7877) — `$('filletRadius').oninput=requestDraw;`
+- [`app.js:7878`](../../app.js#L7878) — `$('resetFilletRadius').onclick=()=>{`
+- [`app.js:7883`](../../app.js#L7883) — `const saved=localStorage.getItem('velocivector-scissors-tolerance');`
+- [`app.js:7886`](../../app.js#L7886) — `$('scissorsTolerance').oninput=()=>{`
+- [`app.js:7888`](../../app.js#L7888) — `try {localStorage.setItem('velocivector-scissors-tolerance',$('scissorsTolerance').value);} catch {}`
+- [`app.js:7891`](../../app.js#L7891) — `$('resetScissors').onclick=()=>{`
+- [`app.js:7895`](../../app.js#L7895) — `try {localStorage.removeItem('velocivector-scissors-tolerance');} catch {}`
+- [`app.js:7898`](../../app.js#L7898) — `$('scissorsAlong').onchange=()=>requestDraw();`
+- [`app.js:7899`](../../app.js#L7899) — `$('closeTolerance').oninput=()=>{`
+- [`app.js:7903`](../../app.js#L7903) — `try {localStorage.setItem('velocivector-close-tolerance',String(value));} catch {}`
+- [`app.js:7905`](../../app.js#L7905) — `$('resetCloseTolerance').onclick=()=>{`
+- [`app.js:7907`](../../app.js#L7907) — `try {localStorage.removeItem('velocivector-close-tolerance');} catch {}`
+- [`app.js:7909`](../../app.js#L7909) — `$('autoCloseTolerance').oninput=()=>{`
+- [`app.js:7912`](../../app.js#L7912) — `try {localStorage.setItem('velocivector-auto-close-tolerance',input.value);} catch {}`
+- [`app.js:7916`](../../app.js#L7916) — `$('autoCloseMethod').onchange=update;`
+- [`app.js:7917`](../../app.js#L7917) — `$('resetAutoCloseTolerance').onclick=()=>{`
+- [`app.js:7919`](../../app.js#L7919) — `try {localStorage.removeItem('velocivector-auto-close-tolerance');} catch {}`
+- [`app.js:7923`](../../app.js#L7923) — `$('units').onchange=()=>commit(d=>({...d,units:Number($('units').value)}));`
+- [`app.js:7924`](../../app.js#L7924) — `$('addLayer').onsubmit=e=>{`
+- [`app.js:7933`](../../app.js#L7933) — `$('activeOrigin').onchange=()=>{`
+- [`app.js:7937`](../../app.js#L7937) — `const apply=state=>({...state,layers:state.layers.map(layer=>layer.name===activeLayer?`
+- [`app.js:7945`](../../app.js#L7945) — `$('originDialogForm').onsubmit=e=>{`
+- [`app.js:7950`](../../app.js#L7950) — `const layer=doc.layers.find(l=>l.name===layerName&&l.visible);`
+- [`app.js:7957`](../../app.js#L7957) — `$('cancelOrigin').onclick=()=>$('originDialog').close();`
+- [`app.js:7958`](../../app.js#L7958) — `$('originDialog').addEventListener('close',()=>{pendingOrigin=null;requestDraw();});`
+- [`app.js:7959`](../../app.js#L7959) — `for(const id of ['originDialogX','originDialogY']) $(id).oninput=()=>{`
+- [`app.js:7963`](../../app.js#L7963) — `$('selectedOriginForm').onsubmit=e=>{`
+- [`app.js:7968`](../../app.js#L7968) — `$('point').onsubmit=e=>{`
+- [`app.js:7973`](../../app.js#L7973) — `for(const id of ['snap','grid','spacing','gridSnap','sides','overall']) $(id).addEventListener('input',()=>lastPointer?refreshPointer(lastPointer):requestDraw());`
+- [`app.js:7974`](../../app.js#L7974) — `$('splineTension').oninput=()=>{`
+- [`app.js:7978`](../../app.js#L7978) — `try {localStorage.setItem('velocivector-spline-tension',String(value));} catch {}`
+- [`app.js:7981`](../../app.js#L7981) — `$('splineTension').onchange=()=>{$('splineTension').value=splineTension*100;};`
+- [`app.js:7982`](../../app.js#L7982) — `$('resetSplineTension').onclick=()=>{`
+- [`app.js:7984`](../../app.js#L7984) — `try {localStorage.removeItem('velocivector-spline-tension');} catch {}`
+- [`app.js:7987`](../../app.js#L7987) — `for(const [id,arm] of [['incomingRatio',0],['knotRatio',1]]) $(id).onchange=()=>{`
+- [`app.js:7995`](../../app.js#L7995) — `$('toggleKnotSymmetry').onclick=()=>{`
+- [`app.js:8002`](../../app.js#L8002) — `$('toggleKnotAngles').onclick=()=>{`
+- [`app.js:8009`](../../app.js#L8009) — `$('linearDimensionMode').onchange=requestDraw;`
+- [`app.js:8010`](../../app.js#L8010) — `$('constructionToggle').onclick=toggleConstruction;`
+- [`app.js:8011`](../../app.js#L8011) — `$('frameCoordinates').onclick=()=>{`
+- [`app.js:8018`](../../app.js#L8018) — `$('constructionStyle').onchange=()=>restyleConstruction($('constructionStyle').value);`
+- [`app.js:8019`](../../app.js#L8019) — `$('constructionOpacity').oninput=()=>{`
+- [`app.js:8025`](../../app.js#L8025) — `$('resetConstructionOpacity').onclick=()=>{`
+- [`app.js:8031`](../../app.js#L8031) — `$('dimensionOpacity').oninput=()=>{`
+- [`app.js:8034`](../../app.js#L8034) — `if(!faoMode) try {localStorage.setItem('velocivector-dimension-opacity',String(dimensionOpacity));} catch {}`
+- [`app.js:8037`](../../app.js#L8037) — `$('resetDimensionOpacity').onclick=()=>{`
+- [`app.js:8039`](../../app.js#L8039) — `if(!faoMode) try {localStorage.removeItem('velocivector-dimension-opacity');} catch {}`
+- [`app.js:8042`](../../app.js#L8042) — `$('resetKnot').onclick=()=>{`
+- [`app.js:8048`](../../app.js#L8048) — `document.addEventListener('focusin',event=>{`
+- [`app.js:8052`](../../app.js#L8052) — `document.addEventListener('focusout',event=>{`
+- [`app.js:8073`](../../app.js#L8073) — `window.addEventListener('keydown',e=>{`
+- [`app.js:8084`](../../app.js#L8084) — `const command=chord&&Object.keys(shortcuts).find(id=>shortcuts[id]===chord);`
+- [`app.js:8144`](../../app.js#L8144) — `const menu=menus.find(menu=>menu.open);`
+- [`app.js:8191`](../../app.js#L8191) — `function canRoundDrawing() {`
+- [`app.js:8196`](../../app.js#L8196) — `function updateGestureModifiers(e) {`
+- [`app.js:8208`](../../app.js#L8208) — `function refreshSnapPreview() {`
+- [`app.js:8214`](../../app.js#L8214) — `function resumeSnap() {suspendKey=null;suspended=false;refreshSnapPreview();}`
+- [`app.js:8215`](../../app.js#L8215) — `window.addEventListener('keyup',e=>{`
+- [`app.js:8222`](../../app.js#L8222) — `window.addEventListener('blur',()=>{`
+- [`app.js:8229`](../../app.js#L8229) — `window.addEventListener('beforeunload',e=>{if(dirty||tool==='bezier'&&points.length){e.preventDefault();e.returnValue='';}});`
+- [`app.js:8230`](../../app.js#L8230) — `function refreshInterfaceLanguage() {`
+- [`app.js:8260`](../../app.js#L8260) — `$('interfaceLanguage').onchange=event=>{`
+- [`app.js:8263`](../../app.js#L8263) — `window.addEventListener('languagechange',()=>{`
+- [`app.js:8283`](../../app.js#L8283) — `const value=JSON.parse(localStorage.getItem(toolDefaultsKey)??'{}');`
+- [`app.js:8286`](../../app.js#L8286) — `function toolDefault(id,fallback) {`
+- [`app.js:8289`](../../app.js#L8289) — `function applyToolDefaults(ids) {`
+- [`app.js:8301`](../../app.js#L8301) — `function applyModificationDefaults(type) {`
+- [`app.js:8309`](../../app.js#L8309) — `function syncGlobalToolDefaults(ids=globalDefaultFields) {`
+- [`app.js:8325`](../../app.js#L8325) — `function factoryFieldValue(field) {`
+- [`app.js:8330`](../../app.js#L8330) — `const initialGlobalFields=new Map(globalDefaultFields.map(id=>[$(id).id,['checkbox','radio'].includes($(id).type)?$(id).checked:$(id).value]));`
+- [`app.js:8333`](../../app.js#L8333) — `function newDefaultSelect(choices) {`
+- [`app.js:8338`](../../app.js#L8338) — `function defaultPreferenceControl(id) {`
+- [`app.js:8353`](../../app.js#L8353) — `const current=options.find(([key])=>toolDefault(key,false))?.[0]??options[0][0];`
+- [`app.js:8382`](../../app.js#L8382) — `function saveToolDefaultSettings(ids) {`
+- [`app.js:8383`](../../app.js#L8383) — `try {localStorage.setItem(toolDefaultsKey,JSON.stringify(toolDefaults));} catch {}`
+- [`app.js:8386`](../../app.js#L8386) — `function toolDefaultCategories() {`
+- [`app.js:8390`](../../app.js#L8390) — `const drawing=[...$('tools').querySelectorAll('[data-tool]')].map(button=>[definitions[button.dataset.tool][1],drawingByTool[button.dataset.tool]])`
+- [`app.js:8411`](../../app.js#L8411) — `function renderToolDefaults() {`
+- [`app.js:8427`](../../app.js#L8427) — `control.onchange=()=>{`
+- [`app.js:8437`](../../app.js#L8437) — `reset.onclick=()=>{`
+- [`app.js:8449`](../../app.js#L8449) — `$('resetToolDefaults').onclick=()=>{`
+- [`app.js:8457`](../../app.js#L8457) — `if(faoMode) document.addEventListener('DOMContentLoaded',async()=>{`
+- [`app.js:8460`](../../app.js#L8460) — `const script=name=>new Promise((resolve,reject)=>{`
+- [`app.js:8462`](../../app.js#L8462) — `tag.onload=resolve;tag.onerror=reject;document.head.append(tag);`
+
+## brand-preview.js
+
+- [`brand-preview.js:2`](../../brand-preview.js#L2) — `const BrandPreview=(()=>{`
+- [`brand-preview.js:6`](../../brand-preview.js#L6) — `function updateScale(time) {`
+- [`brand-preview.js:11`](../../brand-preview.js#L11) — `function animate(time) {`
+- [`brand-preview.js:15`](../../brand-preview.js#L15) — `function open() {`
+- [`brand-preview.js:26`](../../brand-preview.js#L26) — `function close() {`
+- [`brand-preview.js:34`](../../brand-preview.js#L34) — `document.getElementById('brandPreviewClose').onclick=close;`
+- [`brand-preview.js:35`](../../brand-preview.js#L35) — `brandPreview.addEventListener('cancel',event=>{event.preventDefault();close();});`
+- [`brand-preview.js:37`](../../brand-preview.js#L37) — `window.addEventListener(type,event=>{`
+- [`brand-preview.js:46`](../../brand-preview.js#L46) — `brandPreview.addEventListener(type,event=>{event.preventDefault();event.stopPropagation();});`
+- [`brand-preview.js:48`](../../brand-preview.js#L48) — `brandPreviewTarget.onclick=async()=>{`
+- [`brand-preview.js:72`](../../brand-preview.js#L72) — `function onTextApplied(content,previous) {`
+
+## constraints.js
+
+- [`constraints.js:2`](../../constraints.js#L2) — `const createFormal=(G,Edit)=>{`
+- [`constraints.js:10`](../../constraints.js#L10) — `const isDimension=c=>c?.type==='dimension';`
+- [`constraints.js:11`](../../constraints.js#L11) — `const isDriving=c=>!isDimension(c)||c.driven!==true;`
+- [`constraints.js:13`](../../constraints.js#L13) — `const key=ref=>ref.kind==='origin'?'origin/'+ref.name:[ref.id,ref.kind,ref.index].join('/');`
+- [`constraints.js:14`](../../constraints.js#L14) — `const sameRef=(a,b)=>key(a)===key(b);`
+- [`constraints.js:16`](../../constraints.js#L16) — `function vertices(e) {`
+- [`constraints.js:23`](../../constraints.js#L23) — `const points=e.segments.map(s=>Edit.ends(s)[0]);`
+- [`constraints.js:30`](../../constraints.js#L30) — `function theoreticalReferences(e,base=vertices(e)) {`
+- [`constraints.js:36`](../../constraints.js#L36) — `function referencePoints(e) {`
+- [`constraints.js:43`](../../constraints.js#L43) — `function referenceEdges(e) {`
+- [`constraints.js:48`](../../constraints.js#L48) — `const part=(e,index)=>referenceEdges(e)[index];`
+- [`constraints.js:51`](../../constraints.js#L51) — `const midpointRef=edge=>({id:edge.id,kind:'point',index:midpointIndex+edge.index});`
+- [`constraints.js:52`](../../constraints.js#L52) — `const isMidpointRef=ref=>ref.kind==='point'&&ref.index>=midpointIndex;`
+- [`constraints.js:53`](../../constraints.js#L53) — `const hasMidpoint=segment=>Boolean(segment&&(['line','arc','bezier'].includes(segment.type)||`
+- [`constraints.js:63`](../../constraints.js#L63) — `function resolve(entities,ref) {`
+- [`constraints.js:77`](../../constraints.js#L77) — `const line=e=>e?.type==='line';`
+- [`constraints.js:78`](../../constraints.js#L78) — `const round=e=>e?.type==='circle'||e?.type==='arc';`
+- [`constraints.js:79`](../../constraints.js#L79) — `const tangentSpan=e=>line(e)||e?.type==='arc'||e?.type==='bezier'||e?.type==='ellipse'&&e.s!==undefined;`
+- [`constraints.js:81`](../../constraints.js#L81) — `const trace=value=>value&&['line','circle','arc','bezier','ellipse'].includes(value.type);`
+- [`constraints.js:82`](../../constraints.js#L82) — `const isPointOnTrace=c=>c.type==='coincident'&&c.refs.some(r=>r.kind==='edge');`
+- [`constraints.js:83`](../../constraints.js#L83) — `function radialReference(entities,ref) {`
+- [`constraints.js:88`](../../constraints.js#L88) — `const center=theoreticalReferences(entity).find(entry=>entry.index===ref.index);`
+- [`constraints.js:92`](../../constraints.js#L92) — `function accepts(type,index,value,first) {`
+- [`constraints.js:102`](../../constraints.js#L102) — `function size(e) {return line(e)?G.dist(...e.p):e.r;}`
+- [`constraints.js:103`](../../constraints.js#L103) — `function displacePoint(p,axis) {`
+- [`constraints.js:107`](../../constraints.js#L107) — `function lockedValues(value) {`
+- [`constraints.js:112`](../../constraints.js#L112) — `function coincidenceProjection(support,position) {`
+- [`constraints.js:123`](../../constraints.js#L123) — `function residual(entities,c) {`
+- [`constraints.js:146`](../../constraints.js#L146) — `const values=c.refs.map(r=>resolve(entities,r));`
+- [`constraints.js:172`](../../constraints.js#L172) — `const distances=b.p.map(p=>signedDistance(a,p));`
+- [`constraints.js:231`](../../constraints.js#L231) — `const lineVector=e=>G.sub(e.p[1],e.p[0]);`
+- [`constraints.js:232`](../../constraints.js#L232) — `function bearingVector(edge) {`
+- [`constraints.js:238`](../../constraints.js#L238) — `function signedDistance(axis,p) {`
+- [`constraints.js:242`](../../constraints.js#L242) — `function segmentPairMode(first,second) {`
+- [`constraints.js:247`](../../constraints.js#L247) — `function angleLayout(geometry,rays) {`
+- [`constraints.js:256`](../../constraints.js#L256) — `function angleRays(geometry,position) {`
+- [`constraints.js:270`](../../constraints.js#L270) — `function dimensionGeometry(entities,c) {`
+- [`constraints.js:271`](../../constraints.js#L271) — `const values=c.refs.map(r=>resolve(entities,r));`
+- [`constraints.js:286`](../../constraints.js#L286) — `function dimensionValue(entities,c) {`
+- [`constraints.js:302`](../../constraints.js#L302) — `function linearDimensionMode(a,b,position,scale) {`
+- [`constraints.js:315`](../../constraints.js#L315) — `function make(type,refs,items) {`
+- [`constraints.js:317`](../../constraints.js#L317) — `const entities=new Map(items.map(e=>[e.id,e]));`
+- [`constraints.js:323`](../../constraints.js#L323) — `const values=refs.map(r=>resolve(entities,r));`
+- [`constraints.js:325`](../../constraints.js#L325) — `const origin=refs.find(r=>r.kind==='origin'), vertex=refs.find(r=>r.kind==='point');`
+- [`constraints.js:334`](../../constraints.js#L334) — `const first=a.findIndex(p=>b.some(q=>G.dist(p,q)<=tolerance));`
+- [`constraints.js:344`](../../constraints.js#L344) — `function satisfied(entities,c) {`
+- [`constraints.js:348`](../../constraints.js#L348) — `function equalSelection(entities,refs) {`
+- [`constraints.js:360`](../../constraints.js#L360) — `function signature(c) {`
+- [`constraints.js:366`](../../constraints.js#L366) — `function slotConstraints(entity,parts=G.slotParts(entity),includeArcEquality=true) {`
+- [`constraints.js:368`](../../constraints.js#L368) — `const edge=index=>({id:entity.id,kind:'edge',index});`
+- [`constraints.js:370`](../../constraints.js#L370) — `const tangent=parts.lines.flatMap(index=>[3,1].map(offset=>({`
+- [`constraints.js:373`](../../constraints.js#L373) — `const arcs=parts.lines.map(index=>edge((index+1)%4));`
+- [`constraints.js:376`](../../constraints.js#L376) — `function slotCenterline(entity,id,style) {`
+- [`constraints.js:377`](../../constraints.js#L377) — `const centers=theoreticalReferences(entity).filter(ref=>ref.part!==undefined);`
+- [`constraints.js:379`](../../constraints.js#L379) — `const line=G.withConstruction({id,layer:entity.layer,type:'line',p:centers.map(ref=>ref.q)},style);`
+- [`constraints.js:380`](../../constraints.js#L380) — `const constraints=centers.map(({index},end)=>({type:'coincident',refs:[`
+- [`constraints.js:385`](../../constraints.js#L385) — `function protectedSlot(entity,constraints) {`
+- [`constraints.js:389`](../../constraints.js#L389) — `const existing=new Set(constraints.filter(c=>c.refs.some(ref=>ref.id===entity.id)).map(signature));`
+- [`constraints.js:392`](../../constraints.js#L392) — `function shapeConstraints(entity,tool) {`
+- [`constraints.js:396`](../../constraints.js#L396) — `const edge=index=>({id:entity.id,kind:'edge',index});`
+- [`constraints.js:397`](../../constraints.js#L397) — `const pair=(type,i,j)=>({type,refs:[edge(i),edge(j)]});`
+- [`constraints.js:399`](../../constraints.js#L399) — `const corners=[0,1,2].map(i=>pair('perpendicular',i,i+1));`
+- [`constraints.js:415`](../../constraints.js#L415) — `function valid(items,constraints) {`
+- [`constraints.js:417`](../../constraints.js#L417) — `const entities=new Map(items.map(e=>[e.id,e]));`
+- [`constraints.js:419`](../../constraints.js#L419) — `const refsValid=c=>Array.isArray(c.refs)&&c.refs.every(r=>r&&(r.kind==='origin'?`
+- [`constraints.js:438`](../../constraints.js#L438) — `function pointChanged(entity,index,p) {`
+- [`constraints.js:449`](../../constraints.js#L449) — `function coordinates(entity,slot) {`
+- [`constraints.js:473`](../../constraints.js#L473) — `const p=e.p.map(v=>v.slice());p[i][j]=n;return {...e,p};`
+- [`constraints.js:493`](../../constraints.js#L493) — `function validGeometry(e) {`
+- [`constraints.js:497`](../../constraints.js#L497) — `function touches(entities,c) {`
+- [`constraints.js:501`](../../constraints.js#L501) — `const onArc=(arc,p)=>{`
+- [`constraints.js:519`](../../constraints.js#L519) — `function solvePositiveSystem(matrix,rhs) {`
+- [`constraints.js:540`](../../constraints.js#L540) — `function solveSparseNormal(rows,diagonal,rhs,damping) {`
+- [`constraints.js:542`](../../constraints.js#L542) — `const regularizer=diagonal.map(value=>damping*Math.max(1,value));`
+- [`constraints.js:543`](../../constraints.js#L543) — `const dot=(a,b)=>a.reduce((sum,value,i)=>sum+value*b[i],0);`
+- [`constraints.js:544`](../../constraints.js#L544) — `const multiply=vector=>{`
+- [`constraints.js:545`](../../constraints.js#L545) — `const result=regularizer.map((value,i)=>value*vector[i]);`
+- [`constraints.js:547`](../../constraints.js#L547) — `const product=row.reduce((sum,[i,value])=>sum+value*vector[i],0);`
+- [`constraints.js:553`](../../constraints.js#L553) — `const precondition=()=>residual.map((value,i)=>value/(diagonal[i]+regularizer[i]));`
+- [`constraints.js:572`](../../constraints.js#L572) — `function solveTogether(items,start,constraints,fixed,slots,epsilon,maxPasses,expired) {`
+- [`constraints.js:582`](../../constraints.js#L582) — `const evaluate=map=>constraints.map(c=>residual(map,c));`
+- [`constraints.js:583`](../../constraints.js#L583) — `const finite=errors=>errors.every(row=>row&&row.every(Number.isFinite));`
+- [`constraints.js:584`](../../constraints.js#L584) — `const energy=errors=>errors.reduce((total,row)=>total+row.reduce((sum,n)=>sum+n*n,0),0);`
+- [`constraints.js:585`](../../constraints.js#L585) — `const winding=new Map(items.filter(e=>ids.has(e.id)&&e.closed).map(e=>[e.id,contourWinding(e)]));`
+- [`constraints.js:603`](../../constraints.js#L603) — `const rows=errors.map(error=>error.map(()=>[]));`
+- [`constraints.js:623`](../../constraints.js#L623) — `const dense=n<=96, normal=dense?Array.from({length:n},()=>new Float64Array(n)):null;`
+- [`constraints.js:636`](../../constraints.js#L636) — `const delta=dense?solvePositiveSystem(normal.map((row,i)=>{`
+- [`constraints.js:669`](../../constraints.js#L669) — `function solve(items,constraints,anchored=new Set(),{deadline=Infinity,maxPasses=100,epsilon=tolerance,coupled=deadline===Infinity}={}) {`
+- [`constraints.js:672`](../../constraints.js#L672) — `const expired=deadline===Infinity?()=>false:()=>performance.now()>=deadline;`
+- [`constraints.js:674`](../../constraints.js#L674) — `const entities=new Map(items.map(e=>[e.id,e]));`
+- [`constraints.js:697`](../../constraints.js#L697) — `const relation=constraints[0], edge=relation.refs.find(ref=>ref.kind==='edge');`
+- [`constraints.js:698`](../../constraints.js#L698) — `const vertex=relation.refs.find(ref=>ref.kind==='point');`
+- [`constraints.js:717`](../../constraints.js#L717) — `const magnitude=v=>Math.max(...v.map(Math.abs));`
+- [`constraints.js:754`](../../constraints.js#L754) — `const norm=gradient.reduce((sum,v)=>sum+v.derivative**2,0);`
+- [`constraints.js:756`](../../constraints.js#L756) — `const originals=new Map(gradient.map(({id})=>[id,entities.get(id)]));`
+- [`constraints.js:774`](../../constraints.js#L774) — `function solveDimension(items,constraints,dimension,anchored=new Set(),options) {`
+- [`constraints.js:775`](../../constraints.js#L775) — `const involved=new Set(constraints.flatMap(c=>c.refs.map(ref=>ref.id)));`
+- [`constraints.js:781`](../../constraints.js#L781) — `const requested=dimension.refs.find(ref=>ref.id===item.id&&ref.kind==='edge'&&bearingVector(edges[ref.index]));`
+- [`constraints.js:789`](../../constraints.js#L789) — `const dimensionIds=new Set(dimension.refs.map(ref=>ref.id));`
+- [`constraints.js:790`](../../constraints.js#L790) — `const neighbors=bearings.filter(c=>!dimensionIds.has(c.refs[0].id));`
+- [`constraints.js:791`](../../constraints.js#L791) — `const attempt=fixed=>{`
+- [`constraints.js:805`](../../constraints.js#L805) — `function solveArcEndpoint(items,constraints,entity,index,target,options={}) {`
+- [`constraints.js:813`](../../constraints.js#L813) — `const withArc=arc=>items.map(e=>e.id===entity.id?arc:e);`
+- [`constraints.js:814`](../../constraints.js#L814) — `const hasCenterRelation=group.some(c=>c.refs.some(r=>r.id===entity.id&&r.kind==='point'&&r.index===2));`
+- [`constraints.js:819`](../../constraints.js#L819) — `const valid=solution=>{`
+- [`constraints.js:821`](../../constraints.js#L821) — `const arc=solution.find(e=>e.id===entity.id);`
+- [`constraints.js:843`](../../constraints.js#L843) — `function automatic(before,items,constraints,origins=()=>[]) {`
+- [`constraints.js:844`](../../constraints.js#L844) — `const old=new Map(before.map(e=>[e.id,e]));`
+- [`constraints.js:885`](../../constraints.js#L885) — `function movementRelations(before,items,constraints,visible=()=>true,visibleEdge=()=>true) {`
+- [`constraints.js:886`](../../constraints.js#L886) — `const old=new Map(before.map(e=>[e.id,e])), current=new Map(items.map(e=>[e.id,e]));`
+- [`constraints.js:888`](../../constraints.js#L888) — `const add=c=>{`
+- [`constraints.js:894`](../../constraints.js#L894) — `const cell=p=>p.map(value=>Math.floor(value/tolerance));`
+- [`constraints.js:895`](../../constraints.js#L895) — `function node(p,ref,kind,changed,layer) {`
+- [`constraints.js:912`](../../constraints.js#L912) — `const moving=changed&&(!line(previousEdge)||edge.p.some((p,i)=>G.dist(p,previousEdge.p[i])>G.eps));`
+- [`constraints.js:934`](../../constraints.js#L934) — `const prior=c.refs.map(ref=>resolve(old,ref));`
+- [`constraints.js:944`](../../constraints.js#L944) — `function connected(constraints,ids) {`
+- [`constraints.js:960`](../../constraints.js#L960) — `function dimensionCanDrive(items,constraints,dimension) {`
+- [`constraints.js:962`](../../constraints.js#L962) — `const existing=connected(constraints,dimension.refs.map(r=>r.id));`
+- [`constraints.js:965`](../../constraints.js#L965) — `const ids=new Set([...existing,dimension].flatMap(c=>c.refs.map(r=>r.id)));`
+- [`constraints.js:966`](../../constraints.js#L966) — `const group=items.filter(e=>ids.has(e.id));`
+- [`constraints.js:968`](../../constraints.js#L968) — `const targets=[dimension.value+step,dimension.value-step].filter(value=>dimension.mode==='angle'?value>0&&value<180:value>=0);`
+- [`constraints.js:971`](../../constraints.js#L971) — `function contourWinding(entity) {`
+- [`constraints.js:977`](../../constraints.js#L977) — `const vectors=points.map(p=>G.sub(p,first));`
+- [`constraints.js:978`](../../constraints.js#L978) — `const extent=vectors.reduce((m,p)=>Math.max(m,Math.abs(p[0]),Math.abs(p[1])),0);`
+- [`constraints.js:980`](../../constraints.js#L980) — `const area=vectors.slice(1).reduce((sum,p,i)=>sum+G.cross(vectors[i],p),0)/(extent*extent);`
+- [`constraints.js:983`](../../constraints.js#L983) — `function contactDirection(items,relation) {`
+- [`constraints.js:984`](../../constraints.js#L984) — `const directions=relation.refs.map((ref,i)=>{`
+- [`constraints.js:993`](../../constraints.js#L993) — `function preservesContourOrientation(before,after,constraints) {`
+- [`constraints.js:994`](../../constraints.js#L994) — `const constrained=new Set(constraints.flatMap(c=>c.refs.map(r=>r.id)));`
+- [`constraints.js:995`](../../constraints.js#L995) — `const old=new Map(before.filter(e=>constrained.has(e.id)).map(e=>[e.id,e]));`
+- [`constraints.js:996`](../../constraints.js#L996) — `const next=new Map(after.filter(e=>constrained.has(e.id)).map(e=>[e.id,e]));`
+- [`constraints.js:1005`](../../constraints.js#L1005) — `const originals=new Map(before.filter(e=>e.closed&&constrained.has(e.id)).map(e=>[e.id,e]));`
+- [`constraints.js:1014`](../../constraints.js#L1014) — `function mapReference(old,current,ids,ref) {`
+- [`constraints.js:1016`](../../constraints.js#L1016) — `const near=(a,b)=>G.dist(a,b)<=tolerance;`
+- [`constraints.js:1024`](../../constraints.js#L1024) — `const isTheoretical=ref.kind==='point'&&theoreticalReferences(old.get(ref.id)).some(p=>p.index===ref.index);`
+- [`constraints.js:1026`](../../constraints.js#L1026) — `const midpointEdge=sourceSegment?referenceEdges(entity).findIndex(p=>{`
+- [`constraints.js:1044`](../../constraints.js#L1044) — `function solveResize(items,constraints,targets) {`
+- [`constraints.js:1045`](../../constraints.js#L1045) — `const original=new Map(items.map(e=>[e.id,e]));`
+- [`constraints.js:1046`](../../constraints.js#L1046) — `const preserves=solved=>solved&&preservesContourOrientation(items,solved,constraints)&&`
+- [`constraints.js:1048`](../../constraints.js#L1048) — `const tangentChain=constraints.filter(c=>c.type==='tangent'&&c.contact).length>=2;`
+- [`constraints.js:1050`](../../constraints.js#L1050) — `const solveStep=(seed,relations,dimensions)=>{`
+- [`constraints.js:1053`](../../constraints.js#L1053) — `const anchored=new Set(dimension.mode==='pointDistance'?dimension.refs.filter(r=>r.kind==='edge').map(r=>r.id):`
+- [`constraints.js:1057`](../../constraints.js#L1057) — `const startValues=targets.map(c=>dimensionValue(original,c)??c.value);`
+- [`constraints.js:1058`](../../constraints.js#L1058) — `const change=Math.max(...targets.map((c,i)=>Math.abs(c.value-startValues[i])/Math.max(1,Math.abs(startValues[i]))));`
+- [`constraints.js:1064`](../../constraints.js#L1064) — `const indices=new Map(targets.map((target,i)=>[target,i]));`
+- [`constraints.js:1069`](../../constraints.js#L1069) — `const stage=targets.map((c,i)=>fraction===1?c:{...c,value:startValues[i]+(c.value-startValues[i])*fraction});`
+- [`constraints.js:1070`](../../constraints.js#L1070) — `const relations=constraints.map(c=>indices.has(c)?stage[indices.get(c)]:c);`
+- [`constraints.js:1083`](../../constraints.js#L1083) — `function remapReference(before,after,ids,ref) {`
+- [`constraints.js:1086`](../../constraints.js#L1086) — `function remap(before,after,constraints,ids) {`
+- [`constraints.js:1087`](../../constraints.js#L1087) — `const old=before instanceof Map?before:new Map(before.map(e=>[e.id,e]));`
+- [`constraints.js:1088`](../../constraints.js#L1088) — `const current=after instanceof Map?after:new Map(after.map(e=>[e.id,e]));`
+- [`constraints.js:1089`](../../constraints.js#L1089) — `const near=(a,b)=>G.dist(a,b)<=tolerance;`
+- [`constraints.js:1101`](../../constraints.js#L1101) — `const contact=c.contact.map((index,i)=>{`
+- [`constraints.js:1109`](../../constraints.js#L1109) — `const rays=c.rays.map((ray,i)=>G.dot(lineVector(resolve(old,c.refs[i])),lineVector(resolve(current,refs[i])))<0?-ray:ray);`
+- [`constraints.js:1115`](../../constraints.js#L1115) — `function closeTraces(before,items,pairs,previousConstraints,identify) {`
+- [`constraints.js:1118`](../../constraints.js#L1118) — `const ids=new Set(items.map(e=>e.id));`
+- [`constraints.js:1119`](../../constraints.js#L1119) — `const byId=new Map(adjusted.map(e=>[e.id,e]));`
+- [`constraints.js:1120`](../../constraints.js#L1120) — `const base=before.map(e=>byId.get(e.id)??e).concat(attachments.map(({connector})=>connector));`
+- [`constraints.js:1121`](../../constraints.js#L1121) — `const replacements=new Map(joined.map(e=>[e.id,e]));`
+- [`constraints.js:1122`](../../constraints.js#L1122) — `const entities=before.flatMap(e=>ids.has(e.id)?replacements.has(e.id)?[replacements.get(e.id)]:[]:[e])`
+- [`constraints.js:1125`](../../constraints.js#L1125) — `const adjustedById=new Map(base.map(e=>[e.id,e]));`
+- [`constraints.js:1126`](../../constraints.js#L1126) — `const after=new Map(entities.map(e=>[e.id,e])), lost=[], constraints=[];`
+- [`constraints.js:1127`](../../constraints.js#L1127) — `const affected=new Set(before.filter(e=>after.get(e.id)!==e).map(e=>e.id));`
+- [`constraints.js:1130`](../../constraints.js#L1130) — `const mapped=c.refs.some(ref=>closed.has(ref.id))||!satisfied(adjustedById,c)?null:`
+- [`constraints.js:1138`](../../constraints.js#L1138) — `const supports=refs.map(ref=>remapReference(base,entities,mergedIds,ref));`
+- [`constraints.js:1139`](../../constraints.js#L1139) — `const tangencies=arc&&supports.every(Boolean)?supports.map(ref=>make('tangent',[ref,arc],entities)):null;`
+
+## cursors.js
+
+- [`cursors.js:2`](../../cursors.js#L2) — `const CursorProfiles=(()=>{`
+- [`cursors.js:57`](../../cursors.js#L57) — `const isColor=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);`
+- [`cursors.js:58`](../../cursors.js#L58) — `function normalize(raw) {`
+- [`cursors.js:68`](../../cursors.js#L68) — `function image(name,color,rotation=0) {`
+- [`cursors.js:81`](../../cursors.js#L81) — `function css(behavior,tool,rotation,preferences,fallback) {`
+- [`cursors.js:86`](../../cursors.js#L86) — `function precisionCss(tool,preferences) {`
+- [`cursors.js:94`](../../cursors.js#L94) — `const SnapIndicators=(()=>{`
+- [`cursors.js:110`](../../cursors.js#L110) — `function image(kind,color) {`
+- [`cursors.js:121`](../../cursors.js#L121) — `function normalize(saved) {`
+- [`cursors.js:122`](../../cursors.js#L122) — `const enabled=Object.fromEntries(Object.keys(labels).map(key=>[key,saved?.enabled?.[key]!==false]));`
+- [`cursors.js:125`](../../cursors.js#L125) — `function distanceTo(segment,p) {`
+- [`cursors.js:130`](../../cursors.js#L130) — `function placement(pointer,viewport,paths,count,preferred,previous) {`
+- [`cursors.js:132`](../../cursors.js#L132) — `const choices=Object.entries(corners).map(([corner,[sx,sy]])=>{`
+
+## dimension-table.js
+
+- [`dimension-table.js:2`](../../dimension-table.js#L2) — `const DimensionTable=(()=>{`
+- [`dimension-table.js:7`](../../dimension-table.js#L7) — `const normalize=name=>String(name??'').toUpperCase();`
+- [`dimension-table.js:8`](../../dimension-table.js#L8) — `const validName=name=>/^[A-Za-z_][A-Za-z_0-9]{0,63}$/.test(name??'');`
+- [`dimension-table.js:9`](../../dimension-table.js#L9) — `const validValue=(c,v)=>Number.isFinite(v)&&v>=0&&(c.mode!=='angle'||v>0&&v<180)&&`
+- [`dimension-table.js:11`](../../dimension-table.js#L11) — `const take=doc=>(doc.constraints??[]).filter(F.isDimension);`
+- [`dimension-table.js:12`](../../dimension-table.js#L12) — `function assign(doc) {`
+- [`dimension-table.js:18`](../../dimension-table.js#L18) — `const constraints=doc.constraints.map(c=>{`
+- [`dimension-table.js:34`](../../dimension-table.js#L34) — `function rows(doc) {`
+- [`dimension-table.js:35`](../../dimension-table.js#L35) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`dimension-table.js:39`](../../dimension-table.js#L39) — `function values(doc) {return new Map(rows(doc).map(row=>[normalize(row.name),row.value]));}`
+- [`dimension-table.js:40`](../../dimension-table.js#L40) — `function compute(constraints,items) {`
+- [`dimension-table.js:41`](../../dimension-table.js#L41) — `const map=new Map(items.map(entity=>[entity.id,entity]));`
+- [`dimension-table.js:42`](../../dimension-table.js#L42) — `const index=new Map(constraints.filter(F.isDimension).map(c=>[normalize(c.dimensionName),c]));`
+- [`dimension-table.js:44`](../../dimension-table.js#L44) — `function evaluate(name) {`
+- [`dimension-table.js:61`](../../dimension-table.js#L61) — `function reconcile(doc,staged=[]) {`
+- [`dimension-table.js:68`](../../dimension-table.js#L68) — `const targets=computed.filter((c,i)=>F.isDimension(c)&&!c.driven&&(c!==constraints[i]||forced.has(c.dimensionId)));`
+- [`dimension-table.js:71`](../../dimension-table.js#L71) — `const related=F.connected(computed,targets.flatMap(c=>c.refs.map(ref=>ref.id)));`
+- [`dimension-table.js:79`](../../dimension-table.js#L79) — `function restoreMissing(before,next) {`
+- [`dimension-table.js:80`](../../dimension-table.js#L80) — `const present=new Set(take(next).map(c=>normalize(c.dimensionName)));`
+- [`dimension-table.js:81`](../../dimension-table.js#L81) — `const removed=take(before).filter(c=>!present.has(normalize(c.dimensionName)));`
+- [`dimension-table.js:84`](../../dimension-table.js#L84) — `const constraints=next.constraints?.map(c=>{`
+- [`dimension-table.js:91`](../../dimension-table.js#L91) — `function edit(doc,edits) {`
+- [`dimension-table.js:94`](../../dimension-table.js#L94) — `const byId=new Map(edits.map(edit=>[edit.id,edit]));`
+- [`dimension-table.js:101`](../../dimension-table.js#L101) — `const constraints=doc.constraints.map(c=>{`
+- [`dimension-table.js:106`](../../dimension-table.js#L106) — `const expression=input&&N.references(input).some(n=>renames.has(normalize(n))&&renames.get(normalize(n))!==n)?`
+- [`dimension-table.js:113`](../../dimension-table.js#L113) — `function rebase(incoming,existing,factor=1) {`
+- [`dimension-table.js:114`](../../dimension-table.js#L114) — `const byName=new Map(incoming.filter(F.isDimension).map(c=>[normalize(c.dimensionName),c]));`
+- [`dimension-table.js:115`](../../dimension-table.js#L115) — `const names=new Set(take(existing).map(c=>normalize(c.dimensionName)));`
+- [`dimension-table.js:116`](../../dimension-table.js#L116) — `const ids=new Set(take(existing).map(c=>c.dimensionId));`
+- [`dimension-table.js:119`](../../dimension-table.js#L119) — `const result=incoming.map(c=>{`
+- [`dimension-table.js:131`](../../dimension-table.js#L131) — `const expression=N.rewrite(c.expression,n=>{`
+- [`dimension-table.js:141`](../../dimension-table.js#L141) — `const CSV=value=>'"'+String(value).replaceAll('"','""')+'"';`
+- [`dimension-table.js:142`](../../dimension-table.js#L142) — `const csv=doc=>[headers.join(','),...rows(doc).map(r=>`
+- [`dimension-table.js:144`](../../dimension-table.js#L144) — `function readCsv(raw) {`
+
+## editing.js
+
+- [`editing.js:2`](../../editing.js#L2) — `const createEdit=()=>{`
+- [`editing.js:6`](../../editing.js#L6) — `const orientations=division=>Array.from({length:division},(_,i)=>i*(360/division));`
+- [`editing.js:7`](../../editing.js#L7) — `const degrees=value=>typeof value==='number'?value:value?.degrees;`
+- [`editing.js:8`](../../editing.js#L8) — `const bearing=part=>{`
+- [`editing.js:12`](../../editing.js#L12) — `const axis=degrees=>g.polar([0,0],1,degrees*Math.PI/180);`
+- [`editing.js:13`](../../editing.js#L13) — `const same=(a,b)=>g.dist(a,b)<=g.eps;`
+- [`editing.js:14`](../../editing.js#L14) — `const ends=e=>e.p?[e.p[0],e.p.at(-1)]:e.type==='ellipse'?[g.controls(e,e.t),g.controls(e,e.t+e.s)]:`
+- [`editing.js:17`](../../editing.js#L17) — `function edges(e) {`
+- [`editing.js:24`](../../editing.js#L24) — `function filletLines(first,second,radius,allowExactTrim=false) {`
+- [`editing.js:28`](../../editing.js#L28) — `const vectors=[first,second].map(({part,end})=>g.sub(part.p[1-end],vertex));`
+- [`editing.js:29`](../../editing.js#L29) — `const lengths=vectors.map(vector=>Math.hypot(...vector));`
+- [`editing.js:42`](../../editing.js#L42) — `const lines=[first,second].map(({part,end},i)=>lengths[i]-setback<=limit?null:`
+- [`editing.js:47`](../../editing.js#L47) — `function contour(e) {`
+- [`editing.js:52`](../../editing.js#L52) — `function isClosed(entity) {`
+- [`editing.js:56`](../../editing.js#L56) — `function closurePairs(entities,maximum,method='contact') {`
+- [`editing.js:57`](../../editing.js#L57) — `const endpoints=entities.filter(e=>!isClosed(e)).flatMap(entity=>{`
+- [`editing.js:64`](../../editing.js#L64) — `const step=maximum+g.eps, bucket=q=>q.map(v=>Math.floor(v/step));`
+- [`editing.js:71`](../../editing.js#L71) — `function nearby(q) {`
+- [`editing.js:99`](../../editing.js#L99) — `function section(part,from,to) {`
+- [`editing.js:113`](../../editing.js#L113) — `function closureJunction(pair,maximum,method) {`
+- [`editing.js:122`](../../editing.js#L122) — `const parameters=start.map(t=>t+(t?extension:-extension));`
+- [`editing.js:125`](../../editing.js#L125) — `const endpoints=[a,b], speeds=endpoints.map(({part,end})=>Math.hypot(...g.traceDerivative(part,end)));`
+- [`editing.js:127`](../../editing.js#L127) — `const limits=endpoints.map(({end},i)=>{`
+- [`editing.js:131`](../../editing.js#L131) — `const bound=(t,i)=>Math.max(limits[i][0],Math.min(limits[i][1],t));`
+- [`editing.js:132`](../../editing.js#L132) — `const evaluate=t=>endpoints.map(({part},i)=>g.traceAt(part,t[i]));`
+- [`editing.js:133`](../../editing.js#L133) — `const fits=(t,points)=>points.every((p,i)=>g.dist(p,endpoints[i].q)<=maximum+g.eps&&`
+- [`editing.js:140`](../../editing.js#L140) — `const t=start.map((value,i)=>value+g.dot(g.sub(pair.target,endpoints[i].q),i?v:u)/speeds[i]**2);`
+- [`editing.js:149`](../../editing.js#L149) — `const t=endpoints.map(({part,end})=>{`
+- [`editing.js:156`](../../editing.js#L156) — `const unit=v=>g.mul(v,1/Math.hypot(...v));`
+- [`editing.js:157`](../../editing.js#L157) — `const fillet=(t,points)=>{`
+- [`editing.js:162`](../../editing.js#L162) — `const error=t=>{`
+- [`editing.js:166`](../../editing.js#L166) — `const inset=start.map((t,i)=>bound(t+(t?-1:1)*maximum*.35/speeds[i],i));`
+- [`editing.js:177`](../../editing.js#L177) — `const travel=points.reduce((sum,p,j)=>sum+g.dist(p,endpoints[j].q),0);`
+- [`editing.js:195`](../../editing.js#L195) — `const travel=points.reduce((sum,p,j)=>sum+g.dist(p,endpoints[j].q),0);`
+- [`editing.js:200`](../../editing.js#L200) — `const gradient=t.map((value,j)=>{`
+- [`editing.js:213`](../../editing.js#L213) — `function closeConnections(entities,pairs,identify) {`
+- [`editing.js:237`](../../editing.js#L237) — `const adjusted=entities.map(entity=>{`
+- [`editing.js:240`](../../editing.js#L240) — `const updated=parts.map((part,index)=>{`
+- [`editing.js:259`](../../editing.js#L259) — `const joined=joinContours(adjusted,[...modified].filter(id=>!closed.has(id)));`
+- [`editing.js:263`](../../editing.js#L263) — `function joinContours(entities,changed) {`
+- [`editing.js:264`](../../editing.js#L264) — `const active=new Map(entities.map(e=>[e.id,e]));`
+- [`editing.js:267`](../../editing.js#L267) — `function view(e) {`
+- [`editing.js:271`](../../editing.js#L271) — `function candidates(entity,point) {`
+- [`editing.js:281`](../../editing.js#L281) — `function merged(entity,first,second,closed) {`
+- [`editing.js:304`](../../editing.js#L304) — `const link=info.points.map((point,end)=>({end,matches:candidates(entity,point)}))`
+- [`editing.js:321`](../../editing.js#L321) — `function removeSegments(entity,removed) {`
+- [`editing.js:323`](../../editing.js#L323) — `const removedIndex=parts.findIndex((_,i)=>removed.has(i));`
+- [`editing.js:335`](../../editing.js#L335) — `const segments=indices.map(i=>parts[i]);`
+- [`editing.js:346`](../../editing.js#L346) — `function crossingParts(entity,lo,hi,scale,showConstruction=true) {`
+- [`editing.js:348`](../../editing.js#L348) — `const inside=p=>p.every((v,i)=>v>=lo[i]&&v<=hi[i]);`
+- [`editing.js:349`](../../editing.js#L349) — `const crosses=(p,q)=>{`
+- [`editing.js:363`](../../editing.js#L363) — `function selectedRuns(entity,indices) {`
+- [`editing.js:365`](../../editing.js#L365) — `const omitted=new Set(g.strokeParts(entity).flatMap((_,index)=>indices.has(index)?[]:[index]));`
+- [`editing.js:368`](../../editing.js#L368) — `function transformParts(entity,indices,mapPart) {`
+- [`editing.js:370`](../../editing.js#L370) — `const mapped=new Map([...indices].map(i=>[i,mapPart(parts[i])]));`
+- [`editing.js:372`](../../editing.js#L372) — `const moves=[...mapped].flatMap(([i,part])=>ends(parts[i]).map((p,j)=>[p,ends(part)[j]]));`
+- [`editing.js:385`](../../editing.js#L385) — `function splitStroke(part,t) {`
+- [`editing.js:389`](../../editing.js#L389) — `const lerp=(a,b)=>g.add(a,g.mul(g.sub(b,a),t));`
+- [`editing.js:397`](../../editing.js#L397) — `function trimInterval(part,from,to) {`
+- [`editing.js:408`](../../editing.js#L408) — `function trimContours(entity,cuts) {`
+- [`editing.js:425`](../../editing.js#L425) — `const intervals=(ranges.get(index)??[]).sort((a,b)=>a[0]-b[0]);`
+- [`editing.js:427`](../../editing.js#L427) — `const keep=(from,to)=>{`
+- [`editing.js:449`](../../editing.js#L449) — `let result=run.length===1?{...run[0].part}:{type:'path',segments:run.map(e=>e.part),closed:false};`
+- [`editing.js:457`](../../editing.js#L457) — `function trimBounds(position,intersections,cyclic) {`
+- [`editing.js:458`](../../editing.js#L458) — `const stops=[...new Set(intersections)].sort((a,b)=>a-b);`
+- [`editing.js:460`](../../editing.js#L460) — `const before=stops.findLast(t=>t<=position), after=stops.find(t=>t>position);`
+- [`editing.js:463`](../../editing.js#L463) — `function trimAlong(parts,index,t,closed,stops,visible) {`
+- [`editing.js:465`](../../editing.js#L465) — `const at=i=>((i%count)+count)%count;`
+- [`editing.js:466`](../../editing.js#L466) — `function limit(direction) {`
+- [`editing.js:473`](../../editing.js#L473) — `const stop=direction<0?candidates.findLast(item=>item.t<=cursor):`
+- [`editing.js:494`](../../editing.js#L494) — `function endpointContacts(a,b,tolerance) {`
+- [`editing.js:495`](../../editing.js#L495) — `const project=(point,part)=>{`
+- [`editing.js:505`](../../editing.js#L505) — `function crossingNear(a,b,p,tolerance) {`
+- [`editing.js:512`](../../editing.js#L512) — `const limit=x=>Math.max(0,Math.min(1,x));`
+- [`editing.js:513`](../../editing.js#L513) — `const derivative=(part,x)=>{`
+- [`editing.js:528`](../../editing.js#L528) — `function curveIntersections(a,b) {`
+- [`editing.js:529`](../../editing.js#L529) — `const box=part=>{`
+- [`editing.js:539`](../../editing.js#L539) — `const round=e=>e.type==='arc'||e.type==='circle';`
+- [`editing.js:550`](../../editing.js#L550) — `const sampled=part=>{`
+- [`editing.js:565`](../../editing.js#L565) — `function offsetTrace(entity,distance,side,precision=.02) {`
+- [`editing.js:575`](../../editing.js#L575) — `const points=trace.filter((p,i)=>!i||g.dist(p,trace[i-1])>g.eps);`
+- [`editing.js:578`](../../editing.js#L578) — `const vectors=points.map(p=>g.sub(p,points[0]));`
+- [`editing.js:579`](../../editing.js#L579) — `const winding=closed?Math.sign(vectors.reduce((sum,p,i)=>sum+g.cross(p,vectors[(i+1)%vectors.length]),0)):1;`
+- [`editing.js:582`](../../editing.js#L582) — `const edges=points.slice(0,closed?points.length:-1).map((a,i)=>{`
+- [`editing.js:587`](../../editing.js#L587) — `const convex=closed&&edges.every((e,i)=>g.cross(e.v,edges[(i+1)%edges.length].v)*winding>=-g.eps);`
+- [`editing.js:600`](../../editing.js#L600) — `const relative=result.map(p=>g.sub(p,result[0]));`
+- [`editing.js:601`](../../editing.js#L601) — `const area=relative.reduce((sum,p,i)=>sum+g.cross(p,relative[(i+1)%relative.length]),0);`
+- [`editing.js:615`](../../editing.js#L615) — `function valid(e) {`
+- [`editing.js:627`](../../editing.js#L627) — `function changedVertices(entities,moves) {`
+- [`editing.js:628`](../../editing.js#L628) — `const locate=p=>moves.findIndex(([from])=>same(from,p));`
+- [`editing.js:629`](../../editing.js#L629) — `const map=p=>moves[locate(p)]?.[1]??p;`
+- [`editing.js:635`](../../editing.js#L635) — `const next=parts.map(part=>{`
+- [`editing.js:648`](../../editing.js#L648) — `const map=point=>{`
+- [`editing.js:666`](../../editing.js#L666) — `function translationVertices(entities,entity,index,formalEdges=[]) {`
+- [`editing.js:689`](../../editing.js#L689) — `function drag(entities,points,delta,matchEndpoint=false) {`
+- [`editing.js:693`](../../editing.js#L693) — `const pivots=entities.flatMap(e=>edges(e).flatMap(part=>{`
+
+## formats.js
+
+- [`formats.js:2`](../../formats.js#L2) — `const createFormats=()=>{`
+- [`formats.js:8`](../../formats.js#L8) — `const empty = () => ({version:1,units:4,layers:[{name:'0',color:'#000000',visible:true}],entities:[]});`
+- [`formats.js:9`](../../formats.js#L9) — `function rasterMime(bytes) {`
+- [`formats.js:10`](../../formats.js#L10) — `const text=(start,count)=>String.fromCharCode(...bytes.subarray(start,start+count));`
+- [`formats.js:23`](../../formats.js#L23) — `function rasterHeader(source) {`
+- [`formats.js:31`](../../formats.js#L31) — `const bytes=Uint8Array.from(atob(encoded.slice(0,344)),char=>char.charCodeAt(0));`
+- [`formats.js:35`](../../formats.js#L35) — `function pngSize(source) {`
+- [`formats.js:43`](../../formats.js#L43) — `const rasterSource=image=>image.source??image.png;`
+- [`formats.js:44`](../../formats.js#L44) — `function validRasterPlacement(image) {`
+- [`formats.js:52`](../../formats.js#L52) — `function rasterContains(image,point) {`
+- [`formats.js:60`](../../formats.js#L60) — `function transformRaster(image,pivot,factor=1,degrees=0) {`
+- [`formats.js:66`](../../formats.js#L66) — `function native(raw) {`
+- [`formats.js:70`](../../formats.js#L70) — `function validateNative(doc) {`
+- [`formats.js:118`](../../formats.js#L118) — `const items=new Map(doc.entities.map(entity=>[entity.id,entity]));`
+- [`formats.js:131`](../../formats.js#L131) — `const entities=new Map(doc.entities.map(e=>[e.id,e]));`
+- [`formats.js:132`](../../formats.js#L132) — `const originsByLayer=new Map(doc.layers.map(l=>[l.name,l.origins??[]]));`
+- [`formats.js:134`](../../formats.js#L134) — `const target=c.origin==='POA'?[0,0]:originsByLayer.get(entities.get(c.refs[0].id)?.layer)?.find(o=>o.name===c.origin)?.target;`
+- [`formats.js:139`](../../formats.js#L139) — `const target=ref.name==='POA'?[0,0]:originsByLayer.get(c.layer)?.find(o=>o.name===ref.name)?.target;`
+- [`formats.js:146`](../../formats.js#L146) — `function dxfBytes(text) {`
+- [`formats.js:147`](../../formats.js#L147) — `const upper=new TextDecoder('windows-1252').decode(Uint8Array.from({length:128},(_,i)=>i+128));`
+- [`formats.js:148`](../../formats.js#L148) — `const lookup=new Map([...upper].map((char,index)=>[char,index+128]));`
+- [`formats.js:158`](../../formats.js#L158) — `function decodeDXF(buffer) {`
+- [`formats.js:165`](../../formats.js#L165) — `function read(raw) {`
+- [`formats.js:192`](../../formats.js#L192) — `const get=k=>fields.find(p=>p[0]===k)?.[1]?.replace(/\\U\+([\dA-F]{4})/gi,(_,hex)=>String.fromCharCode(parseInt(hex,16)));`
+- [`formats.js:193`](../../formats.js#L193) — `const n=k=>Number(get(k) || NaN), pt=(x,y)=>[n(x),n(y)];`
+- [`formats.js:198`](../../formats.js#L198) — `const index=doc.layers.findIndex(l=>l.name===entry.name);`
+- [`formats.js:206`](../../formats.js#L206) — `const planar=fields.every(([k,v])=>![30,31,32,33,38,39,210,220,230].includes(k) || Number(v)===(k===230?1:0));`
+- [`formats.js:257`](../../formats.js#L257) — `function readSpline(fields,degree,flags,tolerance) {`
+- [`formats.js:258`](../../formats.js#L258) — `const values=code=>fields.filter(([key])=>key===code).map(([,value])=>Number(value));`
+- [`formats.js:266`](../../formats.js#L266) — `const points=xs.map((x,i)=>[x,ys[i]]);`
+- [`formats.js:270`](../../formats.js#L270) — `const clamped=knots.slice(0,4).every(k=>k===knots[0])&&endKnots.every(k=>k===endKnots[0]);`
+- [`formats.js:271`](../../formats.js#L271) — `const joined=Array.from({length:spans-1},(_,i)=>4+3*i).every(at=>`
+- [`formats.js:274`](../../formats.js#L274) — `const segments=Array.from({length:spans},(_,i)=>({type:'bezier',p:points.slice(3*i,3*i+4)}));`
+- [`formats.js:283`](../../formats.js#L283) — `const controls=points.map(([x,y],i)=>{`
+- [`formats.js:286`](../../formats.js#L286) — `function evaluate(span,t) {`
+- [`formats.js:299`](../../formats.js#L299) — `function subdivide(span,a,b,p,q,depth) {`
+- [`formats.js:328`](../../formats.js#L328) — `function polyline(vertices,closed) {`
+- [`formats.js:329`](../../formats.js#L329) — `const p=vertices.map(v=>v.p);`
+- [`formats.js:347`](../../formats.js#L347) — `function exportStrokes(entity,includeConstruction) {`
+- [`formats.js:361`](../../formats.js#L361) — `function exportSubset(doc,{layerNames,selectedIds,selectedSegments=new Map()}={}) {`
+- [`formats.js:362`](../../formats.js#L362) — `const entities=doc.entities.flatMap(entity=>{`
+- [`formats.js:366`](../../formats.js#L366) — `const omitted=new Set(geometry.strokeParts(entity).flatMap((_,index)=>indices.has(index)?[]:[index]));`
+- [`formats.js:369`](../../formats.js#L369) — `const used=selectedIds?new Set(entities.map(entity=>entity.layer)):layerNames;`
+- [`formats.js:370`](../../formats.js#L370) — `const layers=doc.layers.filter(layer=>!layer.raster&&(!used||used.has(layer.name)));`
+- [`formats.js:373`](../../formats.js#L373) — `function hasExportGeometry(doc,includeConstruction) {`
+- [`formats.js:377`](../../formats.js#L377) — `function write(doc,version=false,{includeConstruction=false,curvePolylines=false}={}) {`
+- [`formats.js:384`](../../formats.js#L384) — `const pair=(...p)=>rows.push(...p);`
+- [`formats.js:385`](../../formats.js#L385) — `const p=(code,[x,y])=>pair(code,x,code+10,y,code+20,0);`
+- [`formats.js:387`](../../formats.js#L387) — `const handle=()=> (nextHandle++).toString(16).toUpperCase();`
+- [`formats.js:388`](../../formats.js#L388) — `const table=(name,count)=>{`
+- [`formats.js:395`](../../formats.js#L395) — `const record=(name,owner,subclass,id=handle())=>{`
+- [`formats.js:400`](../../formats.js#L400) — `const vectorLayers=doc.layers.filter(layer=>!layer.raster);`
+- [`formats.js:401`](../../formats.js#L401) — `const layerList=vectorLayers.some(l=>l.name==='0')?vectorLayers:[{name:'0',color:'#000000',visible:true},...vectorLayers];`
+- [`formats.js:402`](../../formats.js#L402) — `const layers=new Map(layerList.map((l,i)=>[l.name,legacy?(l.name==='0'?'0':'CALQUE_'+i):l.name.replace(/[<>/\\":;?*|=,]/g,'_')]));`
+- [`formats.js:420`](../../formats.js#L420) — `const strokes=doc.entities.flatMap(e=>e.type==='point'?[]:exportStrokes(e,includeConstruction));`
+- [`formats.js:421`](../../formats.js#L421) — `const constructions=new Set(strokes.map(e=>e.construction).filter(Boolean));`
+- [`formats.js:431`](../../formats.js#L431) — `const lengths=pattern.map((n,i)=>(i%2?-n:n)/millimeters[doc.units]);`
+- [`formats.js:441`](../../formats.js#L441) — `const color=aci.slice(1).map((hex,i)=>{`
+- [`formats.js:467`](../../formats.js#L467) — `function begin(type,layer,subclass,style,owner=modelSpace) {`
+- [`formats.js:474`](../../formats.js#L474) — `const curvePolyline=(points,closed,layer,bulges=[],style)=>{`
+- [`formats.js:484`](../../formats.js#L484) — `const needsSeparateCurves=e=>e.type==='path'&&e.segments.some(part=>part.type==='bezier'||part.type==='ellipse');`
+- [`formats.js:485`](../../formats.js#L485) — `function writeSpline(spans,closed,layer,style) {`
+- [`formats.js:486`](../../formats.js#L486) — `const points=spans.flatMap((span,i)=>i?span.p.slice(1):span.p);`
+- [`formats.js:496`](../../formats.js#L496) — `function flatten(entity) {`
+- [`formats.js:504`](../../formats.js#L504) — `const append=(controls,depth=0)=>{`
+- [`formats.js:522`](../../formats.js#L522) — `const entities=legacy||curvePolylines?strokes:strokes.flatMap(e=>{`
+- [`formats.js:575`](../../formats.js#L575) — `function writeSVG(doc,{includeConstruction=false}={}) {`
+- [`formats.js:576`](../../formats.js#L576) — `const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c]);`
+- [`formats.js:577`](../../formats.js#L577) — `const strokes=doc.entities.flatMap(e=>e.type==='point'?[]:exportStrokes(e,includeConstruction));`
+- [`formats.js:587`](../../formats.js#L587) — `const page=([x,y])=>[x-left,top-y];`
+- [`formats.js:588`](../../formats.js#L588) — `const point=p=>page(p).join(' ');`
+- [`formats.js:589`](../../formats.js#L589) — `const curve=e=>{`
+- [`formats.js:593`](../../formats.js#L593) — `const command=(end,large)=>'A '+e.r+' '+(ellipse?e.ry:e.r)+' '+(ellipse?-e.a*180/Math.PI:0)+' '+large+' '+direction+' '+point(end);`
+- [`formats.js:597`](../../formats.js#L597) — `const element=e=>{`
+- [`formats.js:607`](../../formats.js#L607) — `const vectorLayers=doc.layers.filter(layer=>!layer.raster);`
+- [`formats.js:608`](../../formats.js#L608) — `const groups=new Map(vectorLayers.map(l=>[l.name,[]]));`
+- [`formats.js:614`](../../formats.js#L614) — `const physical=n=>n*mm+'mm';`
+- [`formats.js:615`](../../formats.js#L615) — `const layers=vectorLayers.map((l,i)=>'<g id="layer'+i+'" inkscape:groupmode="layer" inkscape:label="'+escape(l.name)+`
+
+## geometry.js
+
+- [`geometry.js:2`](../../geometry.js#L2) — `const createG=()=>{`
+- [`geometry.js:4`](../../geometry.js#L4) — `const add = (a,b) => [a[0]+b[0], a[1]+b[1]];`
+- [`geometry.js:5`](../../geometry.js#L5) — `const sub = (a,b) => [a[0]-b[0], a[1]-b[1]];`
+- [`geometry.js:6`](../../geometry.js#L6) — `const mul = (a,k) => [a[0]*k,a[1]*k];`
+- [`geometry.js:7`](../../geometry.js#L7) — `const dot = (a,b) => a[0]*b[0]+a[1]*b[1];`
+- [`geometry.js:8`](../../geometry.js#L8) — `const cross = (a,b) => a[0]*b[1]-a[1]*b[0];`
+- [`geometry.js:9`](../../geometry.js#L9) — `const dist = (a,b) => Math.hypot(...sub(a,b));`
+- [`geometry.js:10`](../../geometry.js#L10) — `const angle = (a,b) => Math.atan2(b[1]-a[1],b[0]-a[0]);`
+- [`geometry.js:11`](../../geometry.js#L11) — `const mod = a => ((a % tau) + tau) % tau;`
+- [`geometry.js:12`](../../geometry.js#L12) — `const polar = (a,r,t) => add(a,[r*Math.cos(t),r*Math.sin(t)]);`
+- [`geometry.js:13`](../../geometry.js#L13) — `const mid = (a,b) => mul(add(a,b),0.5);`
+- [`geometry.js:17`](../../geometry.js#L17) — `function arc(a,b,c) {`
+- [`geometry.js:24`](../../geometry.js#L24) — `function arcMovedEnd(entity,index,target) {`
+- [`geometry.js:35`](../../geometry.js#L35) — `function arcWithCenterEnd(entity,index,target,center=entity.c,radius=entity.r,`
+- [`geometry.js:37`](../../geometry.js#L37) — `const angles=ends.map((p,i)=>angle(center,i===index?target:p));`
+- [`geometry.js:41`](../../geometry.js#L41) — `function tangentArc(previous,end) {`
+- [`geometry.js:52`](../../geometry.js#L52) — `function tangentLineEnd(arc,start,end) {`
+- [`geometry.js:59`](../../geometry.js#L59) — `function collinearLineEnd(previous,start,end) {`
+- [`geometry.js:66`](../../geometry.js#L66) — `function arcProgress(center,start,end,previous) {`
+- [`geometry.js:75`](../../geometry.js#L75) — `function arcFromCenter(center,start,end,previous) {`
+- [`geometry.js:81`](../../geometry.js#L81) — `function shape(tool, p, sides, overall = false) {`
+- [`geometry.js:117`](../../geometry.js#L117) — `const slotArcEnds=e=>[polar(e.c,e.r,e.a),polar(e.c,e.r,e.a+e.s)];`
+- [`geometry.js:118`](../../geometry.js#L118) — `function slotParts(e) {`
+- [`geometry.js:141`](../../geometry.js#L141) — `function slotFrame(e,parts) {`
+- [`geometry.js:146`](../../geometry.js#L146) — `function withSlotFrame(e,parts,frame) {`
+- [`geometry.js:164`](../../geometry.js#L164) — `function stretchSlot(e,parts,point,delta) {`
+- [`geometry.js:165`](../../geometry.js#L165) — `const end=parts.arcs.findIndex(i=>slotArcEnds(e.segments[i]).some(p=>dist(point,p)<=eps));`
+- [`geometry.js:175`](../../geometry.js#L175) — `function controls(e,t) {`
+- [`geometry.js:187`](../../geometry.js#L187) — `function splineHandle({p,closed,tension=1,handles},i) {`
+- [`geometry.js:192`](../../geometry.js#L192) — `const lengths=vectors.map(v=>Math.hypot(...v));`
+- [`geometry.js:194`](../../geometry.js#L194) — `const units=vectors.map((v,j)=>mul(v,1/lengths[j]));`
+- [`geometry.js:211`](../../geometry.js#L211) — `function bezierJunctions(entity) {`
+- [`geometry.js:214`](../../geometry.js#L214) — `const end=(part,last)=>part.p?part.p[last?part.p.length-1:0]:`
+- [`geometry.js:228`](../../geometry.js#L228) — `function bezierKnot(entity,index) {`
+- [`geometry.js:234`](../../geometry.js#L234) — `const lengths=directions.map(v=>Math.hypot(...v));`
+- [`geometry.js:236`](../../geometry.js#L236) — `const mean=directions.reduce((sum,v,i)=>add(sum,mul(v,1/lengths[i])),[0,0]);`
+- [`geometry.js:239`](../../geometry.js#L239) — `const ratios=arms.map(v=>v&&Math.hypot(...v)/reference);`
+- [`geometry.js:240`](../../geometry.js#L240) — `const angles=arms.map((v,i)=>v&&mod(Math.atan2(v[1],v[0])-heading-(i===0?Math.PI:0)+Math.PI)-Math.PI);`
+- [`geometry.js:242`](../../geometry.js#L242) — `const split=mode?.split??(ratios.every(r=>r!==null)&&Math.abs(ratios[0]-ratios[1])>1e-7);`
+- [`geometry.js:243`](../../geometry.js#L243) — `const splitAngles=mode?.splitAngles??(angles.every(a=>a!==null)&&Math.abs(mod(angles[0]-angles[1]+Math.PI)-Math.PI)>1e-7);`
+- [`geometry.js:249`](../../geometry.js#L249) — `function withBezierKnot(entity,index,setting,tension=1.38) {`
+- [`geometry.js:268`](../../geometry.js#L268) — `function splineSpans(e) {`
+- [`geometry.js:270`](../../geometry.js#L270) — `const tangents=p.map((_,i)=>splineHandle(e,i).arms);`
+- [`geometry.js:277`](../../geometry.js#L277) — `function trace(e, zoom=1) {`
+- [`geometry.js:293`](../../geometry.js#L293) — `function traceLength(e) {`
+- [`geometry.js:297`](../../geometry.js#L297) — `const extent=e.r??(e.type==='bezier'?e.p.slice(1).reduce((sum,p,i)=>sum+dist(p,e.p[i]),0):1);`
+- [`geometry.js:302`](../../geometry.js#L302) — `function boundsPoints(e) {`
+- [`geometry.js:325`](../../geometry.js#L325) — `function closedCenter(e) {`
+- [`geometry.js:329`](../../geometry.js#L329) — `const origin=points[0], vectors=points.map(p=>sub(p,origin));`
+- [`geometry.js:338`](../../geometry.js#L338) — `function theoreticalPoints(e) {`
+- [`geometry.js:345`](../../geometry.js#L345) — `function snapFeatures(e) {`
+- [`geometry.js:346`](../../geometry.js#L346) — `const feature=(kind,points)=>points.map(q=>({q,kind}));`
+- [`geometry.js:353`](../../geometry.js#L353) — `const edges = p.slice(1).map((q,i)=>mid(p[i],q));`
+- [`geometry.js:362`](../../geometry.js#L362) — `const inside = t => mod(Math.sign(e.s)*(t-start))<=Math.abs(e.s);`
+- [`geometry.js:369`](../../geometry.js#L369) — `function nearest(a,b,p) {`
+- [`geometry.js:374`](../../geometry.js#L374) — `function traceLocation(e,p) {`
+- [`geometry.js:390`](../../geometry.js#L390) — `const value=t=>controls(e,first+sweep*t);`
+- [`geometry.js:392`](../../geometry.js#L392) — `const error=t=>{const delta=sub(value(t),p);return dot(delta,delta);};`
+- [`geometry.js:394`](../../geometry.js#L394) — `const samples=Array.from({length:divisions+1},(_,i)=>error(i/divisions));`
+- [`geometry.js:415`](../../geometry.js#L415) — `const nearestOnTrace=(e,p)=>traceLocation(e,p)?.q;`
+- [`geometry.js:416`](../../geometry.js#L416) — `function traceAt(e,t) {`
+- [`geometry.js:422`](../../geometry.js#L422) — `function traceDerivative(e,t) {`
+- [`geometry.js:435`](../../geometry.js#L435) — `function intersection(a,b,c,d) {`
+- [`geometry.js:443`](../../geometry.js#L443) — `function transform(e,p,rotation=0,factor=1,mirror=false) {`
+- [`geometry.js:457`](../../geometry.js#L457) — `function scaleAxes(e,map,sx,sy) {`
+- [`geometry.js:483`](../../geometry.js#L483) — `const isConstructionStyle=style=>typeof style==='string'&&Object.hasOwn(constructionStyles,style);`
+- [`geometry.js:484`](../../geometry.js#L484) — `function constructionAt(e,index) {`
+- [`geometry.js:487`](../../geometry.js#L487) — `function strokeParts(e) {`
+- [`geometry.js:493`](../../geometry.js#L493) — `function hasRegularStroke(e) {`
+- [`geometry.js:497`](../../geometry.js#L497) — `function withConstruction(e,style,index) {`
+- [`geometry.js:510`](../../geometry.js#L510) — `function reverse(e) {`
+- [`geometry.js:524`](../../geometry.js#L524) — `function reverseGeometry(e) {`
+- [`geometry.js:536`](../../geometry.js#L536) — `function serial(e) {`
+- [`geometry.js:537`](../../geometry.js#L537) — `const finite = n => typeof n==='number' && Number.isFinite(n) && Math.abs(n)<=1e12;`
+- [`geometry.js:538`](../../geometry.js#L538) — `const point = p => Array.isArray(p) && p.length===2 && p.every(finite);`
+- [`geometry.js:539`](../../geometry.js#L539) — `const ratio=v=>finite(v)&&v>=0&&v<=maxSplineRatio;`
+- [`geometry.js:540`](../../geometry.js#L540) — `const handle=v=>ratio(v)||v&&typeof v.split==='boolean'&&ratio(v.inRatio)&&ratio(v.outRatio)&&`
+
+## i18n.js
+
+- [`i18n.js:2`](../../i18n.js#L2) — `const I18n=(()=>{`
+- [`i18n.js:21`](../../i18n.js#L21) — `const options=Object.entries(languages).map(([code,{name,dir}])=>({code,name,dir:dir??'ltr'}));`
+- [`i18n.js:22`](../../i18n.js#L22) — `const valid=code=>Object.hasOwn(languages,code);`
+- [`i18n.js:25`](../../i18n.js#L25) — `const saved=localStorage.getItem(storageKey);`
+- [`i18n.js:28`](../../i18n.js#L28) — `const browserLanguage=()=>[...(navigator.languages??[]),navigator.language]`
+- [`i18n.js:32`](../../i18n.js#L32) — `function register(code,messages) {`
+- [`i18n.js:35`](../../i18n.js#L35) — `function load(code) {`
+- [`i18n.js:39`](../../i18n.js#L39) — `const pending=new Promise(resolve=>{`
+- [`i18n.js:40`](../../i18n.js#L40) — `const finish=()=>{`
+- [`i18n.js:45`](../../i18n.js#L45) — `script.onload=script.onerror=finish;`
+- [`i18n.js:52`](../../i18n.js#L52) — `function t(source,values) {`
+- [`i18n.js:61`](../../i18n.js#L61) — `function bind(read,write,source) {`
+- [`i18n.js:66`](../../i18n.js#L66) — `function translate(binding) {`
+- [`i18n.js:72`](../../i18n.js#L72) — `function staticText(root) {`
+- [`i18n.js:88`](../../i18n.js#L88) — `function refresh() {`
+- [`i18n.js:91`](../../i18n.js#L91) — `const apply=code=>{`
+- [`i18n.js:104`](../../i18n.js#L104) — `function setPreference(code) {`
+- [`i18n.js:107`](../../i18n.js#L107) — `if(preference==='auto') localStorage.removeItem(storageKey);`
+- [`i18n.js:108`](../../i18n.js#L108) — `else localStorage.setItem(storageKey,preference);`
+- [`i18n.js:112`](../../i18n.js#L112) — `const text=(node,source)=>bind(()=>node.textContent,value=>{node.textContent=value;},source);`
+- [`i18n.js:113`](../../i18n.js#L113) — `const attribute=(node,name,source)=>bind(()=>node.getAttribute(name),value=>node.setAttribute(name,value),source);`
+
+## importing.js
+
+- [`importing.js:2`](../../importing.js#L2) — `const createImporting=(G,Edit,Formal,Formats)=>{`
+- [`importing.js:8`](../../importing.js#L8) — `function fitCircle(points,tolerance,closed) {`
+- [`importing.js:39`](../../importing.js#L39) — `const bearings=points.map(p=>G.angle(origin,p));`
+- [`importing.js:41`](../../importing.js#L41) — `const turns=bearings.slice(1).map((t,i)=>G.mod(t-bearings[i]+Math.PI)-Math.PI);`
+- [`importing.js:42`](../../importing.js#L42) — `const sweep=turns.reduce((sum,turn)=>sum+turn,0), sign=Math.sign(sweep);`
+- [`importing.js:55`](../../importing.js#L55) — `function fitLine(points,tolerance) {`
+- [`importing.js:67`](../../importing.js#L67) — `function withinBezierTolerance(curve,points,parameters,tolerance) {`
+- [`importing.js:80`](../../importing.js#L80) — `function reparameterize(curve,points,parameters) {`
+- [`importing.js:96`](../../importing.js#L96) — `function fitBezier(points,tolerance,directions) {`
+- [`importing.js:103`](../../importing.js#L103) — `let parameters=chord.map(s=>s/length);`
+- [`importing.js:104`](../../importing.js#L104) — `function leastSquares() {`
+- [`importing.js:129`](../../importing.js#L129) — `function sourceTangent(points,index,closed,towardEnd) {`
+- [`importing.js:133`](../../importing.js#L133) — `const unit=v=>G.mul(v,1/Math.hypot(...v));`
+- [`importing.js:139`](../../importing.js#L139) — `function fitClosedCubics(outline,corner,tolerance) {`
+- [`importing.js:142`](../../importing.js#L142) — `function subdivide(start,end) {`
+- [`importing.js:160`](../../importing.js#L160) — `function withinRefitTolerance(curve,fit,tolerance) {`
+- [`importing.js:168`](../../importing.js#L168) — `function symmetricBezierHandles(parts,closed,accept) {`
+- [`importing.js:178`](../../importing.js#L178) — `const arm=t=>G.mul(axis,left+(right-left)*t);`
+- [`importing.js:179`](../../importing.js#L179) — `const incoming=t=>({...before,p:[before.p[0],before.p[1],G.sub(p,arm(t)),before.p[3]]});`
+- [`importing.js:180`](../../importing.js#L180) — `const outgoing=t=>({...after,p:[p,G.add(p,arm(t)),after.p[2],after.p[3]]});`
+- [`importing.js:183`](../../importing.js#L183) — `const extent=(candidate,index,from,to)=>{`
+- [`importing.js:201`](../../importing.js#L201) — `function bezierHandleCounts(entities) {`
+- [`importing.js:213`](../../importing.js#L213) — `function recognize(entity,{lineTolerance,arcTolerance,bezierTolerance,symmetricHandles},report) {`
+- [`importing.js:214`](../../importing.js#L214) — `const balance=(parts,closed,accept)=>{`
+- [`importing.js:223`](../../importing.js#L223) — `const segments=balance(entity.segments,entity.closed,(curve,index)=>{`
+- [`importing.js:231`](../../importing.js#L231) — `const p=entity.p.filter((point,i)=>!i||G.dist(point,entity.p[i-1])>G.eps);`
+- [`importing.js:243`](../../importing.js#L243) — `const tryFit=(minimum,fit,usable=()=>true)=>{`
+- [`importing.js:282`](../../importing.js#L282) — `const points=parts.map(part=>part.p[0]);`
+- [`importing.js:289`](../../importing.js#L289) — `function chainSegments(entities,tolerance,report) {`
+- [`importing.js:290`](../../importing.js#L290) — `const lines=entities.filter(e=>e.type==='line'), others=entities.filter(e=>e.type!=='line');`
+- [`importing.js:293`](../../importing.js#L293) — `const endpoints=e.p.map(p=>{`
+- [`importing.js:294`](../../importing.js#L294) — `const key=e.layer+'\0'+p.map(value=>tolerance?Math.round(value/tolerance):value).join('/');`
+- [`importing.js:302`](../../importing.js#L302) — `function follow(start,link) {`
+- [`importing.js:328`](../../importing.js#L328) — `function weight(entities) {`
+- [`importing.js:331`](../../importing.js#L331) — `function recognizeImport(entities,{lineTolerance=.1,arcTolerance=.15,bezierTolerance=.15,join=true,deduplicate=true,symmetricHandles=true}={},progress=()=>{}) {`
+- [`importing.js:334`](../../importing.js#L334) — `const unique=deduplicate?entities.filter(e=>{`
+- [`importing.js:336`](../../importing.js#L336) — `const shape=e.type==='line'?e.p.map(p=>p.join('/')).sort():[...e.c,e.r];`
+- [`importing.js:343`](../../importing.js#L343) — `const optimized=source.map((e,i)=>{`
+- [`importing.js:355`](../../importing.js#L355) — `function optimize(entities,options) {`
+- [`importing.js:358`](../../importing.js#L358) — `function relations(before,items,constraints,options,origins) {`
+- [`importing.js:360`](../../importing.js#L360) — `const map=new Map(items.map(e=>[e.id,e])), signatures=new Set(result.map(Formal.signature));`
+- [`importing.js:361`](../../importing.js#L361) — `const add=c=>{`
+- [`importing.js:366`](../../importing.js#L366) — `const old=new Set(before.map(e=>e.id)), nodes=new Map();`
+- [`importing.js:377`](../../importing.js#L377) — `const key=e.layer+'\0'+p.map(v=>Math.round(v/1e-7)).join('/');`
+- [`importing.js:388`](../../importing.js#L388) — `function propose(entities,options,progress=()=>{}) {`
+- [`importing.js:390`](../../importing.js#L390) — `const identify=e=>({...e,id:nextId++});`
+- [`importing.js:396`](../../importing.js#L396) — `const constraints=relations([],recognized,[],options,()=>[]);`
+- [`importing.js:408`](../../importing.js#L408) — `const pairs=[...layers.values()].flatMap(items=>Edit.closurePairs(items,options.junctionTolerance,options.junctionMethod));`
+- [`importing.js:413`](../../importing.js#L413) — `function contourCounts(entities) {`
+- [`importing.js:422`](../../importing.js#L422) — `function overlappingTraces(entities,tolerance,progress) {`
+- [`importing.js:425`](../../importing.js#L425) — `function removeOverlappingTraces(entities,tolerance,progress) {`
+- [`importing.js:428`](../../importing.js#L428) — `function scanOverlaps(entities,tolerance,progress=()=>{},remove) {`
+- [`importing.js:431`](../../importing.js#L431) — `const parallel=(u,v)=>Math.abs(G.cross(u,v))<=angularLimit*Math.hypot(...u)*Math.hypot(...v);`
+- [`importing.js:432`](../../importing.js#L432) — `function lines(a,b) {`
+- [`importing.js:436`](../../importing.js#L436) — `const offsets=b.p.map(p=>G.sub(p,a.p[0])).sort((p,q)=>G.dot(p,direction)-G.dot(q,direction));`
+- [`importing.js:443`](../../importing.js#L443) — `const clip=[-limit,limit].map(y=>s+(t-s)*(y-d)/(e-d)).sort((x,y)=>x-y);`
+- [`importing.js:448`](../../importing.js#L448) — `function curves(a,b) {`
+- [`importing.js:449`](../../importing.js#L449) — `const knots=new Set(Array.from({length:25},(_,i)=>i/24));`
+- [`importing.js:451`](../../importing.js#L451) — `const sorted=[...knots].sort((x,y)=>x-y);`
+- [`importing.js:452`](../../importing.js#L452) — `const near=t=>{`
+- [`importing.js:459`](../../importing.js#L459) — `const boundary=(inside,outside)=>{`
+- [`importing.js:477`](../../importing.js#L477) — `const compare=(a,b)=>a.type==='line'&&b.type==='line'?lines(a,b):curves(a,b);`
+- [`importing.js:478`](../../importing.js#L478) — `const merged=ranges=>{`
+- [`importing.js:488`](../../importing.js#L488) — `const retained=({part,ranges})=>{`
+- [`importing.js:506`](../../importing.js#L506) — `const min=[0,1].map(i=>Math.min(...bounds.map(p=>p[i]))), max=[0,1].map(i=>Math.max(...bounds.map(p=>p[i])));`
+- [`importing.js:524`](../../importing.js#L524) — `const ranges=kept.flatMap(part=>compare(b.part,part).map(run=>[run[0],run.at(-1)]));`
+- [`importing.js:527`](../../importing.js#L527) — `const traces=compare(a.part,b.part).map(run=>run.map(t=>G.traceAt(a.part,t)));`
+- [`importing.js:547`](../../importing.js#L547) — `function placeProposal(proposal,identify,scale,destination=null) {`
+- [`importing.js:549`](../../importing.js#L549) — `const entities=proposal.entities.map(e=>{`
+- [`importing.js:550`](../../importing.js#L550) — `const shape=scale===1?e:G.transform(e,q=>G.mul(q,scale),0,scale);`
+- [`importing.js:555`](../../importing.js#L555) — `const constraints=proposal.constraints.map(c=>{`
+- [`importing.js:556`](../../importing.js#L556) — `const refs=c.refs.map(ref=>ref.kind==='origin'?ref:{...ref,id:ids.get(ref.id)});`
+- [`importing.js:566`](../../importing.js#L566) — `const values=text=>(text?.match(numbers)??[]).map(Number);`
+- [`importing.js:567`](../../importing.js#L567) — `const apply=([a,b,c,d,x,y],[u,v])=>[a*u+c*v+x,b*u+d*v+y];`
+- [`importing.js:568`](../../importing.js#L568) — `function multiply(a,b) {`
+- [`importing.js:574`](../../importing.js#L574) — `function transformList(text='') {`
+- [`importing.js:592`](../../importing.js#L592) — `function svgArc(a,b,rx,ry,degrees,large,sweep) {`
+- [`importing.js:610`](../../importing.js#L610) — `function svgPath(text) {`
+- [`importing.js:614`](../../importing.js#L614) — `const push=(closed=false)=>{`
+- [`importing.js:642`](../../importing.js#L642) — `const point=(x,y)=>relative?G.add(position,[x,y]):[x,y];`
+- [`importing.js:670`](../../importing.js#L670) — `function svgTransform(e,matrix) {`
+- [`importing.js:671`](../../importing.js#L671) — `const map=p=>apply(matrix,p);`
+- [`importing.js:688`](../../importing.js#L688) — `function readSVG(raw,parse=text=>new DOMParser().parseFromString(text,'image/svg+xml')) {`
+- [`importing.js:692`](../../importing.js#L692) — `const length=(text,fallback)=>{`
+- [`importing.js:709`](../../importing.js#L709) — `const skip=tag=>skipped.set(tag,(skipped.get(tag)??0)+1);`
+- [`importing.js:710`](../../importing.js#L710) — `function walk(element,parent,layer,depth) {`
+- [`importing.js:713`](../../importing.js#L713) — `const attr=id=>element.getAttribute(id), n=(id,fallback=0)=>Number(attr(id)??fallback);`
+- [`importing.js:746`](../../importing.js#L746) — `const converted=entities.map(e=>svgTransform(e,matrix)).filter(e=>G.serial(e)&&Edit.valid(e));`
+- [`importing.js:760`](../../importing.js#L760) — `function createImportWorker() {`
+- [`importing.js:767`](../../importing.js#L767) — `self.onmessage=(event)=>{`
+- [`importing.js:769`](../../importing.js#L769) — `const progress=(phase,done,total)=>self.postMessage({phase,done,total});`
+- [`importing.js:773`](../../importing.js#L773) — `const scan=(items,phase)=>{`
+
+## numeric.js
+
+- [`numeric.js:2`](../../numeric.js#L2) — `const Numeric=(()=>{`
+- [`numeric.js:3`](../../numeric.js#L3) — `let lookup=()=>NaN;`
+- [`numeric.js:4`](../../numeric.js#L4) — `const tokenize=text=>String(text).trim().replace(/,/g,'.')`
+- [`numeric.js:7`](../../numeric.js#L7) — `const isLiteral=text=>/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(String(text).trim().replace(',','.'));`
+- [`numeric.js:8`](../../numeric.js#L8) — `const literalTerms=text=>tokenize(text).filter(isLiteral).map(Number);`
+- [`numeric.js:9`](../../numeric.js#L9) — `function replaceTerms(text,values) {`
+- [`numeric.js:17`](../../numeric.js#L17) — `const references=text=>tokenize(text).filter(token=>identifier.test(token));`
+- [`numeric.js:18`](../../numeric.js#L18) — `const rewrite=(text,replace)=>tokenize(text).map(token=>identifier.test(token)?replace(token):token).join(' ');`
+- [`numeric.js:19`](../../numeric.js#L19) — `function evaluate(text,resolve=lookup) {`
+- [`numeric.js:24`](../../numeric.js#L24) — `const take=token=>tokens[i]===token&&(i++,true);`
+- [`numeric.js:25`](../../numeric.js#L25) — `const checked=value=>{if(!Number.isFinite(value)) throw Error();return value;};`
+- [`numeric.js:26`](../../numeric.js#L26) — `function atom() {`
+- [`numeric.js:37`](../../numeric.js#L37) — `function unary() {`
+- [`numeric.js:43`](../../numeric.js#L43) — `function product() {`
+- [`numeric.js:51`](../../numeric.js#L51) — `function sum() {`
+- [`numeric.js:66`](../../numeric.js#L66) — `function install(input) {`
+- [`numeric.js:71`](../../numeric.js#L71) — `const value=()=>{`
+- [`numeric.js:77`](../../numeric.js#L77) — `function validate(normalize=false) {`
+- [`numeric.js:88`](../../numeric.js#L88) — `input.addEventListener('input',()=>validate(),true);`
+- [`numeric.js:89`](../../numeric.js#L89) — `input.addEventListener('change',()=>validate(true),true);`
+- [`numeric.js:90`](../../numeric.js#L90) — `input.addEventListener('blur',()=>validate(true),true);`
+- [`numeric.js:91`](../../numeric.js#L91) — `input.addEventListener('keydown',event=>{`
+
+## packaging/Build-Windows.ps1
+
+- [`packaging/Build-Windows.ps1:2`](../../packaging/Build-Windows.ps1#L2) — `[CmdletBinding()]`
+- [`packaging/Build-Windows.ps1:4`](../../packaging/Build-Windows.ps1#L4) — `[Parameter(Mandatory)][string]$InnoCompiler,`
+- [`packaging/Build-Windows.ps1:5`](../../packaging/Build-Windows.ps1#L5) — `[string]$CertificateThumbprint,`
+- [`packaging/Build-Windows.ps1:6`](../../packaging/Build-Windows.ps1#L6) — `[string]$SignTool,`
+- [`packaging/Build-Windows.ps1:7`](../../packaging/Build-Windows.ps1#L7) — `[string]$TimestampUrl,`
+- [`packaging/Build-Windows.ps1:8`](../../packaging/Build-Windows.ps1#L8) — `[string]$SigningLibrary,`
+- [`packaging/Build-Windows.ps1:9`](../../packaging/Build-Windows.ps1#L9) — `[string]$SigningMetadata`
+- [`packaging/Build-Windows.ps1:37`](../../packaging/Build-Windows.ps1#L37) — `[IO.File]::WriteAllLines((Join-Path $app 'stock-plugins.txt'), [string[]]$stock)`
+- [`packaging/Build-Windows.ps1:96`](../../packaging/Build-Windows.ps1#L96) — `[IO.File]::WriteAllText("$output.sha256", "$hash  $([IO.Path]::GetFileName($output))" + [Environment]::NewLine)`
+
+## packaging/Launcher.cs
+
+- [`packaging/Launcher.cs:9`](../../packaging/Launcher.cs#L9) — `[assembly: System.Reflection.AssemblyTitle("Velocivector 0.1.1 alpha")]`
+- [`packaging/Launcher.cs:10`](../../packaging/Launcher.cs#L10) — `[assembly: System.Reflection.AssemblyProduct("Velocivector 0.1.1 alpha")]`
+- [`packaging/Launcher.cs:11`](../../packaging/Launcher.cs#L11) — `[assembly: System.Reflection.AssemblyFileVersion("0.1.1.0")]`
+- [`packaging/Launcher.cs:12`](../../packaging/Launcher.cs#L12) — `[assembly: System.Reflection.AssemblyVersion("0.1.1.0")]`
+- [`packaging/Launcher.cs:13`](../../packaging/Launcher.cs#L13) — `[assembly: System.Reflection.AssemblyInformationalVersion("0.1.1-alpha")]`
+- [`packaging/Launcher.cs:15`](../../packaging/Launcher.cs#L15) — `internal static class Launcher`
+- [`packaging/Launcher.cs:18`](../../packaging/Launcher.cs#L18) — `private static readonly Regex PluginId = new Regex(@"\A[a-z][a-z0-9-]{0,47}\z");`
+- [`packaging/Launcher.cs:20`](../../packaging/Launcher.cs#L20) — `[STAThread]`
+- [`packaging/Launcher.cs:21`](../../packaging/Launcher.cs#L21) — `public static int Main(string[] args)`
+- [`packaging/Launcher.cs:90`](../../packaging/Launcher.cs#L90) — `private static int OpenWindow(string url, string installation, string title, bool french)`
+- [`packaging/Launcher.cs:108`](../../packaging/Launcher.cs#L108) — `internal static string BuildApplicationUrl(string page, string personal, List<string> plugins, List<string> custom)`
+- [`packaging/Launcher.cs:116`](../../packaging/Launcher.cs#L116) — `private static string ValidatePersonalFolder(string path, string installation)`
+- [`packaging/Launcher.cs:128`](../../packaging/Launcher.cs#L128) — `private static bool IsInside(string path, string root)`
+- [`packaging/Launcher.cs:134`](../../packaging/Launcher.cs#L134) — `private static string FindEdge()`
+
+## packaging/Velocivector.iss
+
+- [`packaging/Velocivector.iss:2`](../../packaging/Velocivector.iss#L2) — `[Setup]`
+- [`packaging/Velocivector.iss:31`](../../packaging/Velocivector.iss#L31) — `[Languages]`
+- [`packaging/Velocivector.iss:35`](../../packaging/Velocivector.iss#L35) — `[CustomMessages]`
+- [`packaging/Velocivector.iss:54`](../../packaging/Velocivector.iss#L54) — `[Tasks]`
+- [`packaging/Velocivector.iss:57`](../../packaging/Velocivector.iss#L57) — `[InstallDelete]`
+- [`packaging/Velocivector.iss:77`](../../packaging/Velocivector.iss#L77) — `[Files]`
+- [`packaging/Velocivector.iss:83`](../../packaging/Velocivector.iss#L83) — `[Icons]`
+- [`packaging/Velocivector.iss:88`](../../packaging/Velocivector.iss#L88) — `[Run]`
+- [`packaging/Velocivector.iss:91`](../../packaging/Velocivector.iss#L91) — `[Code]`
+- [`packaging/Velocivector.iss:95`](../../packaging/Velocivector.iss#L95) — `function ConfigFile: String;`
+- [`packaging/Velocivector.iss:100`](../../packaging/Velocivector.iss#L100) — `function DefaultPluginFolder: String;`
+- [`packaging/Velocivector.iss:105`](../../packaging/Velocivector.iss#L105) — `procedure LoadPluginFolder;`
+- [`packaging/Velocivector.iss:115`](../../packaging/Velocivector.iss#L115) — `procedure InitializeWizard;`
+- [`packaging/Velocivector.iss:123`](../../packaging/Velocivector.iss#L123) — `function ShouldSkipPage(PageID: Integer): Boolean;`
+- [`packaging/Velocivector.iss:128`](../../packaging/Velocivector.iss#L128) — `function NextButtonClick(CurPageID: Integer): Boolean;`
+- [`packaging/Velocivector.iss:146`](../../packaging/Velocivector.iss#L146) — `procedure CurStepChanged(CurStep: TSetupStep);`
+
+## plugins/airfoils/geometry.js
+
+- [`plugins/airfoils/geometry.js:12`](../../plugins/airfoils/geometry.js#L12) — `function points(code) {`
+- [`plugins/airfoils/geometry.js:31`](../../plugins/airfoils/geometry.js#L31) — `const lerp = (a,b,t) => a+(b-a)*t;`
+- [`plugins/airfoils/geometry.js:32`](../../plugins/airfoils/geometry.js#L32) — `const poly = (p,closed,vectorGroup) => ({type:'poly',p,closed,vectorGroup});`
+- [`plugins/airfoils/geometry.js:33`](../../plugins/airfoils/geometry.js#L33) — `function contains(polyline, point, clearance=0) {`
+- [`plugins/airfoils/geometry.js:49`](../../plugins/airfoils/geometry.js#L49) — `function ribHinge(path, datum, chord) {`
+- [`plugins/airfoils/geometry.js:51`](../../plugins/airfoils/geometry.js#L51) — `const along=p=>CAD.dot(CAD.sub(p,datum),chord);`
+- [`plugins/airfoils/geometry.js:53`](../../plugins/airfoils/geometry.js#L53) — `const at=t=>{`
+- [`plugins/airfoils/geometry.js:76`](../../plugins/airfoils/geometry.js#L76) — `function build(config, spars) {`
+- [`plugins/airfoils/geometry.js:89`](../../plugins/airfoils/geometry.js#L89) — `const slots=spars.map((spar,index)=>({...spar,index:index+1})).filter(spar=>spar.shape!=='off');`
+- [`plugins/airfoils/geometry.js:95`](../../plugins/airfoils/geometry.js#L95) — `function station(t,x,y) {`
+- [`plugins/airfoils/geometry.js:106`](../../plugins/airfoils/geometry.js#L106) — `const guides=slots.map(spar=>[station(0,spar.start/100,spar.offset/rootChord),`
+- [`plugins/airfoils/geometry.js:110`](../../plugins/airfoils/geometry.js#L110) — `const outline=a.map(([x,y],j)=>station(t,lerp(x,b[j][0],t),lerp(y,b[j][1],t)));`
+- [`plugins/airfoils/geometry.js:111`](../../plugins/airfoils/geometry.js#L111) — `const top=Math.max(...outline.map(p=>p[1])), base=Math.min(...outline.map(p=>p[1]));`
+- [`plugins/airfoils/geometry.js:116`](../../plugins/airfoils/geometry.js#L116) — `const shifted=([x,y])=>[x-shift,y-row];`
+- [`plugins/airfoils/geometry.js:122`](../../plugins/airfoils/geometry.js#L122) — `const c=single?p:p.map((value,k)=>lerp(value,q[k],t));`
+- [`plugins/airfoils/geometry.js:130`](../../plugins/airfoils/geometry.js#L130) — `const corners=[[-w,-h],[w,-h],[w,h],[-w,h]].map(([x,y])=>[c[0]+x,c[1]+y]);`
+- [`plugins/airfoils/geometry.js:150`](../../plugins/airfoils/geometry.js#L150) — `const stations=[from,...Array.from({length:count},(_,i)=>i/(count-1)).filter(t=>t>from&&t<to),to];`
+- [`plugins/airfoils/geometry.js:151`](../../plugins/airfoils/geometry.js#L151) — `const edge=(t,x)=>[station(t,x,0)[0],t*span/2];`
+- [`plugins/airfoils/geometry.js:164`](../../plugins/airfoils/geometry.js#L164) — `function accessories(config, {preset,tail,tailSpan,tailChord,tailRibs=5,tailHinge=72,body,tailSpars=[],wingHoles=[]}) {`
+- [`plugins/airfoils/geometry.js:183`](../../plugins/airfoils/geometry.js#L183) — `const bottom=Math.min(...tailModel.ribs.flatMap(CAD.boundsPoints).map(p=>p[1]));`
+- [`plugins/airfoils/geometry.js:185`](../../plugins/airfoils/geometry.js#L185) — `const plan=tailModel.plan.map(entity=>CAD.transform(entity,([u,v])=>[u,v+bottom-semiSpan-gap]));`
+- [`plugins/airfoils/geometry.js:194`](../../plugins/airfoils/geometry.js#L194) — `const cubic=p=>({type:'bezier',p});`
+- [`plugins/airfoils/geometry.js:195`](../../plugins/airfoils/geometry.js#L195) — `function split([a,b,c,d],t) {`
+- [`plugins/airfoils/geometry.js:196`](../../plugins/airfoils/geometry.js#L196) — `const mix=(p,q)=>p.map((v,i)=>lerp(v,q[i],t));`
+- [`plugins/airfoils/geometry.js:202`](../../plugins/airfoils/geometry.js#L202) — `function outline(center,upper,lower,group) {`
+- [`plugins/airfoils/geometry.js:246`](../../plugins/airfoils/geometry.js#L246) — `const elevator=points(model.tailCode).map(([u,v])=>[tailX+u*tailLength,v*tailLength]);`
+- [`plugins/airfoils/geometry.js:252`](../../plugins/airfoils/geometry.js#L252) — `const marker=CAD.transform(entity,([u,v])=>[u+dx,v]);`
+- [`plugins/airfoils/geometry.js:259`](../../plugins/airfoils/geometry.js#L259) — `const rudderView=CAD.transform(rudder,([u,v])=>[u-length*.43,v-height*(sleek?1.03:1.22)+rudderTop]);`
+- [`plugins/airfoils/geometry.js:271`](../../plugins/airfoils/geometry.js#L271) — `function arrange(panels,gap) {`
+
+## plugins/airfoils/plugin.js
+
+- [`plugins/airfoils/plugin.js:12`](../../plugins/airfoils/plugin.js#L12) — `function mount(root,api,snapshot) {`
+- [`plugins/airfoils/plugin.js:36`](../../plugins/airfoils/plugin.js#L36) — `function field(key,value,options,container=fields) {`
+- [`plugins/airfoils/plugin.js:64`](../../plugins/airfoils/plugin.js#L64) — `function group(title,open,parent=fields) {`
+- [`plugins/airfoils/plugin.js:98`](../../plugins/airfoils/plugin.js#L98) — `function value(key) {`
+- [`plugins/airfoils/plugin.js:105`](../../plugins/airfoils/plugin.js#L105) — `const readFields=()=>Object.fromEntries(Object.entries(inputs).map(([key,{input}])=>[key,input.value]));`
+- [`plugins/airfoils/plugin.js:107`](../../plugins/airfoils/plugin.js#L107) — `function flash(input) {`
+- [`plugins/airfoils/plugin.js:112`](../../plugins/airfoils/plugin.js#L112) — `function paintAnnotations() {`
+- [`plugins/airfoils/plugin.js:113`](../../plugins/airfoils/plugin.js#L113) — `const keys=Object.entries(inputs).filter(([key,{input,label}])=>`
+- [`plugins/airfoils/plugin.js:117`](../../plugins/airfoils/plugin.js#L117) — `const visible=allMeasures?keys:keys.filter(key=>key===activeKey);`
+- [`plugins/airfoils/plugin.js:129`](../../plugins/airfoils/plugin.js#L129) — `function guide(key,index) {`
+- [`plugins/airfoils/plugin.js:162`](../../plugins/airfoils/plugin.js#L162) — `const panels=Object.fromEntries(['plan','ribs','tail','body'].map(key=>{`
+- [`plugins/airfoils/plugin.js:177`](../../plugins/airfoils/plugin.js#L177) — `function zoomAt(factor,x=0,y=0) {`
+- [`plugins/airfoils/plugin.js:184`](../../plugins/airfoils/plugin.js#L184) — `reset.onclick=()=>{panel.zoom=1;panel.offset=[0,0];drawPanel(panel);};`
+- [`plugins/airfoils/plugin.js:185`](../../plugins/airfoils/plugin.js#L185) — `canvas.addEventListener('wheel',event=>{`
+- [`plugins/airfoils/plugin.js:190`](../../plugins/airfoils/plugin.js#L190) — `canvas.onkeydown=event=>{`
+- [`plugins/airfoils/plugin.js:197`](../../plugins/airfoils/plugin.js#L197) — `canvas.onpointerdown=event=>{`
+- [`plugins/airfoils/plugin.js:202`](../../plugins/airfoils/plugin.js#L202) — `canvas.onpointermove=event=>{`
+- [`plugins/airfoils/plugin.js:209`](../../plugins/airfoils/plugin.js#L209) — `canvas.onlostpointercapture=()=>{pointer=null;};`
+- [`plugins/airfoils/plugin.js:212`](../../plugins/airfoils/plugin.js#L212) — `function drawPanel(panel) {`
+- [`plugins/airfoils/plugin.js:243`](../../plugins/airfoils/plugin.js#L243) — `function draw() {`
+- [`plugins/airfoils/plugin.js:248`](../../plugins/airfoils/plugin.js#L248) — `toggle.onclick=()=>{allMeasures=!allMeasures;draw();};`
+- [`plugins/airfoils/plugin.js:249`](../../plugins/airfoils/plugin.js#L249) — `form.addEventListener('focusin',event=>{`
+- [`plugins/airfoils/plugin.js:250`](../../plugins/airfoils/plugin.js#L250) — `const key=Object.keys(inputs).find(key=>inputs[key].input===event.target);`
+- [`plugins/airfoils/plugin.js:253`](../../plugins/airfoils/plugin.js#L253) — `fields.addEventListener('toggle',draw,true);`
+- [`plugins/airfoils/plugin.js:254`](../../plugins/airfoils/plugin.js#L254) — `function render() {`
+- [`plugins/airfoils/plugin.js:265`](../../plugins/airfoils/plugin.js#L265) — `const candidateSpars=sparRows.map((_,i)=>{`
+- [`plugins/airfoils/plugin.js:266`](../../plugins/airfoils/plugin.js#L266) — `const row=Object.fromEntries(['shape','start','end','width','height','offset'].map(key=>[key,value(i+key)]));`
+- [`plugins/airfoils/plugin.js:275`](../../plugins/airfoils/plugin.js#L275) — `const candidate=Object.fromEntries(['mode','root','tip','span','rootChord','tipChord','sweep','twist','count','gap','clearance'].map(key=>[key,value(key)]));`
+- [`plugins/airfoils/plugin.js:311`](../../plugins/airfoils/plugin.js#L311) — `const category=entity=>{`
+- [`plugins/airfoils/plugin.js:330`](../../plugins/airfoils/plugin.js#L330) — `function commit(input) {`
+- [`plugins/airfoils/plugin.js:331`](../../plugins/airfoils/plugin.js#L331) — `const key=Object.keys(inputs).find(key=>inputs[key].input===input);`
+- [`plugins/airfoils/plugin.js:362`](../../plugins/airfoils/plugin.js#L362) — `form.addEventListener('input',event=>{`
+- [`plugins/airfoils/plugin.js:370`](../../plugins/airfoils/plugin.js#L370) — `form.addEventListener('change',event=>commit(event.target));`
+- [`plugins/airfoils/plugin.js:371`](../../plugins/airfoils/plugin.js#L371) — `form.addEventListener('focusout',event=>{`
+- [`plugins/airfoils/plugin.js:374`](../../plugins/airfoils/plugin.js#L374) — `form.addEventListener('keydown',event=>{`
+- [`plugins/airfoils/plugin.js:380`](../../plugins/airfoils/plugin.js#L380) — `form.addEventListener('submit',event=>{`
+
+## plugins/drone/geometry.js
+
+- [`plugins/drone/geometry.js:9`](../../plugins/drone/geometry.js#L9) — `const poly=(p,vectorGroup)=>({type:'poly',p,closed:true,vectorGroup});`
+- [`plugins/drone/geometry.js:10`](../../plugins/drone/geometry.js#L10) — `const rect=(x,y,w,h,group)=>poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],group);`
+- [`plugins/drone/geometry.js:11`](../../plugins/drone/geometry.js#L11) — `const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);`
+- [`plugins/drone/geometry.js:12`](../../plugins/drone/geometry.js#L12) — `const area=p=>Math.abs(p.reduce((sum,[x,y],i)=>{`
+- [`plugins/drone/geometry.js:15`](../../plugins/drone/geometry.js#L15) — `const finite=(...values)=>values.every(Number.isFinite);`
+- [`plugins/drone/geometry.js:16`](../../plugins/drone/geometry.js#L16) — `const positive=(...values)=>finite(...values)&&values.every(x=>x>0);`
+- [`plugins/drone/geometry.js:17`](../../plugins/drone/geometry.js#L17) — `function fits(outline,hole) {`
+- [`plugins/drone/geometry.js:28`](../../plugins/drone/geometry.js#L28) — `function defaults(prop,count) {`
+- [`plugins/drone/geometry.js:37`](../../plugins/drone/geometry.js#L37) — `function build(c,mounts=[]) {`
+- [`plugins/drone/geometry.js:54`](../../plugins/drone/geometry.js#L54) — `const at=(r,s)=>[r*x-s*y,r*y+s*x];`
+- [`plugins/drone/geometry.js:65`](../../plugins/drone/geometry.js#L65) — `const drill=(x,y,dx,dy,d)=>[-dx/2,dx/2].flatMap(u=>`
+- [`plugins/drone/geometry.js:75`](../../plugins/drone/geometry.js#L75) — `const topHoles=[...spacerHoles,...mounts.filter(m=>m.enabled&&m.panel==='top')`
+- [`plugins/drone/geometry.js:77`](../../plugins/drone/geometry.js#L77) — `function plate(outline,holes,group) {`
+- [`plugins/drone/geometry.js:81`](../../plugins/drone/geometry.js#L81) — `const net=area(outline)-holes.reduce((sum,hole)=>sum+Math.PI*hole.r**2,0);`
+- [`plugins/drone/geometry.js:85`](../../plugins/drone/geometry.js#L85) — `const sideWidth=Math.max(...outline.map(p=>p[1]))-Math.min(...outline.map(p=>p[1]));`
+
+## plugins/drone/plugin.js
+
+- [`plugins/drone/plugin.js:11`](../../plugins/drone/plugin.js#L11) — `function mount(root,api,snapshot) {`
+- [`plugins/drone/plugin.js:23`](../../plugins/drone/plugin.js#L23) — `function field(key,start,options,parent=fields,prefix='') {`
+- [`plugins/drone/plugin.js:39`](../../plugins/drone/plugin.js#L39) — `function group(key,open=false) {`
+- [`plugins/drone/plugin.js:46`](../../plugins/drone/plugin.js#L46) — `const count=field('count',n,[4,6,8].map(n=>[n,n]));`
+- [`plugins/drone/plugin.js:47`](../../plugins/drone/plugin.js#L47) — `const prop=field('prop',p,sizes.map(n=>[n,n+'″   ·   '+measure.format(n*25.4)+' mm']));`
+- [`plugins/drone/plugin.js:72`](../../plugins/drone/plugin.js#L72) — `const tabs=new Map(['frame','lid','side'].map(key=>{`
+- [`plugins/drone/plugin.js:75`](../../plugins/drone/plugin.js#L75) — `tab.onclick=()=>{view=key;draw();};`
+- [`plugins/drone/plugin.js:79`](../../plugins/drone/plugin.js#L79) — `const value=({input})=>input.type==='checkbox'?input.checked`
+- [`plugins/drone/plugin.js:81`](../../plugins/drone/plugin.js#L81) — `const read=key=>value(inputs[key]);`
+- [`plugins/drone/plugin.js:83`](../../plugins/drone/plugin.js#L83) — `function draw() {`
+- [`plugins/drone/plugin.js:91`](../../plugins/drone/plugin.js#L91) — `const disks=model.motors.map(c=>({type:'circle',c,r:model.propRadius}));`
+- [`plugins/drone/plugin.js:104`](../../plugins/drone/plugin.js#L104) — `function render() {`
+- [`plugins/drone/plugin.js:106`](../../plugins/drone/plugin.js#L106) — `const mounts=mountKeys.map(name=>{`
+- [`plugins/drone/plugin.js:113`](../../plugins/drone/plugin.js#L113) — `const config=Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,value(input)]));`
+- [`plugins/drone/plugin.js:127`](../../plugins/drone/plugin.js#L127) — `for(const control of [count,prop]) control.addEventListener('input',()=>{`
+- [`plugins/drone/plugin.js:131`](../../plugins/drone/plugin.js#L131) — `board.addEventListener('input',()=>{`
+- [`plugins/drone/plugin.js:135`](../../plugins/drone/plugin.js#L135) — `for(const key of ['fcX','fcY','fcHole']) inputs[key].input.addEventListener('input',()=>{board.value='custom';});`
+- [`plugins/drone/plugin.js:136`](../../plugins/drone/plugin.js#L136) — `form.addEventListener('input',render);form.addEventListener('change',render);`
+- [`plugins/drone/plugin.js:137`](../../plugins/drone/plugin.js#L137) — `form.onsubmit=event=>{`
+- [`plugins/drone/plugin.js:141`](../../plugins/drone/plugin.js#L141) — `const x=Math.max(...model.base.entities[0].p.map(p=>p[0]))+Math.max(...model.lid.entities[0].p.map(p=>p[0]))+15;`
+- [`plugins/drone/plugin.js:142`](../../plugins/drone/plugin.js#L142) — `const entities=[...model.base.entities.map(e=>({...e,layer:layers[0]})),`
+
+## plugins/host.js
+
+- [`plugins/host.js:2`](../../plugins/host.js#L2) — `const VelocivectorPlugins=(()=>{`
+- [`plugins/host.js:6`](../../plugins/host.js#L6) — `const personalIds=new Set((launchOptions.get('personalPlugins')??'').split(',').filter(id=>idPattern.test(id)));`
+- [`plugins/host.js:7`](../../plugins/host.js#L7) — `const personalRoot=(()=>{`
+- [`plugins/host.js:15`](../../plugins/host.js#L15) — `const isPluginFolder=folder=>folder.name.toLowerCase()===personalFolderName.toLowerCase();`
+- [`plugins/host.js:19`](../../plugins/host.js#L19) — `function preferences(plugin) {`
+- [`plugins/host.js:22`](../../plugins/host.js#L22) — `try {stored=JSON.parse(localStorage.getItem('velocivector-plugin:'+plugin.id)??'null');} catch {}`
+- [`plugins/host.js:32`](../../plugins/host.js#L32) — `function savePreferences(plugin) {`
+- [`plugins/host.js:33`](../../plugins/host.js#L33) — `try {localStorage.setItem('velocivector-plugin:'+plugin.id,JSON.stringify(preferences(plugin)));} catch {}`
+- [`plugins/host.js:35`](../../plugins/host.js#L35) — `function language(plugin) {`
+- [`plugins/host.js:40`](../../plugins/host.js#L40) — `function translate(plugin,key,fallback=key) {`
+- [`plugins/host.js:45`](../../plugins/host.js#L45) — `function insert(batch,{layer=activeLayer,units='document',offset=[0,0]}={}) {`
+- [`plugins/host.js:55`](../../plugins/host.js#L55) — `const used=new Set(doc.layers.map(item=>item.name.toUpperCase()));`
+- [`plugins/host.js:67`](../../plugins/host.js#L67) — `const added=batch.entities.map(({key,vectorGroup,layer:target,...geometry},index)=>{`
+- [`plugins/host.js:73`](../../plugins/host.js#L73) — `const converted=G.transform(geometry,point=>G.mul(G.add(point,offset),factor),0,factor);`
+- [`plugins/host.js:80`](../../plugins/host.js#L80) — `const relations=(batch.constraints??[]).map(({refs,...data})=>{`
+- [`plugins/host.js:81`](../../plugins/host.js#L81) — `const relation={...data,refs:refs.map(({key,kind,index})=>({id:ids.get(key),kind,index}))};`
+- [`plugins/host.js:89`](../../plugins/host.js#L89) — `const map=new Map(added.map(entity=>[entity.id,entity]));`
+- [`plugins/host.js:96`](../../plugins/host.js#L96) — `function insertDrawing(source) {`
+- [`plugins/host.js:100`](../../plugins/host.js#L100) — `const scale=point=>G.mul(point,factor);`
+- [`plugins/host.js:101`](../../plugins/host.js#L101) — `const names=new Set(doc.layers.map(layer=>layer.name.toUpperCase()));`
+- [`plugins/host.js:103`](../../plugins/host.js#L103) — `const reserved=new Set(doc.layers.flatMap(layer=>(layer.origins??[]).map(origin=>origin.name)));`
+- [`plugins/host.js:105`](../../plugins/host.js#L105) — `const layers=model.layers.map(layer=>{`
+- [`plugins/host.js:110`](../../plugins/host.js#L110) — `const origins=(layer.origins??[]).map(origin=>{`
+- [`plugins/host.js:119`](../../plugins/host.js#L119) — `const entities=model.entities.map(entity=>{`
+- [`plugins/host.js:127`](../../plugins/host.js#L127) — `const mapped=(model.constraints??[]).map(relation=>{`
+- [`plugins/host.js:128`](../../plugins/host.js#L128) — `const refs=relation.refs.map(ref=>ref.kind==='origin'`
+- [`plugins/host.js:133`](../../plugins/host.js#L133) — `const next={...relation,refs,layer:layersByName.get(relation.layer)??entities.find(e=>e.id===refs[0]?.id)?.layer,`
+- [`plugins/host.js:137`](../../plugins/host.js#L137) — `const texts=(model.texts??[]).map(text=>identity({...text,p:scale(text.p),layer:layersByName.get(text.layer),`
+- [`plugins/host.js:141`](../../plugins/host.js#L141) — `const map=new Map(batch.entities.map(entity=>[entity.id,entity]));`
+- [`plugins/host.js:148`](../../plugins/host.js#L148) — `function preview(canvas,entities,{zoom=1,offset=[0,0],extraBounds=[]}={}) {`
+- [`plugins/host.js:149`](../../plugins/host.js#L149) — `const points=entities.map(entity=>({entity,trace:G.trace(entity,4)}));`
+- [`plugins/host.js:159`](../../plugins/host.js#L159) — `const project=([x,y])=>[w/2+offset[0]+(x-center[0])*scale,h/2+offset[1]-(y-center[1])*scale];`
+- [`plugins/host.js:171`](../../plugins/host.js#L171) — `function previewDrawing(canvas,drawing,{dimensions=[]}={}) {`
+- [`plugins/host.js:172`](../../plugins/host.js#L172) — `const entities=new Map(drawing.entities.map(entity=>[entity.id,entity]));`
+- [`plugins/host.js:174`](../../plugins/host.js#L174) — `const textRuns=(drawing.texts??[]).map(text=>({`
+- [`plugins/host.js:177`](../../plugins/host.js#L177) — `const extraBounds=textRuns.flatMap(({glyphs})=>glyphs.flatMap(glyph=>{`
+- [`plugins/host.js:183`](../../plugins/host.js#L183) — `const layout=dimensionLayout(c,entities,p=>p,1);`
+- [`plugins/host.js:203`](../../plugins/host.js#L203) — `const line=points=>{`
+- [`plugins/host.js:227`](../../plugins/host.js#L227) — `function previewReferences(drawing,onChange) {`
+- [`plugins/host.js:228`](../../plugins/host.js#L228) — `const layers=new Map(drawing.layers.filter(layer=>layer.visible).map(layer=>[layer.name,layer]));`
+- [`plugins/host.js:229`](../../plugins/host.js#L229) — `const entities=new Map(drawing.entities.map(entity=>[entity.id,entity]));`
+- [`plugins/host.js:231`](../../plugins/host.js#L231) — `const images=[...layers.values()].reverse().filter(layer=>layer.raster).map(({raster})=>{`
+- [`plugins/host.js:237`](../../plugins/host.js#L237) — `bitmap.onload=onChange;`
+- [`plugins/host.js:241`](../../plugins/host.js#L241) — `const texts=(drawing.texts??[]).filter(text=>layers.has(text.layer)).map(text=>{`
+- [`plugins/host.js:274`](../../plugins/host.js#L274) — `async function checkWorkshopFolder(plugin,folder) {`
+- [`plugins/host.js:281`](../../plugins/host.js#L281) — `async function removeWorkshop(plugin,parent,folder,source) {`
+- [`plugins/host.js:303`](../../plugins/host.js#L303) — `try {localStorage.removeItem('velocivector-plugin:'+plugin.id);} catch {}`
+- [`plugins/host.js:322`](../../plugins/host.js#L322) — `function context(plugin) {`
+- [`plugins/host.js:359`](../../plugins/host.js#L359) — `input.onchange=()=>resolve(input.files[0]??null);`
+- [`plugins/host.js:360`](../../plugins/host.js#L360) — `input.oncancel=()=>resolve(null);`
+- [`plugins/host.js:373`](../../plugins/host.js#L373) — `function register(plugin) {`
+- [`plugins/host.js:388`](../../plugins/host.js#L388) — `const format={extension:entry.extension,mime:entry.mime,write:(drawing,options)=>`
+- [`plugins/host.js:395`](../../plugins/host.js#L395) — `function workshopWindow(plugin,entry) {`
+- [`plugins/host.js:400`](../../plugins/host.js#L400) — `let size=Array.isArray(stored.size)&&stored.size.length===2&&stored.size.every(value=>Number.isFinite(value)&&value>0)?stored.size:null;`
+- [`plugins/host.js:403`](../../plugins/host.js#L403) — `const viewport=()=>[document.documentElement.clientWidth,document.documentElement.clientHeight];`
+- [`plugins/host.js:405`](../../plugins/host.js#L405) — `const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));`
+- [`plugins/host.js:406`](../../plugins/host.js#L406) — `function apply() {`
+- [`plugins/host.js:420`](../../plugins/host.js#L420) — `function save() {`
+- [`plugins/host.js:424`](../../plugins/host.js#L424) — `function adjust(rect,dx,dy,resize) {`
+- [`plugins/host.js:438`](../../plugins/host.js#L438) — `control.addEventListener('pointerdown',event=>{`
+- [`plugins/host.js:444`](../../plugins/host.js#L444) — `control.addEventListener('pointermove',event=>{`
+- [`plugins/host.js:450`](../../plugins/host.js#L450) — `control.addEventListener('lostpointercapture',event=>{`
+- [`plugins/host.js:455`](../../plugins/host.js#L455) — `(resize?grip:title).addEventListener('keydown',event=>{`
+- [`plugins/host.js:465`](../../plugins/host.js#L465) — `window.addEventListener('resize',apply,options);`
+- [`plugins/host.js:474`](../../plugins/host.js#L474) — `function mountWorkshop(plugin,entry,api,snapshot) {`
+- [`plugins/host.js:478`](../../plugins/host.js#L478) — `const caption=(key,fallback)=>translate(plugin,key,fallback);`
+- [`plugins/host.js:480`](../../plugins/host.js#L480) — `function showWorkshop(state) {`
+- [`plugins/host.js:484`](../../plugins/host.js#L484) — `function cleanup() {`
+- [`plugins/host.js:489`](../../plugins/host.js#L489) — `function heading() {`
+- [`plugins/host.js:501`](../../plugins/host.js#L501) — `function preferencesPanel() {`
+- [`plugins/host.js:509`](../../plugins/host.js#L509) — `const auto=()=>{`
+- [`plugins/host.js:514`](../../plugins/host.js#L514) — `locale.onchange=()=>{values.language=locale.value;savePreferences(plugin);auto();};`
+- [`plugins/host.js:515`](../../plugins/host.js#L515) — `const addField=(label,field)=>{`
+- [`plugins/host.js:531`](../../plugins/host.js#L531) — `field.onchange=()=>{`
+- [`plugins/host.js:542`](../../plugins/host.js#L542) — `reset.onclick=()=>{values.values={};values.language='auto';savePreferences(plugin);auto();};`
+- [`plugins/host.js:546`](../../plugins/host.js#L546) — `function aboutPanel() {`
+- [`plugins/host.js:552`](../../plugins/host.js#L552) — `function show(page) {`
+- [`plugins/host.js:560`](../../plugins/host.js#L560) — `button.setAttribute('aria-pressed',String(id===page));button.onclick=()=>show(id);return button;`
+- [`plugins/host.js:572`](../../plugins/host.js#L572) — `function scriptUrl(path) {`
+- [`plugins/host.js:577`](../../plugins/host.js#L577) — `function localScript(path) {`
+- [`plugins/host.js:581`](../../plugins/host.js#L581) — `script.src=scriptUrl(path);script.onload=resolve;script.onerror=reject;`
+- [`plugins/host.js:586`](../../plugins/host.js#L586) — `function registerAsync(id,factory) {`
+- [`plugins/host.js:591`](../../plugins/host.js#L591) — `function refresh() {`
+- [`plugins/host.js:623`](../../plugins/host.js#L623) — `dialog.addEventListener('close',()=>{`
+- [`plugins/host.js:631`](../../plugins/host.js#L631) — `async function start() {`
+- [`plugins/host.js:644`](../../plugins/host.js#L644) — `async function openWorkshop(pluginId,workshopId,snapshot) {`
+- [`plugins/host.js:647`](../../plugins/host.js#L647) — `const entry=record?.entries.find(item=>item.method==='mount'&&item.entry.id===workshopId)?.entry;`
+- [`plugins/host.js:662`](../../plugins/host.js#L662) — `function initialize() {return ready??=start();}`
+
+## plugins/transmission-core.js
+
+- [`plugins/transmission-core.js:4`](../../plugins/transmission-core.js#L4) — `const polar=(c,r,a)=>[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)];`
+- [`plugins/transmission-core.js:5`](../../plugins/transmission-core.js#L5) — `const loop=p=>({type:'poly',p,closed:true});`
+- [`plugins/transmission-core.js:6`](../../plugins/transmission-core.js#L6) — `const involute=t=>t-Math.atan(t);`
+- [`plugins/transmission-core.js:7`](../../plugins/transmission-core.js#L7) — `const diameter=(teeth,module)=>teeth*module;`
+- [`plugins/transmission-core.js:8`](../../plugins/transmission-core.js#L8) — `const pitchPulley=(teeth,pitch)=>teeth*pitch/Math.PI;`
+- [`plugins/transmission-core.js:10`](../../plugins/transmission-core.js#L10) — `function gear(c,z,m,angle,phase,internal=false) {`
+- [`plugins/transmission-core.js:14`](../../plugins/transmission-core.js#L14) — `const inv=radius=>involute(Math.sqrt(Math.max(0,(radius/base)**2-1)));`
+- [`plugins/transmission-core.js:16`](../../plugins/transmission-core.js#L16) — `const half=radius=>Math.PI/(2*z)+direction*(inv(r)-inv(radius));`
+- [`plugins/transmission-core.js:21`](../../plugins/transmission-core.js#L21) — `const flank=Array.from({length:7},(_,i)=>start+(high-start)*i/6);`
+- [`plugins/transmission-core.js:32`](../../plugins/transmission-core.js#L32) — `function rack(count,m,angle) {`
+- [`plugins/transmission-core.js:43`](../../plugins/transmission-core.js#L43) — `function pulley(c,z,pitch,profile) {`
+- [`plugins/transmission-core.js:55`](../../plugins/transmission-core.js#L55) — `function belt(r1,r2,d) {`
+- [`plugins/transmission-core.js:66`](../../plugins/transmission-core.js#L66) — `function beltLengthAt(r1,r2,d) {`
+- [`plugins/transmission-core.js:70`](../../plugins/transmission-core.js#L70) — `function nearestPitchLength(length,pitch) {`
+- [`plugins/transmission-core.js:77`](../../plugins/transmission-core.js#L77) — `function centerDistance(r1,r2,length) {`
+- [`plugins/transmission-core.js:86`](../../plugins/transmission-core.js#L86) — `function build({mode,teeth,module:m,pressure,pitch,distance,length,planets,profile}) {`
+- [`plugins/transmission-core.js:102`](../../plugins/transmission-core.js#L102) — `const ref=(key,kind,index=0)=>({key,kind,index});`
+- [`plugins/transmission-core.js:103`](../../plugins/transmission-core.js#L103) — `function add(c,z,phase=0,inside=false) {`
+- [`plugins/transmission-core.js:117`](../../plugins/transmission-core.js#L117) — `function mesh(z1,z2,phase,axis) {`
+- [`plugins/transmission-core.js:190`](../../plugins/transmission-core.js#L190) — `function mount(root,api,pulleys,state) {`
+- [`plugins/transmission-core.js:200`](../../plugins/transmission-core.js#L200) — `function field(id,input) {`
+- [`plugins/transmission-core.js:205`](../../plugins/transmission-core.js#L205) — `function select(id,list) {`
+- [`plugins/transmission-core.js:210`](../../plugins/transmission-core.js#L210) — `function input(id,value,type='number') {`
+- [`plugins/transmission-core.js:216`](../../plugins/transmission-core.js#L216) — `const preferred=key=>api.toolDefault(key,defaults[key][1]);`
+- [`plugins/transmission-core.js:236`](../../plugins/transmission-core.js#L236) — `function roundBeltLength() {`
+- [`plugins/transmission-core.js:247`](../../plugins/transmission-core.js#L247) — `function confirmBeltLength() {`
+- [`plugins/transmission-core.js:251`](../../plugins/transmission-core.js#L251) — `function render() {`
+- [`plugins/transmission-core.js:252`](../../plugins/transmission-core.js#L252) — `const kind=mode.value, value=id=>params[id].input.value, number=id=>params[id].input.valueAsNumber;`
+- [`plugins/transmission-core.js:275`](../../plugins/transmission-core.js#L275) — `mode.oninput=()=>{params.teeth.input.value=preferred('transmissionTeeth-'+mode.value);};`
+- [`plugins/transmission-core.js:276`](../../plugins/transmission-core.js#L276) — `beltLengthField.onchange=confirmBeltLength;`
+- [`plugins/transmission-core.js:277`](../../plugins/transmission-core.js#L277) — `beltLengthField.onkeydown=event=>{`
+- [`plugins/transmission-core.js:282`](../../plugins/transmission-core.js#L282) — `beltLengthField.onanimationend=()=>beltLengthField.classList.remove('belt-length-adjusted');`
+- [`plugins/transmission-core.js:283`](../../plugins/transmission-core.js#L283) — `params.pitch.input.onchange=confirmBeltLength;`
+- [`plugins/transmission-core.js:284`](../../plugins/transmission-core.js#L284) — `form.oninput=render;`
+- [`plugins/transmission-core.js:285`](../../plugins/transmission-core.js#L285) — `form.onsubmit=event=>{`
+- [`plugins/transmission-core.js:294`](../../plugins/transmission-core.js#L294) — `function manifest(pulleys,messages) {`
+- [`plugins/transmission-core.js:300`](../../plugins/transmission-core.js#L300) — `try {previous=JSON.parse(localStorage.getItem('velocivector-tool-defaults')??'{}')??{};} catch {}`
+
+## plugins/workshop-builder/model.js
+
+- [`plugins/workshop-builder/model.js:8`](../../plugins/workshop-builder/model.js#L8) — `const dimensions=source=>{`
+- [`plugins/workshop-builder/model.js:18`](../../plugins/workshop-builder/model.js#L18) — `const nameOf=entry=>entry.dimension.dimensionName??entry.key;`
+- [`plugins/workshop-builder/model.js:19`](../../plugins/workshop-builder/model.js#L19) — `function dimensionDrivers(source) {`
+- [`plugins/workshop-builder/model.js:21`](../../plugins/workshop-builder/model.js#L21) — `const names=new Map(entries.map(entry=>[nameOf(entry).toUpperCase(),entry]));`
+- [`plugins/workshop-builder/model.js:23`](../../plugins/workshop-builder/model.js#L23) — `function resolve(entry,seen=new Set()) {`
+- [`plugins/workshop-builder/model.js:47`](../../plugins/workshop-builder/model.js#L47) — `const operandKey=(key,index)=>key+'@'+index;`
+- [`plugins/workshop-builder/model.js:48`](../../plugins/workshop-builder/model.js#L48) — `function parametersFor(drivers,definition) {`
+- [`plugins/workshop-builder/model.js:49`](../../plugins/workshop-builder/model.js#L49) — `const entries=new Map(drivers.map(driver=>[driver.key,driver]));`
+- [`plugins/workshop-builder/model.js:67`](../../plugins/workshop-builder/model.js#L67) — `function recipe(raw) {`
+- [`plugins/workshop-builder/model.js:81`](../../plugins/workshop-builder/model.js#L81) — `function editText(text,changes) {`
+- [`plugins/workshop-builder/model.js:95`](../../plugins/workshop-builder/model.js#L95) — `function build(source,definition,values,activeLayers,textEdits=new Map()) {`
+- [`plugins/workshop-builder/model.js:101`](../../plugins/workshop-builder/model.js#L101) — `const layers=source.layers.filter(l=>chosen.has(l.name)&&!l.raster).map(l=>({...l,visible:true}));`
+- [`plugins/workshop-builder/model.js:102`](../../plugins/workshop-builder/model.js#L102) — `const items=source.entities.filter(e=>layers.some(l=>l.name===e.layer));`
+- [`plugins/workshop-builder/model.js:103`](../../plugins/workshop-builder/model.js#L103) — `const ids=new Set(items.map(e=>e.id));`
+- [`plugins/workshop-builder/model.js:105`](../../plugins/workshop-builder/model.js#L105) — `const catalogue=new Map(drivers.map(item=>[item.index,item]));`
+- [`plugins/workshop-builder/model.js:106`](../../plugins/workshop-builder/model.js#L106) — `const params=new Map(parametersFor(drivers,definition).map(p=>[p.key,p]));`
+- [`plugins/workshop-builder/model.js:126`](../../plugins/workshop-builder/model.js#L126) — `const terms=driver.terms.map((term,i)=>values.get(operandKey(p.key,i))??term);`
+- [`plugins/workshop-builder/model.js:136`](../../plugins/workshop-builder/model.js#L136) — `const editable=new Set(definition.layers.filter(l=>l.role!=='off'&&l.textEditable!==false).map(l=>l.name));`
+- [`plugins/workshop-builder/model.js:137`](../../plugins/workshop-builder/model.js#L137) — `const candidates=(source.texts??[]).filter(t=>chosen.has(t.layer)).map(t=>`
+- [`plugins/workshop-builder/model.js:139`](../../plugins/workshop-builder/model.js#L139) — `const texts=candidates.filter(t=>t.pathMode!=='linked'||ids.has(t.pathId));`
+- [`plugins/workshop-builder/model.js:145`](../../plugins/workshop-builder/model.js#L145) — `const map=new Map(solved.entities.map(e=>[e.id,e]));`
+- [`plugins/workshop-builder/model.js:147`](../../plugins/workshop-builder/model.js#L147) — `const solvedDimensions=new Map(solved.constraints.filter(F.isDimension).map(c=>[c.dimensionId,c]));`
+- [`plugins/workshop-builder/model.js:159`](../../plugins/workshop-builder/model.js#L159) — `const sourceScript=(id,{history,...source})=>'globalThis.VcvWorkshopSources??=Object.create(null);\n'+`
+- [`plugins/workshop-builder/model.js:161`](../../plugins/workshop-builder/model.js#L161) — `function projectFiles(definition,source) {`
+- [`plugins/workshop-builder/model.js:174`](../../plugins/workshop-builder/model.js#L174) — `function zip(id,files) {`
+- [`plugins/workshop-builder/model.js:185`](../../plugins/workshop-builder/model.js#L185) — `const record=(signature,size)=>{`
+
+## plugins/workshop-builder/runtime.js
+
+- [`plugins/workshop-builder/runtime.js:2`](../../plugins/workshop-builder/runtime.js#L2) — `const VcvWorkshopRuntime=(()=>{`
+- [`plugins/workshop-builder/runtime.js:4`](../../plugins/workshop-builder/runtime.js#L4) — `const node=(tag,text)=>{const element=document.createElement(tag);if(text!==undefined) element.textContent=text;return element;};`
+- [`plugins/workshop-builder/runtime.js:5`](../../plugins/workshop-builder/runtime.js#L5) — `function button(text,run) {`
+- [`plugins/workshop-builder/runtime.js:6`](../../plugins/workshop-builder/runtime.js#L6) — `const element=node('button',text);element.type='button';element.onclick=run;return element;`
+- [`plugins/workshop-builder/runtime.js:8`](../../plugins/workshop-builder/runtime.js#L8) — `function field(container,label,input) {`
+- [`plugins/workshop-builder/runtime.js:11`](../../plugins/workshop-builder/runtime.js#L11) — `function select(values,chosen) {`
+- [`plugins/workshop-builder/runtime.js:16`](../../plugins/workshop-builder/runtime.js#L16) — `function text(value,maxLength=100) {`
+- [`plugins/workshop-builder/runtime.js:19`](../../plugins/workshop-builder/runtime.js#L19) — `function number(api,value) {`
+- [`plugins/workshop-builder/runtime.js:22`](../../plugins/workshop-builder/runtime.js#L22) — `function workspace(container,api) {`
+- [`plugins/workshop-builder/runtime.js:32`](../../plugins/workshop-builder/runtime.js#L32) — `const repaint=()=>{`
+- [`plugins/workshop-builder/runtime.js:41`](../../plugins/workshop-builder/runtime.js#L41) — `async function read(directory,name) {`
+- [`plugins/workshop-builder/runtime.js:44`](../../plugins/workshop-builder/runtime.js#L44) — `async function write(directory,name,content) {`
+- [`plugins/workshop-builder/runtime.js:49`](../../plugins/workshop-builder/runtime.js#L49) — `const hasText=(source,layer)=>source.texts?.some(text=>text.layer===layer);`
+- [`plugins/workshop-builder/runtime.js:50`](../../plugins/workshop-builder/runtime.js#L50) — `const allowedLayer=(source,layer)=>!layer.raster&&(source.entities.some(e=>e.layer===layer.name)||hasText(source,layer.name));`
+- [`plugins/workshop-builder/runtime.js:51`](../../plugins/workshop-builder/runtime.js#L51) — `const nameId=name=>name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()`
+- [`plugins/workshop-builder/runtime.js:53`](../../plugins/workshop-builder/runtime.js#L53) — `const showError=(status,api,error)=>{`
+- [`plugins/workshop-builder/runtime.js:56`](../../plugins/workshop-builder/runtime.js#L56) — `const lengthLabel=(api,source,dimension)=>dimension.mode==='angle'?'°':api.t(Formats.units[source.units]);`
+- [`plugins/workshop-builder/runtime.js:57`](../../plugins/workshop-builder/runtime.js#L57) — `function workshopRemoval(view,api,id) {`
+- [`plugins/workshop-builder/runtime.js:59`](../../plugins/workshop-builder/runtime.js#L59) — `const start=button(t('removeWorkshop'),async()=>{`
+- [`plugins/workshop-builder/runtime.js:70`](../../plugins/workshop-builder/runtime.js#L70) — `const open=button(t('browseWorkshop'),async()=>{`
+- [`plugins/workshop-builder/runtime.js:76`](../../plugins/workshop-builder/runtime.js#L76) — `const cancel=button(t('cancelRemoval'),()=>{panel.remove();start.disabled=false;start.focus();});`
+- [`plugins/workshop-builder/runtime.js:77`](../../plugins/workshop-builder/runtime.js#L77) — `const confirm=button(t(source?'removeWithSource':'confirmRemoval'),async()=>{`
+- [`plugins/workshop-builder/runtime.js:103`](../../plugins/workshop-builder/runtime.js#L103) — `function mountBuilder(root,api,snapshot={},initial=null,back=null) {`
+- [`plugins/workshop-builder/runtime.js:108`](../../plugins/workshop-builder/runtime.js#L108) — `let capture=()=>draft, expanded=new Set(snapshot.expanded??[]);`
+- [`plugins/workshop-builder/runtime.js:111`](../../plugins/workshop-builder/runtime.js#L111) — `function replaceSource(next) {`
+- [`plugins/workshop-builder/runtime.js:114`](../../plugins/workshop-builder/runtime.js#L114) — `function render() {`
+- [`plugins/workshop-builder/runtime.js:130`](../../plugins/workshop-builder/runtime.js#L130) — `id.oninput=()=>{idEdited=true;};`
+- [`plugins/workshop-builder/runtime.js:131`](../../plugins/workshop-builder/runtime.js#L131) — `name.oninput=()=>{if(!idEdited) id.value=nameId(name.value);};`
+- [`plugins/workshop-builder/runtime.js:135`](../../plugins/workshop-builder/runtime.js#L135) — `const previous=draft.layers.find(entry=>entry.name===layer.name);`
+- [`plugins/workshop-builder/runtime.js:154`](../../plugins/workshop-builder/runtime.js#L154) — `const saved=configured.find(p=>p.key===key), box=node('details');`
+- [`plugins/workshop-builder/runtime.js:160`](../../plugins/workshop-builder/runtime.js#L160) — `box.ontoggle=()=>{if(box.open) expanded.add(key);else expanded.delete(key);update();};`
+- [`plugins/workshop-builder/runtime.js:171`](../../plugins/workshop-builder/runtime.js#L171) — `const config=(validate=false)=>{`
+- [`plugins/workshop-builder/runtime.js:172`](../../plugins/workshop-builder/runtime.js#L172) — `const limit=input=>input.value.trim()?input.valueAsNumber:null;`
+- [`plugins/workshop-builder/runtime.js:181`](../../plugins/workshop-builder/runtime.js#L181) — `const update=()=>{`
+- [`plugins/workshop-builder/runtime.js:182`](../../plugins/workshop-builder/runtime.js#L182) — `const active=new Set([...layers].filter(([,fields])=>fields.role.value!=='off').map(([key])=>key));`
+- [`plugins/workshop-builder/runtime.js:184`](../../plugins/workshop-builder/runtime.js#L184) — `const entities=source.entities.filter(e=>active.has(e.layer)), ids=new Set(entities.map(e=>e.id));`
+- [`plugins/workshop-builder/runtime.js:185`](../../plugins/workshop-builder/runtime.js#L185) — `const texts=(source.texts??[]).filter(t=>active.has(t.layer)&&(t.pathMode!=='linked'||ids.has(t.pathId)));`
+- [`plugins/workshop-builder/runtime.js:186`](../../plugins/workshop-builder/runtime.js#L186) — `const cotes=[...dimensionBoxes.values()].filter(({box,dimension})=>box.open&&`
+- [`plugins/workshop-builder/runtime.js:190`](../../plugins/workshop-builder/runtime.js#L190) — `for(const {role} of layers.values()) role.onchange=update;`
+- [`plugins/workshop-builder/runtime.js:191`](../../plugins/workshop-builder/runtime.js#L191) — `function output() {`
+- [`plugins/workshop-builder/runtime.js:196`](../../plugins/workshop-builder/runtime.js#L196) — `const d=available.find(entry=>entry.key===parameter.key).dimension;`
+- [`plugins/workshop-builder/runtime.js:235`](../../plugins/workshop-builder/runtime.js#L235) — `function mountGenerated(root,api,definition,embedded,state={}) {`
+- [`plugins/workshop-builder/runtime.js:238`](../../plugins/workshop-builder/runtime.js#L238) — `const source=()=>globalThis.VcvWorkshopSources[definition.id]??embedded;`
+- [`plugins/workshop-builder/runtime.js:239`](../../plugins/workshop-builder/runtime.js#L239) — `const runtime=()=>{`
+- [`plugins/workshop-builder/runtime.js:242`](../../plugins/workshop-builder/runtime.js#L242) — `const available=new Set(current.layers.filter(layer=>allowedLayer(current,layer)).map(layer=>layer.name));`
+- [`plugins/workshop-builder/runtime.js:243`](../../plugins/workshop-builder/runtime.js#L243) — `const roles=definition.layers.filter(layer=>available.has(layer.name));`
+- [`plugins/workshop-builder/runtime.js:244`](../../plugins/workshop-builder/runtime.js#L244) — `const variants=roles.filter(layer=>layer.role==='variant');`
+- [`plugins/workshop-builder/runtime.js:256`](../../plugins/workshop-builder/runtime.js#L256) — `const found=drivers.find(entry=>entry.key===p.key);`
+- [`plugins/workshop-builder/runtime.js:281`](../../plugins/workshop-builder/runtime.js#L281) — `const editableLayers=new Set(roles.filter(l=>l.role!=='off'&&l.textEditable!==false).map(l=>l.name));`
+- [`plugins/workshop-builder/runtime.js:282`](../../plugins/workshop-builder/runtime.js#L282) — `const textControls=(current.texts??[]).filter(text=>editableLayers.has(text.layer)).map((sourceText,index)=>{`
+- [`plugins/workshop-builder/runtime.js:315`](../../plugins/workshop-builder/runtime.js#L315) — `const readText=({fields},raw=false)=>Object.fromEntries(Object.entries(fields).map(([key,field])=>`
+- [`plugins/workshop-builder/runtime.js:319`](../../plugins/workshop-builder/runtime.js#L319) — `const insert=button(t('insert'),()=>{`
+- [`plugins/workshop-builder/runtime.js:324`](../../plugins/workshop-builder/runtime.js#L324) — `const capture=()=>({objects:Object.fromEntries(objects.map(([name,input])=>[name,input.checked])),`
+- [`plugins/workshop-builder/runtime.js:328`](../../plugins/workshop-builder/runtime.js#L328) — `function update() {`
+- [`plugins/workshop-builder/runtime.js:329`](../../plugins/workshop-builder/runtime.js#L329) — `const active=objects.filter(([,input])=>input.checked).map(([name])=>name);`
+- [`plugins/workshop-builder/runtime.js:331`](../../plugins/workshop-builder/runtime.js#L331) — `const chosen=new Set(active), ids=new Set(current.entities.filter(e=>chosen.has(e.layer)).map(e=>e.id));`
+- [`plugins/workshop-builder/runtime.js:357`](../../plugins/workshop-builder/runtime.js#L357) — `view.fields.addEventListener('change',update);`
+- [`plugins/workshop-builder/runtime.js:358`](../../plugins/workshop-builder/runtime.js#L358) — `view.fields.addEventListener('keydown',event=>{`
+- [`plugins/workshop-builder/runtime.js:391`](../../plugins/workshop-builder/runtime.js#L391) — `const manifest=(id,name,mount)=>({id,apiVersion:1,messages:VcvWorkshopMessages,`
+
+## project-history.js
+
+- [`project-history.js:2`](../../project-history.js#L2) — `const ProjectHistory=(()=>{`
+- [`project-history.js:4`](../../project-history.js#L4) — `const fields=state=>Object.keys(state).filter(key=>!arrays.includes(key)&&key!=='history'&&key!=='dimensionTableCsv');`
+- [`project-history.js:5`](../../project-history.js#L5) — `function pack(current,undo) {`
+- [`project-history.js:7`](../../project-history.js#L7) — `function entry(key,item) {`
+- [`project-history.js:18`](../../project-history.js#L18) — `const values=Object.fromEntries(fields(older).filter(key=>older[key]!==newer[key]).map(key=>[key,older[key]]));`
+- [`project-history.js:19`](../../project-history.js#L19) — `const remove=fields(newer).filter(key=>!Object.hasOwn(older,key));`
+- [`project-history.js:25`](../../project-history.js#L25) — `const changes=to.flatMap((item,i)=>item===from?.[i]?[]:[[i,entry(key,item)]]);`
+- [`project-history.js:33`](../../project-history.js#L33) — `function unpack(current,history,validate) {`
+
+## raster-editing.js
+
+- [`raster-editing.js:2`](../../raster-editing.js#L2) — `const RasterEditing=(()=>{`
+- [`raster-editing.js:3`](../../raster-editing.js#L3) — `function enhance(source,{brightness=0,contrast=0,opacity=100,colors=[],erase=[],tolerance=5}={}) {`
+- [`raster-editing.js:6`](../../raster-editing.js#L6) — `const lookup=Float32Array.from({length:256},(_,value)=>(value-128)*slope+128+brightness*2.55);`
+- [`raster-editing.js:14`](../../raster-editing.js#L14) — `const matches=([red,green,blue])=>(r-red)**2+(g-green)**2+(b-blue)**2<=threshold;`
+- [`raster-editing.js:21`](../../raster-editing.js#L21) — `function apply(context,width,height,settings) {`
+- [`raster-editing.js:31`](../../raster-editing.js#L31) — `function plan(width,height,{crop,quad,angle=0}={}) {`
+- [`raster-editing.js:32`](../../raster-editing.js#L32) — `let w=width,h=height,map=(x,y)=>[x,y],orientation=0;`
+- [`raster-editing.js:35`](../../raster-editing.js#L35) — `const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);`
+- [`raster-editing.js:56`](../../raster-editing.js#L56) — `function validQuad(points) {`
+- [`raster-editing.js:58`](../../raster-editing.js#L58) — `const turns=points.map(([x,y],i)=>{`
+- [`raster-editing.js:65`](../../raster-editing.js#L65) — `function rectified(source,width,height,shape) {`
+- [`raster-editing.js:80`](../../raster-editing.js#L80) — `function binaryCleanup(data,width,height,options,ratio=1) {`
+- [`raster-editing.js:82`](../../raster-editing.js#L82) — `const gray=Uint8Array.from({length:width*height},(_,i)=>{`
+- [`raster-editing.js:126`](../../raster-editing.js#L126) — `const connect=(start,step,count)=>{`
+- [`raster-editing.js:162`](../../raster-editing.js#L162) — `function processPixels(source,width,height,settings,ratio=1) {`
+- [`raster-editing.js:168`](../../raster-editing.js#L168) — `function createWorker() {`
+- [`raster-editing.js:176`](../../raster-editing.js#L176) — `self.onmessage=async ({data:{file,width,height,settings}})=>{`
+
+## recent-projects.js
+
+- [`recent-projects.js:2`](../../recent-projects.js#L2) — `const RecentProjects=(()=>{`
+- [`recent-projects.js:8`](../../recent-projects.js#L8) — `function storage() {`
+- [`recent-projects.js:10`](../../recent-projects.js#L10) — `const request=indexedDB.open('velocivector-recent-projects',1);`
+- [`recent-projects.js:11`](../../recent-projects.js#L11) — `request.onupgradeneeded=()=>request.result.createObjectStore('files');`
+- [`recent-projects.js:12`](../../recent-projects.js#L12) — `request.onsuccess=()=>resolve(request.result);`
+- [`recent-projects.js:13`](../../recent-projects.js#L13) — `request.onerror=()=>reject(request.error);`
+- [`recent-projects.js:14`](../../recent-projects.js#L14) — `request.onblocked=()=>reject(Error('Recent projects database is blocked.'));`
+- [`recent-projects.js:17`](../../recent-projects.js#L17) — `const database=Promise.resolve().then(storage).catch(()=>null);`
+- [`recent-projects.js:18`](../../recent-projects.js#L18) — `async function restore() {`
+- [`recent-projects.js:23`](../../recent-projects.js#L23) — `request.onsuccess=()=>resolve(Array.isArray(request.result)?request.result.slice(0,limit):[]);`
+- [`recent-projects.js:24`](../../recent-projects.js#L24) — `request.onerror=()=>reject(request.error);`
+- [`recent-projects.js:27`](../../recent-projects.js#L27) — `const ready=restore().catch(()=>{});`
+- [`recent-projects.js:28`](../../recent-projects.js#L28) — `if(channel) channel.onmessage=()=>{`
+- [`recent-projects.js:31`](../../recent-projects.js#L31) — `const subscribe=callback=>{`
+- [`recent-projects.js:36`](../../recent-projects.js#L36) — `async function persist() {`
+- [`recent-projects.js:41`](../../recent-projects.js#L41) — `transaction.oncomplete=resolve;`
+- [`recent-projects.js:42`](../../recent-projects.js#L42) — `transaction.onabort=()=>reject(transaction.error);`
+- [`recent-projects.js:47`](../../recent-projects.js#L47) — `function remember(handle) {`
+- [`recent-projects.js:51`](../../recent-projects.js#L51) — `const matches=await Promise.all(entries.map(async entry=>{`
+- [`recent-projects.js:61`](../../recent-projects.js#L61) — `async function prepareForget(folder) {`
+- [`recent-projects.js:64`](../../recent-projects.js#L64) — `const removed=new Set((await Promise.all(entries.map(async entry=>{`
+- [`recent-projects.js:77`](../../recent-projects.js#L77) — `function relocate(from,to) {`
+- [`recent-projects.js:80`](../../recent-projects.js#L80) — `const matches=await Promise.all(entries.map(async entry=>{`
+
+## text-geometry.js
+
+- [`text-geometry.js:2`](../../text-geometry.js#L2) — `const TextGeometry=(G=>{`
+- [`text-geometry.js:7`](../../text-geometry.js#L7) — `const font=family=>em+'px '+(generic.has(family)?family:JSON.stringify(family));`
+- [`text-geometry.js:8`](../../text-geometry.js#L8) — `const clusters=text=>typeof Intl.Segmenter==='function'?`
+- [`text-geometry.js:11`](../../text-geometry.js#L11) — `function wordRange(text,index) {`
+- [`text-geometry.js:23`](../../text-geometry.js#L23) — `function course(entity,radius,scale) {`
+- [`text-geometry.js:76`](../../text-geometry.js#L76) — `function layout(text,entities,context,mm,carets) {`
+- [`text-geometry.js:86`](../../text-geometry.js#L86) — `const placement=(midpoint,y)=>{`
+- [`text-geometry.js:104`](../../text-geometry.js#L104) — `const addCaret=(index,x,y)=>{`
+- [`text-geometry.js:112`](../../text-geometry.js#L112) — `const glyphs=clusters(line).map(value=>({value,metrics:context.measureText(value)}));`
+- [`text-geometry.js:113`](../../text-geometry.js#L113) — `const tracking=text.letter/mm, advance=({metrics})=>metrics.width*sx;`
+- [`text-geometry.js:114`](../../text-geometry.js#L114) — `const width=glyphs.reduce((sum,glyph)=>sum+advance(glyph),0)+Math.max(0,glyphs.length-1)*tracking;`
+- [`text-geometry.js:132`](../../text-geometry.js#L132) — `function position(glyph,x,y) {`
+- [`text-geometry.js:138`](../../text-geometry.js#L138) — `function contours(mask,width,height) {`
+- [`text-geometry.js:140`](../../text-geometry.js#L140) — `const edge=(x,y,u,v)=>{`
+- [`text-geometry.js:164`](../../text-geometry.js#L164) — `const score=to=>x*(Math.floor(to/stride)-Math.floor(from/stride))-y*(to%stride-from%stride);`
+- [`text-geometry.js:172`](../../text-geometry.js#L172) — `const corners=ring.filter((p,i)=>{`
+- [`text-geometry.js:181`](../../text-geometry.js#L181) — `function simplify(points,tolerance) {`
+- [`text-geometry.js:186`](../../text-geometry.js#L186) — `const chain=list=>{`
+- [`text-geometry.js:203`](../../text-geometry.js#L203) — `function vectorize(text,entities,measure,canvas,mm) {`
+- [`text-geometry.js:214`](../../text-geometry.js#L214) — `const mask=Uint8Array.from({length:canvas.width*canvas.height},(_,i)=>data[i*4+3]>=128?1:0);`
+- [`text-geometry.js:219`](../../text-geometry.js#L219) — `const p=ring.map(([x,y])=>position(glyph,x,y));`
+
+## velocifao/cam-engine.js
+
+- [`velocifao/cam-engine.js:2`](../../velocifao/cam-engine.js#L2) — `const CamEngine=(()=>{`
+- [`velocifao/cam-engine.js:13`](../../velocifao/cam-engine.js#L13) — `const operation=(kind,layer)=>({name:'',face:'',layer,kind,tool:'flat-3175',side:'center',depth:1,step:.5,stepover:45,`
+- [`velocifao/cam-engine.js:20`](../../velocifao/cam-engine.js#L20) — `const defaults=()=>({version:1,environment:'milling',posts:{milling:'grbl',laser:'diode'},`
+- [`velocifao/cam-engine.js:23`](../../velocifao/cam-engine.js#L23) — `const number=(v,min,max,key)=>{`
+- [`velocifao/cam-engine.js:27`](../../velocifao/cam-engine.js#L27) — `const integer=(v,min,max,key)=>{`
+- [`velocifao/cam-engine.js:31`](../../velocifao/cam-engine.js#L31) — `const same=(a,b,tol=eps)=>Math.hypot(a[0]-b[0],a[1]-b[1])<=tol;`
+- [`velocifao/cam-engine.js:32`](../../velocifao/cam-engine.js#L32) — `const pairs=p=>p.slice(1).map((b,i)=>[p[i],b]);`
+- [`velocifao/cam-engine.js:33`](../../velocifao/cam-engine.js#L33) — `const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);`
+- [`velocifao/cam-engine.js:34`](../../velocifao/cam-engine.js#L34) — `const pointDistance=(p,a,b)=>{`
+- [`velocifao/cam-engine.js:39`](../../velocifao/cam-engine.js#L39) — `function edgeDistance(a,b,c,d) {`
+- [`velocifao/cam-engine.js:43`](../../velocifao/cam-engine.js#L43) — `function transform(frame,inverse=false) {`
+- [`velocifao/cam-engine.js:50`](../../velocifao/cam-engine.js#L50) — `const frameFor=(state,face)=>({...frames,...(Object.hasOwn(state.faces,face)?state.faces[face]:null),`
+- [`velocifao/cam-engine.js:52`](../../velocifao/cam-engine.js#L52) — `function traces(entities,geometry,mm) {`
+- [`velocifao/cam-engine.js:63`](../../velocifao/cam-engine.js#L63) — `function contours(paths) {`
+- [`velocifao/cam-engine.js:65`](../../velocifao/cam-engine.js#L65) — `const key=p=>p.map(x=>Math.round(x*100000)).join(',');`
+- [`velocifao/cam-engine.js:79`](../../velocifao/cam-engine.js#L79) — `const next=node.find(([index])=>!used.has(index));`
+- [`velocifao/cam-engine.js:91`](../../velocifao/cam-engine.js#L91) — `const closed=p=>p.length>=4&&same(p[0],p.at(-1));`
+- [`velocifao/cam-engine.js:92`](../../velocifao/cam-engine.js#L92) — `function crossings(edges,y) {`
+- [`velocifao/cam-engine.js:96`](../../velocifao/cam-engine.js#L96) — `const inside=(edges,p)=>crossings(edges,p[1]).filter(x=>x>p[0]).length%2===1;`
+- [`velocifao/cam-engine.js:97`](../../velocifao/cam-engine.js#L97) — `function checkRing(path) {`
+- [`velocifao/cam-engine.js:104`](../../velocifao/cam-engine.js#L104) — `function offset(path,amount,side,geometry) {`
+- [`velocifao/cam-engine.js:116`](../../velocifao/cam-engine.js#L116) — `function capsuleRange([a,b],y,r) {`
+- [`velocifao/cam-engine.js:134`](../../velocifao/cam-engine.js#L134) — `function raster(paths,pitch,radius) {`
+- [`velocifao/cam-engine.js:142`](../../velocifao/cam-engine.js#L142) — `const lo=Math.min(...all.map(p=>p[1]))+radius,hi=Math.max(...all.map(p=>p[1]))-radius;`
+- [`velocifao/cam-engine.js:149`](../../velocifao/cam-engine.js#L149) — `const blocked=radius?edges.map(edge=>capsuleRange(edge,y,radius)).filter(Boolean).sort((a,b)=>a[0]-b[0]):[];`
+- [`velocifao/cam-engine.js:166`](../../velocifao/cam-engine.js#L166) — `function depthPasses(depth,step) {`
+- [`velocifao/cam-engine.js:173`](../../velocifao/cam-engine.js#L173) — `function toolLabel(tool,t) {`
+- [`velocifao/cam-engine.js:177`](../../velocifao/cam-engine.js#L177) — `function planMilling(op,frame,tool,drawing,geometry,mm,postId) {`
+- [`velocifao/cam-engine.js:180`](../../velocifao/cam-engine.js#L180) — `function planLaser(op,frame,tool,drawing,geometry,mm,postId) {`
+- [`velocifao/cam-engine.js:183`](../../velocifao/cam-engine.js#L183) — `function plan(op,frame,tool,drawing,geometry,mm,postId,milling) {`
+- [`velocifao/cam-engine.js:217`](../../velocifao/cam-engine.js#L217) — `const runs=contours(traces(entities,geometry,mm)).map(path=>path.map(machine));`
+- [`velocifao/cam-engine.js:224`](../../velocifao/cam-engine.js#L224) — `const nested=boundaries.reduce((n,edges,j)=>n+(i!==j&&inside(edges,path[0])?1:0),0);`
+- [`velocifao/cam-engine.js:240`](../../velocifao/cam-engine.js#L240) — `const length=pairs(path).reduce((sum,[a,b])=>sum+Math.hypot(a[0]-b[0],a[1]-b[1]),0);`
+- [`velocifao/cam-engine.js:248`](../../velocifao/cam-engine.js#L248) — `const runs=contours(traces(entities,geometry,mm)).map(path=>path.map(machine));`
+- [`velocifao/cam-engine.js:264`](../../velocifao/cam-engine.js#L264) — `const moves=paths.reduce((n,p)=>n+p.length+6,0)*(depths?.length??passes)+`
+- [`velocifao/cam-engine.js:269`](../../velocifao/cam-engine.js#L269) — `const f=x=>String(Number(x.toFixed(4)));`
+- [`velocifao/cam-engine.js:270`](../../velocifao/cam-engine.js#L270) — `const xy=([x,y])=>'X'+f(x)+' Y'+f(y);`
+- [`velocifao/cam-engine.js:271`](../../velocifao/cam-engine.js#L271) — `const comment=text=>'('+String(text).normalize('NFD').replace(/[^\x20-\x7E]|[()]/g,' ').slice(0,48)+')';`
+- [`velocifao/cam-engine.js:272`](../../velocifao/cam-engine.js#L272) — `function millingPath(lines,job,path,depth) {`
+- [`velocifao/cam-engine.js:280`](../../velocifao/cam-engine.js#L280) — `const edges=pairs(path).map(([a,b])=>[a,b,Math.hypot(a[0]-b[0],a[1]-b[1])]);`
+- [`velocifao/cam-engine.js:281`](../../velocifao/cam-engine.js#L281) — `const length=edges.reduce((sum,[,,size])=>sum+size,0);`
+- [`velocifao/cam-engine.js:282`](../../velocifao/cam-engine.js#L282) — `const boundaries=Array.from({length:job.tabCount},(_,i)=>{`
+- [`velocifao/cam-engine.js:297`](../../velocifao/cam-engine.js#L297) — `function millingCode(jobs,post) {`
+- [`velocifao/cam-engine.js:310`](../../velocifao/cam-engine.js#L310) — `function laserCode(jobs) {`
+- [`velocifao/cam-engine.js:322`](../../velocifao/cam-engine.js#L322) — `function k40Svg(job) {`
+- [`velocifao/cam-engine.js:325`](../../velocifao/cam-engine.js#L325) — `const paths=job.paths.map(path=>'<path d="'+path.map(([u,v],i)=>(i?'L':'M')+f(u-x)+' '+f(top-v)).join(' ')+'"/>');`
+- [`velocifao/cam-engine.js:329`](../../velocifao/cam-engine.js#L329) — `function k40Code(jobs) {`
+- [`velocifao/cam-engine.js:340`](../../velocifao/cam-engine.js#L340) — `const slug=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()`
+- [`velocifao/cam-engine.js:347`](../../velocifao/cam-engine.js#L347) — `function analyze(state,drawing,geometry,mm) {`
+- [`velocifao/cam-engine.js:350`](../../velocifao/cam-engine.js#L350) — `const tools=new Map([...presets,...state.tools].map(t=>[t.id,t]));`
+- [`velocifao/cam-engine.js:351`](../../velocifao/cam-engine.js#L351) — `const operations=state.operations.filter(op=>environment.operations.includes(op.kind));`
+- [`velocifao/cam-engine.js:372`](../../velocifao/cam-engine.js#L372) — `function programs(state,drawing,geometry,mm,analysis=analyze(state,drawing,geometry,mm)) {`
+- [`velocifao/cam-engine.js:384`](../../velocifao/cam-engine.js#L384) — `const files=groups.map(({jobs:group},i)=>{`
+
+## velocifao/files.js
+
+- [`velocifao/files.js:2`](../../velocifao/files.js#L2) — `const VelociFaoFiles=(()=>{`
+- [`velocifao/files.js:3`](../../velocifao/files.js#L3) — `const database=new Promise(resolve=>{`
+- [`velocifao/files.js:5`](../../velocifao/files.js#L5) — `const request=indexedDB.open('velocifao-links',1);`
+- [`velocifao/files.js:6`](../../velocifao/files.js#L6) — `request.onupgradeneeded=()=>request.result.createObjectStore('projects');`
+- [`velocifao/files.js:7`](../../velocifao/files.js#L7) — `request.onsuccess=()=>resolve(request.result);`
+- [`velocifao/files.js:8`](../../velocifao/files.js#L8) — `request.onerror=request.onblocked=()=>resolve(null);`
+- [`velocifao/files.js:11`](../../velocifao/files.js#L11) — `async function databaseLink(key,record) {`
+- [`velocifao/files.js:19`](../../velocifao/files.js#L19) — `transaction.oncomplete=()=>resolve(request.result??null);`
+- [`velocifao/files.js:20`](../../velocifao/files.js#L20) — `transaction.onabort=()=>resolve(null);`
+- [`velocifao/files.js:24`](../../velocifao/files.js#L24) — `function link(key,record) {`
+- [`velocifao/files.js:28`](../../velocifao/files.js#L28) — `const deadline=setTimeout(()=>resolve(null),750);`
+- [`velocifao/files.js:32`](../../velocifao/files.js#L32) — `async function write(handle,text) {`
+- [`velocifao/files.js:37`](../../velocifao/files.js#L37) — `async function newFile(folder,name) {`
+- [`velocifao/files.js:46`](../../velocifao/files.js#L46) — `async function allowed(handle,mode='read',prompt=false) {`
+- [`velocifao/files.js:53`](../../velocifao/files.js#L53) — `async function remember(id,project,source) {`
+- [`velocifao/files.js:58`](../../velocifao/files.js#L58) — `const stamp=file=>file.lastModified+':'+file.size;`
+
+## velocifao/operations.js
+
+- [`velocifao/operations.js:10`](../../velocifao/operations.js#L10) — `function mount(root,api,snapshot={}) {`
+- [`velocifao/operations.js:16`](../../velocifao/operations.js#L16) — `const layers=drawing.layers.filter(layer=>!layer.raster).map(layer=>layer.name);`
+- [`velocifao/operations.js:17`](../../velocifao/operations.js#L17) — `const n=(tag,text)=>{const item=document.createElement(tag);if(text!==undefined)item.textContent=text;return item;};`
+- [`velocifao/operations.js:31`](../../velocifao/operations.js#L31) — `const visibleLayers=new Map(drawing.layers.filter(layer=>layer.visible).map(layer=>[layer.name,layer]));`
+- [`velocifao/operations.js:32`](../../velocifao/operations.js#L32) — `const scalePoint=p=>p.map(value=>value*factor);`
+- [`velocifao/operations.js:33`](../../velocifao/operations.js#L33) — `const scene=drawing.entities.filter(e=>visibleLayers.has(e.layer)).flatMap(e=>{`
+- [`velocifao/operations.js:36`](../../velocifao/operations.js#L36) — `const traces=(parts.length&&e.constructionParts?parts:[e]).flatMap((part,index)=>{`
+- [`velocifao/operations.js:43`](../../velocifao/operations.js#L43) — `const visibleIds=new Set(scene.map(({entity})=>entity.id));`
+- [`velocifao/operations.js:44`](../../velocifao/operations.js#L44) — `let selected=new Set((snapshot.selected??api.selectionIds()).filter(id=>visibleIds.has(id)));`
+- [`velocifao/operations.js:46`](../../velocifao/operations.js#L46) — `const references=api.previewReferences(drawing,()=>{if(!disposed) paint();});`
+- [`velocifao/operations.js:50`](../../velocifao/operations.js#L50) — `function extendBounds([x,y]) {`
+- [`velocifao/operations.js:54`](../../velocifao/operations.js#L54) — `function button(container,key,run) {`
+- [`velocifao/operations.js:55`](../../velocifao/operations.js#L55) — `const control=n('button',t(key));control.type='button';control.onclick=run;container.append(control);return control;`
+- [`velocifao/operations.js:67`](../../velocifao/operations.js#L67) — `function iconButton(parent,key,run) {`
+- [`velocifao/operations.js:75`](../../velocifao/operations.js#L75) — `function control(parent,key,value,change,{choices,type='number',label=key}={}) {`
+- [`velocifao/operations.js:86`](../../velocifao/operations.js#L86) — `input.addEventListener('change',()=>{`
+- [`velocifao/operations.js:93`](../../velocifao/operations.js#L93) — `const choices=keys=>keys.map(key=>[key,t(key)]);`
+- [`velocifao/operations.js:94`](../../velocifao/operations.js#L94) — `const toolChoices=()=>{`
+- [`velocifao/operations.js:98`](../../velocifao/operations.js#L98) — `function setOperationTool(op,id) {`
+- [`velocifao/operations.js:101`](../../velocifao/operations.js#L101) — `const tool=state.tools.find(item=>item.id===id);`
+- [`velocifao/operations.js:108`](../../velocifao/operations.js#L108) — `function group(key,open=true) {`
+- [`velocifao/operations.js:111`](../../velocifao/operations.js#L111) — `function store(redraw=false) {`
+- [`velocifao/operations.js:116`](../../velocifao/operations.js#L116) — `function schedule() {`
+- [`velocifao/operations.js:120`](../../velocifao/operations.js#L120) — `function calculate() {`
+- [`velocifao/operations.js:129`](../../velocifao/operations.js#L129) — `item.onclick=()=>api.download(file.encode(),file.name,file.type);downloads.append(item);`
+- [`velocifao/operations.js:137`](../../velocifao/operations.js#L137) — `const operationColor=op=>op.color??E.palette[state.operations.indexOf(op)%E.palette.length];`
+- [`velocifao/operations.js:138`](../../velocifao/operations.js#L138) — `function paint() {`
+- [`velocifao/operations.js:155`](../../velocifao/operations.js#L155) — `const project=([u,v])=>[w/2+pan[0]+(u-(x+right)/2)*s,h/2+pan[1]-(v-(y+top)/2)*s];`
+- [`velocifao/operations.js:157`](../../velocifao/operations.js#L157) — `const stroke=(path,color,width=1)=>{`
+- [`velocifao/operations.js:194`](../../velocifao/operations.js#L194) — `function traceAt(event) {`
+- [`velocifao/operations.js:215`](../../velocifao/operations.js#L215) — `function showSelection() {`
+- [`velocifao/operations.js:220`](../../velocifao/operations.js#L220) — `canvas.onwheel=event=>{`
+- [`velocifao/operations.js:227`](../../velocifao/operations.js#L227) — `canvas.onpointerdown=event=>{`
+- [`velocifao/operations.js:232`](../../velocifao/operations.js#L232) — `canvas.onpointermove=event=>{`
+- [`velocifao/operations.js:242`](../../velocifao/operations.js#L242) — `canvas.onpointerup=event=>{`
+- [`velocifao/operations.js:251`](../../velocifao/operations.js#L251) — `canvas.onpointerleave=()=>{if(!drag&&hover!==null) {hover=null;canvas.classList.remove('cam-trace-hover');paint();}};`
+- [`velocifao/operations.js:252`](../../velocifao/operations.js#L252) — `canvas.onlostpointercapture=()=>{drag=null;};`
+- [`velocifao/operations.js:253`](../../velocifao/operations.js#L253) — `canvas.ondblclick=()=>{zoom=1;pan=[0,0];paint();};`
+- [`velocifao/operations.js:255`](../../velocifao/operations.js#L255) — `function chooseEnvironment(value) {`
+- [`velocifao/operations.js:260`](../../velocifao/operations.js#L260) — `function renderToolbar() {`
+- [`velocifao/operations.js:264`](../../velocifao/operations.js#L264) — `const setup=button(toolbar,'machineSetup',()=>{`
+- [`velocifao/operations.js:269`](../../velocifao/operations.js#L269) — `function renderMachine(activePreset=state.activeMachines[state.environment]??'') {`
+- [`velocifao/operations.js:274`](../../velocifao/operations.js#L274) — `const controllers=environment.posts.map(post=>[post,[t(post),environment.boards?.[post]].filter(Boolean).join(' · ')]);`
+- [`velocifao/operations.js:279`](../../velocifao/operations.js#L279) — `const machines=state.machines.filter(preset=>preset.environment===state.environment);`
+- [`velocifao/operations.js:280`](../../velocifao/operations.js#L280) — `const picker=control(form,'machinePreset',activePreset,value=>{`
+- [`velocifao/operations.js:286`](../../velocifao/operations.js#L286) — `const preset=machines.find(item=>item.name===value);`
+- [`velocifao/operations.js:301`](../../velocifao/operations.js#L301) — `const name=control(form,'recipeName',activePreset,()=>{},{type:'text',label:'machineName'});`
+- [`velocifao/operations.js:318`](../../velocifao/operations.js#L318) — `function setMachine(values,preset) {`
+- [`velocifao/operations.js:325`](../../velocifao/operations.js#L325) — `function render() {`
+- [`velocifao/operations.js:328`](../../velocifao/operations.js#L328) — `const currentOps=state.operations.map((op,index)=>({op,index})).filter(({op})=>environment.operations.includes(op.kind));`
+- [`velocifao/operations.js:333`](../../velocifao/operations.js#L333) — `const create=iconButton(actions,kind,()=>{`
+- [`velocifao/operations.js:343`](../../velocifao/operations.js#L343) — `const preferred=state.tools.find(tool=>tool.shape===(kind==='drill'?'drill':'flat'));`
+- [`velocifao/operations.js:357`](../../velocifao/operations.js#L357) — `const value=(key,opts={})=>control(details,key,op[key],next=>{op[key]=next;store(['name','kind','face','layer','tool','side','tabs'].includes(key));},opts);`
+- [`velocifao/operations.js:365`](../../velocifao/operations.js#L365) — `const layerChoices=layers.map(name=>[name,name]);`
+- [`velocifao/operations.js:375`](../../velocifao/operations.js#L375) — `const tool=state.tools.find(item=>item.id===op.tool);`
+- [`velocifao/operations.js:400`](../../velocifao/operations.js#L400) — `const item=state.recipes.find(r=>r.name===value);`
+- [`velocifao/operations.js:404`](../../velocifao/operations.js#L404) — `const name=control(details,'recipeName',op.name,()=>{},{type:'text'});`
+- [`velocifao/operations.js:408`](../../velocifao/operations.js#L408) — `const values=Object.fromEntries(['feed','reverse','power','maxPower','dynamic','passes','spacing','side','kerf'].map(key=>[key,op[key]]));`
+- [`velocifao/operations.js:409`](../../velocifao/operations.js#L409) — `const entry=state.recipes.find(r=>r.name===label);`
+- [`velocifao/operations.js:420`](../../velocifao/operations.js#L420) — `const setFrame=values=>{`
+- [`velocifao/operations.js:424`](../../velocifao/operations.js#L424) — `const origins=drawing.layers.flatMap(layer=>(layer.origins??[]).map(origin=>[origin.name,origin.target]));`
+- [`velocifao/operations.js:426`](../../velocifao/operations.js#L426) — `const origin=id==='POA'?[0,0]:origins.find(([name])=>name===id)?.[1];`
+- [`velocifao/operations.js:442`](../../velocifao/operations.js#L442) — `let index=1;while(state.tools.some(tool=>tool.id==='custom-'+index)) index++;`
+- [`velocifao/operations.js:447`](../../velocifao/operations.js#L447) — `const selected=tools.find(tool=>tool.id===activeTool)??tools[0];`
+- [`velocifao/operations.js:453`](../../velocifao/operations.js#L453) — `const field=control(library,key,selected[key],next=>{`
+- [`velocifao/operations.js:467`](../../velocifao/operations.js#L467) — `const visibility=iconButton(row,item.visible===false?'showPath':'hidePath',()=>{`
+- [`velocifao/operations.js:473`](../../velocifao/operations.js#L473) — `const setColor=()=>{item.color=swatch.value;paint();};`
+- [`velocifao/operations.js:474`](../../velocifao/operations.js#L474) — `swatch.oninput=setColor;swatch.onchange=()=>{setColor();api.setDocumentData(state);};`
+- [`velocifao/operations.js:477`](../../velocifao/operations.js#L477) — `name.onclick=()=>{`
+- [`velocifao/operations.js:486`](../../velocifao/operations.js#L486) — `const move=iconButton(row,key,()=>{`
+
+## velocifao/project.js
+
+- [`velocifao/project.js:2`](../../velocifao/project.js#L2) — `const VelociFaoProject=(()=>{`
+- [`velocifao/project.js:7`](../../velocifao/project.js#L7) — `const number=(value,min,max)=>Number.isFinite(value)&&value>=min&&value<=max;`
+- [`velocifao/project.js:8`](../../velocifao/project.js#L8) — `const validName=value=>typeof value==='string'&&value.length>0&&value.length<=120;`
+- [`velocifao/project.js:9`](../../velocifao/project.js#L9) — `const safeName=value=>typeof value==='string'&&value.length>0&&value.length<=160&&`
+- [`velocifao/project.js:12`](../../velocifao/project.js#L12) — `function stock(value) {`
+- [`velocifao/project.js:21`](../../velocifao/project.js#L21) — `function frame(stockInput,back=false) {`
+- [`velocifao/project.js:30`](../../velocifao/project.js#L30) — `function configure(cam,rawStock) {`
+- [`velocifao/project.js:37`](../../velocifao/project.js#L37) — `const newTool=()=>({id:'',name:'',shape:'flat',diameter:3.175,radius:.5,angle:120,maxStep:.5,finishStep:.2,`
+- [`velocifao/project.js:39`](../../velocifao/project.js#L39) — `function tool(input) {`
+- [`velocifao/project.js:53`](../../velocifao/project.js#L53) — `const rpm=(diameter,cutSpeed)=>1000*cutSpeed/(Math.PI*diameter);`
+- [`velocifao/project.js:54`](../../velocifao/project.js#L54) — `const sortTools=items=>items.slice().sort((a,b)=>shapes.indexOf(a.shape)-shapes.indexOf(b.shape)||`
+- [`velocifao/project.js:56`](../../velocifao/project.js#L56) — `const toolKey=t=>JSON.stringify({...t,id:undefined,vc:Object.fromEntries(Object.entries(t.vc).sort())});`
+- [`velocifao/project.js:57`](../../velocifao/project.js#L57) — `function mergeTools(current,incoming,replace=false) {`
+- [`velocifao/project.js:58`](../../velocifao/project.js#L58) — `const next=replace?[]:current.slice(), keys=new Set(next.map(toolKey)), ids=new Set(next.map(t=>t.id));`
+- [`velocifao/project.js:70`](../../velocifao/project.js#L70) — `function parse(raw) {`
+- [`velocifao/project.js:78`](../../velocifao/project.js#L78) — `function withoutPrivateCam(cam) {`
+
+## velocifao/workspace.js
+
+- [`velocifao/workspace.js:4`](../../velocifao/workspace.js#L4) — `const n=(tag,label)=>{const item=document.createElement(tag);if(label!==undefined)item.textContent=label;return item;};`
+- [`velocifao/workspace.js:5`](../../velocifao/workspace.js#L5) — `const t=key=>VelociFaoMessages[I18n.language]?.[key]??CamMessages[I18n.language]?.[key]??`
+- [`velocifao/workspace.js:7`](../../velocifao/workspace.js#L7) — `const cam=()=>doc.pluginData?.cam??CamEngine.defaults();`
+- [`velocifao/workspace.js:8`](../../velocifao/workspace.js#L8) — `const downloadJSON=(data,name)=>download(JSON.stringify(data,null,2),name,'application/json');`
+- [`velocifao/workspace.js:12`](../../velocifao/workspace.js#L12) — `const lock=()=>busy||saving;`
+- [`velocifao/workspace.js:13`](../../velocifao/workspace.js#L13) — `const hasIds=drawing=>{`
+- [`velocifao/workspace.js:14`](../../velocifao/workspace.js#L14) — `const ids=drawing.entities.map(e=>e.id);`
+- [`velocifao/workspace.js:17`](../../velocifao/workspace.js#L17) — `function library() {`
+- [`velocifao/workspace.js:19`](../../velocifao/workspace.js#L19) — `const user=JSON.parse(localStorage.getItem(libraryKey)??'null');`
+- [`velocifao/workspace.js:26`](../../velocifao/workspace.js#L26) — `function documentState(drawing=doc) {`
+- [`velocifao/workspace.js:29`](../../velocifao/workspace.js#L29) — `const sourceChanged=()=>!baseline||documentState().some((part,i)=>part!==baseline[i]);`
+- [`velocifao/workspace.js:31`](../../velocifao/workspace.js#L31) — `function effectiveStock() {`
+- [`velocifao/workspace.js:38`](../../velocifao/workspace.js#L38) — `const currentCam=()=>P.configure({...cam(),environment:project?.environment??'milling'},effectiveStock());`
+- [`velocifao/workspace.js:39`](../../velocifao/workspace.js#L39) — `function updateCam(change) {`
+- [`velocifao/workspace.js:44`](../../velocifao/workspace.js#L44) — `function fresh(environment) {`
+- [`velocifao/workspace.js:47`](../../velocifao/workspace.js#L47) — `function button(parent,key,run,{icon,translate=true}={}) {`
+- [`velocifao/workspace.js:51`](../../velocifao/workspace.js#L51) — `const refresh=()=>{if(!icon) control.textContent=t(key);control.title=t(key);control.setAttribute('aria-label',t(key));};`
+- [`velocifao/workspace.js:54`](../../velocifao/workspace.js#L54) — `control.onclick=run;parent.append(control);return control;`
+- [`velocifao/workspace.js:56`](../../velocifao/workspace.js#L56) — `function modal(parent,key) {`
+- [`velocifao/workspace.js:65`](../../velocifao/workspace.js#L65) — `function field(parent,key,value,{choices,type='number',onChange}={}) {`
+- [`velocifao/workspace.js:71`](../../velocifao/workspace.js#L71) — `if(onChange) input.onchange=()=>onChange(valueOf(input,type,choices));`
+- [`velocifao/workspace.js:74`](../../velocifao/workspace.js#L74) — `function valueOf(input,type,choices) {`
+- [`velocifao/workspace.js:77`](../../velocifao/workspace.js#L77) — `const showError=(target,error)=>{`
+- [`velocifao/workspace.js:80`](../../velocifao/workspace.js#L80) — `async function chooseFile(extensions) {`
+- [`velocifao/workspace.js:89`](../../velocifao/workspace.js#L89) — `input.onchange=()=>resolve(input.files[0]?{file:input.files[0],handle:null}:null);`
+- [`velocifao/workspace.js:90`](../../velocifao/workspace.js#L90) — `input.oncancel=()=>reject(new DOMException('','AbortError'));input.click();`
+- [`velocifao/workspace.js:93`](../../velocifao/workspace.js#L93) — `async function chooseFolder() {`
+- [`velocifao/workspace.js:97`](../../velocifao/workspace.js#L97) — `async function readSource(file) {`
+- [`velocifao/workspace.js:111`](../../velocifao/workspace.js#L111) — `function activate(meta,loaded,source,handle,file) {`
+- [`velocifao/workspace.js:122`](../../velocifao/workspace.js#L122) — `async function openProject(file,handle,linked,automatic=false) {`
+- [`velocifao/workspace.js:139`](../../velocifao/workspace.js#L139) — `const sameSource=stored&&chosen.handle&&await stored.isSameEntry(chosen.handle).catch(()=>false);`
+- [`velocifao/workspace.js:153`](../../velocifao/workspace.js#L153) — `function invalidateReferences(meta) {`
+- [`velocifao/workspace.js:156`](../../velocifao/workspace.js#L156) — `async function finishOpen(meta,handle,source,file,loaded) {`
+- [`velocifao/workspace.js:164`](../../velocifao/workspace.js#L164) — `async function open() {`
+- [`velocifao/workspace.js:174`](../../velocifao/workspace.js#L174) — `async function importSource(file,handle,environment,beforeActivate) {`
+- [`velocifao/workspace.js:182`](../../velocifao/workspace.js#L182) — `function newProject() {`
+- [`velocifao/workspace.js:185`](../../velocifao/workspace.js#L185) — `const env=field(d,'environment','milling',{choices:['milling','laser','other'].map(key=>[key,t(key)])});`
+- [`velocifao/workspace.js:197`](../../velocifao/workspace.js#L197) — `function sourceText() {`
+- [`velocifao/workspace.js:198`](../../velocifao/workspace.js#L198) — `const clean=drawing=>{`
+- [`velocifao/workspace.js:208`](../../velocifao/workspace.js#L208) — `function manifest() {`
+- [`velocifao/workspace.js:215`](../../velocifao/workspace.js#L215) — `async function verifySource() {`
+- [`velocifao/workspace.js:218`](../../velocifao/workspace.js#L218) — `async function writeSource(handle) {`
+- [`velocifao/workspace.js:226`](../../velocifao/workspace.js#L226) — `async function save(as=false) {`
+- [`velocifao/workspace.js:239`](../../velocifao/workspace.js#L239) — `function showSave() {`
+- [`velocifao/workspace.js:244`](../../velocifao/workspace.js#L244) — `const selection=button(d,'destination',async()=>{`
+- [`velocifao/workspace.js:250`](../../velocifao/workspace.js#L250) — `const locate=button(d,'sourceFolder',async()=>{`
+- [`velocifao/workspace.js:257`](../../velocifao/workspace.js#L257) — `locate.hidden=true;move.onchange=()=>{locate.hidden=!move.checked;};`
+- [`velocifao/workspace.js:297`](../../velocifao/workspace.js#L297) — `function layerBounds(name) {`
+- [`velocifao/workspace.js:309`](../../velocifao/workspace.js#L309) — `function showStock() {`
+- [`velocifao/workspace.js:314`](../../velocifao/workspace.js#L314) — `const draw=()=>{`
+- [`velocifao/workspace.js:316`](../../velocifao/workspace.js#L316) — `const set=key=>value=>{draft[key]=value;};`
+- [`velocifao/workspace.js:331`](../../velocifao/workspace.js#L331) — `const control=button(grid,mark,()=>{draft.anchor=index;draw();},{translate:false});`
+- [`velocifao/workspace.js:360`](../../velocifao/workspace.js#L360) — `async function machining(kind) {`
+- [`velocifao/workspace.js:368`](../../velocifao/workspace.js#L368) — `function generate() {`
+- [`velocifao/workspace.js:386`](../../velocifao/workspace.js#L386) — `function draw(ctx,projectPoint) {`
+- [`velocifao/workspace.js:388`](../../velocifao/workspace.js#L388) — `const mm=Formats.millimeters[doc.units], toScreen=([x,y])=>projectPoint([x/mm,y/mm]);`
+- [`velocifao/workspace.js:391`](../../velocifao/workspace.js#L391) — `const stroke=(points,color,width,dashes=[])=>{`
+- [`velocifao/workspace.js:418`](../../velocifao/workspace.js#L418) — `function reference(point) {`
+- [`velocifao/workspace.js:427`](../../velocifao/workspace.js#L427) — `function bounds() {`
+- [`velocifao/workspace.js:435`](../../velocifao/workspace.js#L435) — `function writeLibrary(tools) {`
+- [`velocifao/workspace.js:442`](../../velocifao/workspace.js#L442) — `try {localStorage.setItem(libraryKey,JSON.stringify(ordered));} catch {}`
+- [`velocifao/workspace.js:445`](../../velocifao/workspace.js#L445) — `function showLibrary() {`
+- [`velocifao/workspace.js:453`](../../velocifao/workspace.js#L453) — `const pick=item=>{`
+- [`velocifao/workspace.js:458`](../../velocifao/workspace.js#L458) — `function render() {`
+- [`velocifao/workspace.js:461`](../../velocifao/workspace.js#L461) — `const name=button(rack,item.number+' · '+item.name,()=>pick(item),{translate:false});`
+- [`velocifao/workspace.js:467`](../../velocifao/workspace.js#L467) — `const set=(column,key,options={})=>field(column,options.label??key,draft[key],{...options,onChange:value=>{`
+- [`velocifao/workspace.js:505`](../../velocifao/workspace.js#L505) — `function speed() {`
+- [`velocifao/workspace.js:516`](../../velocifao/workspace.js#L516) — `const added=merged.find(item=>!items.some(old=>old.id===item.id));`
+- [`velocifao/workspace.js:545`](../../velocifao/workspace.js#L545) — `function refresh() {`
+- [`velocifao/workspace.js:566`](../../velocifao/workspace.js#L566) — `function refreshLanguage() {`
+- [`velocifao/workspace.js:587`](../../velocifao/workspace.js#L587) — `const action={new:newProject,open,save:()=>save(),saveAs:()=>save(true)}[id];`
+- [`velocifao/workspace.js:594`](../../velocifao/workspace.js#L594) — `const refreshSummary=()=>{toolSummary.textContent=t('tools');};refreshSummary.control=toolSummary;translations.push(refreshSummary);`
+- [`velocifao/workspace.js:600`](../../velocifao/workspace.js#L600) — `const toolsForSelection=(button)=>button.getAttribute('data-tool')==='select';`
+- [`velocifao/workspace.js:603`](../../velocifao/workspace.js#L603) — `const layerOpacity=field(opacityRow,'opacity',100,{type:'range',onChange:()=>editLayer(activeLayer,{opacity:Number(layerOpacity.value)})});`
+- [`velocifao/workspace.js:609`](../../velocifao/workspace.js#L609) — `const sidePicker=field(output,'face','A',{choices:[['A','A'],['B','B']],onChange:value=>{stockSide=value;fit();}});`
+- [`velocifao/workspace.js:610`](../../velocifao/workspace.js#L610) — `const setFaceVisible=(visible)=>{sidePicker.parentElement.hidden=!visible;};`
+- [`velocifao/workspace.js:613`](../../velocifao/workspace.js#L613) — `const openOperations=button(output,'operations',()=>machining());`
+- [`velocifao/workspace.js:618`](../../velocifao/workspace.js#L618) — `const refreshPanels=()=>{setFaceVisible(project?.stock?.sides===2);};`

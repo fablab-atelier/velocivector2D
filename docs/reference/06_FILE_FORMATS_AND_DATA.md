@@ -1,0 +1,29 @@
+# 06 — Formats, fichiers et persistance
+
+**Code**. Pour le manifeste détaillé utiliser l’index de symboles dans [07](07_ARCHITECTURE.md).
+
+## VCV
+
+JSON version 1. `Formats.native` enlève le BOM puis analyse le JSON et appelle `validateNative`. Champs principaux `units,layers,entities,constraints,texts,pluginData`, historique et CSV de cotes produits par le chemin d’enregistrement. Au moins un calque non matriciel. Noms uniques et sans retour à la ligne, couleur #RRGGBB, visibilité booléenne. Les textes et tracés doivent être sur un calque vectoriel. Texte non vide, maximum 2000 caractères, famille 128 caractères, hauteur et largeur positives. Les références d’origine sont validées avec leur calque et la position absolue. Les POT ont un identifiant unique au document. Les données de plugins ont un ID conforme et une taille JSON totale bornée à 2 000 000 caractères.
+
+`save` réutilise la poignée de fichier quand elle existe et tente son accès en écriture. Dans les autres cas, choix du fichier ou téléchargement selon API disponible. `openProject` et `RecentProjects` relient affichage, dernière destination, fichiers récents et permission. La liste a une limite de 15. Vérifier l’accès de nouveau en cas de déplacement, de permission refusée ou de navigateur différent. Le paquet Windows et le lanceur local peuvent avoir des profils différents.
+
+`ProjectHistory.pack` garde les vingt derniers états d’annulation dans l’ordre inverse, par patch d’index des listes et champs ajoutés/modifiés/retirés. Les images répétées sont dédupliquées dans un tableau annexe. `unpack` valide étape par étape et arrête la reconstitution au premier patch invalide. L’annulation en mémoire est bornée à cent états dans `commit`. Le rétablissement est réinitialisé lors d’une nouvelle mutation.
+
+`DimensionTable` produit des identifiants uniques, synchronise les entrées, conserve les calculs et résout les dépendances. Détecter les noms invalides, références inconnues et cycles. Les cotes pilotées dérivent de la géométrie. Le CSV est un échange tabulaire et est inclus dans la sauvegarde VCV. Les unités se lisent par code DXF dans `Formats.units` et `Formats.millimeters`.
+
+## Échanges vectoriels
+
+- **DXF entrant**. `decodeDXF`, `read` et `readSpline`. Lire les paires code-valeur et l’en-tête d’unités, les calques, LINE, CIRCLE, ARC, LWPOLYLINE/POLYLINE 2D et bulges, ELLIPSE et SPLINE. Les cubiques non rationnelles reconnues conservent leur structure. Les autres splines prises en charge utilisent un échantillonnage et alimentent le rapport. Les types absents de la table du lecteur, dont POINT, sont ignorés et comptés. Vérifier les fichiers binaires, blocs/INSERT, géométrie 3D et textes comme limites.
+- **SVG entrant**. `readSVG`, `svgPath`, `svgArc`, `svgTransform`. Primitives, commandes de chemin et transformations sont converties localement. Un SVG n’est pas évalué comme une page Web. L’étendue prise en charge est celle des branches du lecteur et des tests SVG, notamment l’échelle physique et les transformations imbriquées.
+- **Atelier**. Source brute ou proposition optimisée. Reconnaissance de ligne à 0,1 mm, arc à 0,15 mm, Bézier à 0,15 mm par défaut. Réajustement des poignées symétriques quand la tolérance le permet. Calcul de relations, jonction par calque, mesure et suppression optionnelle des chevauchements. Appuyer pour lancer le calcul au-delà de 1 500 000 octets. L’insertion et l’éventuel regroupement sur un seul calque arrivent après la proposition. `Importing.propose`, `recognizeImport`, `symmetricBezierHandles`, `scanOverlaps`, `placeProposal`, `applyVectorImport`.
+- **DXF sortant**. R12 et R14 en mm, DXF 2000 conserve le code d’unité. Courbes natives quand le profil le permet. Le profil de compatibilité DXF 2000 aplatit notamment Béziers et ellipses, conserve les cercles et arcs simples et peut conserver les bulges. Le seuil de sous-division prévu est 0,01 mm. R12 utilise le format POLYLINE pour les profils aplatis. Un tracé composé uniquement de cubiques peut être une seule SPLINE DXF 2000. Voir `Formats.write` et le test de retour.
+- **SVG sortant**. `writeSVG` produit dimensions physiques, `viewBox`, `data-velocivector-poa`, groupes et arcs/cubiques. Dessin imprimé et dessin exporté réutilisent cette génération. Le mode export permet tout, calques choisis ou sélection avec portions. Texte vectorisé si inclus, tracés de construction en option, points de construction exclus. Après sérialisation, avertissement au-delà de 1,5 Mo avec choix de poursuivre.
+
+## Rasters et FAO
+
+`rasterMime`, `validRasterPlacement`, `rasterSource`. Décodage raster via navigateur pour PNG, JPEG/JFIF, AVIF, WEBP et GIF. Les imports actuels embarquent une image PNG dans le VCV. Les anciens rasters peuvent avoir une source d’un autre format. Les paramètres de placement sont centre, dimensions en pixels, taille d’un pixel au modèle, facteur, angle et deux opacités. L’export PNG vise un seul calque et rend les pixels sans l’opacité de visualisation du calque. Pour un GIF, vérifier la trame effectivement livrée par le décodage.
+
+`velocifao/project.js` normalise les données de projet et de brut. Le .vcvfao référence sa source, retient opérations, outils et réglages. `files.js` et `workspace.js` gèrent la poignée de dossier, empreinte de modification, relocation volontaire, et recentrage de la référence des fichiers récents. JSON de bibliothèque et brut s’échangent respectivement en .vcvtools et .vcvstock. Les parcours restent séparés du dessin lorsque sauvegardés par VelociFAO.
+
+Les réglages utilisateur hors document résident dans `localStorage` ou IndexedDB. Le catalogue des clés littérales en [07](07_ARCHITECTURE.md) est à compléter par les clés dynamiques et wrappers de stockage. La persistance des autorisations, des fontes locales et des handles relève du navigateur.
